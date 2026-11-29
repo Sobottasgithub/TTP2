@@ -2,22 +2,29 @@
 
 #include <mutex>
 #include <optional>
+#include <stdexcept>
 #include <thread>
 #include <sys/epoll.h>
 #include <unistd.h>
+
+#include <tabcrypt.h>
 
 #include <tablog.h>
 #include <tablog_registry.h>
 
 namespace ttp2 {
-  PeerSessionController::PeerSessionController(const char *ip, int port, const std::string cryptSecret) {
+  PeerSessionController::PeerSessionController(const char *ip, int port, const std::span<const unsigned char> secret) {
     std::string name = "Peer - TTP2";
     tablog::TablogRegistry* registry = &tablog::TablogRegistry::getInstance();
     this->logger = std::make_shared<tablog::Tablog>();
 
-    if (cryptSecret.compare("") != 0) {
-      this->encryptSecret = cryptSecret;
-      this->decryptSecret = cryptSecret;
+    if (secret.size() != 0) {
+      if (secret.size() != tabcrypt::KEY_SIZE) {
+        throw std::invalid_argument("Wrong secret size");
+      }
+      
+      this->encryptSecret = secret;
+      this->decryptSecret = secret;
       this->useEncryption = true;
       this->useDecryption = true;
     }

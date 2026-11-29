@@ -13,8 +13,8 @@ namespace ttp2 {
     protected:
       std::shared_ptr<tablog::Tablog> logger;
 
-      std::string encryptSecret = "";
-      std::string decryptSecret = "";
+      std::span<const unsigned char> encryptSecret = {};
+      std::span<const unsigned char> decryptSecret = {};
       bool useEncryption = false;
       bool useDecryption = false;
 

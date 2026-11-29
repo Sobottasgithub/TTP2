@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <stdlib.h> 
 #include <string>
+#include <tablog.h>
 #include <unistd.h> 
 #include <string.h> 
 #include <sys/types.h> 
@@ -110,20 +111,33 @@ namespace ttp2 {
     inet_ntop(AF_INET, &(clientAddress.sin_addr), clientIP, INET_ADDRSTRLEN);
     uint16_t clientPort = ntohs(clientAddress.sin_port);
 
-    if (this->useDecryption) {
-      buffer = tabcrypt::decrypt(this->decryptSecret, buffer);
-    }
-
     uint32_t networkSize;
-    memcpy(&networkSize, buffer.data(), sizeof(uint32_t));
-    uint32_t derLen = ntohl(networkSize);
-    std::vector<char> derBuffer(
-        reinterpret_cast<const char*>(buffer.data() + sizeof(uint32_t)),
-        reinterpret_cast<const char*>(buffer.data() + sizeof(uint32_t) + derLen)
-    );
+    if (this->useDecryption) {
+      std::vector<unsigned char> decryptedBuffer(buffer.size() - tabcrypt::OVERHEAD);
+      tabcrypt::Error status = tabcrypt::decrypt(this->decryptSecret, buffer, decryptedBuffer);
+      if (status != tabcrypt::Error::None) {
+        logger->log(tablog::ERROR, "Error when decrypting");
+      }
 
-    packet = asn1::decode::Decode::decode(derBuffer);
+      memcpy(&networkSize, decryptedBuffer.data(), sizeof(uint32_t));
+      uint32_t derLen = ntohl(networkSize);
+      std::vector<char> derBuffer(
+          reinterpret_cast<const char*>(decryptedBuffer.data() + sizeof(uint32_t)),
+          reinterpret_cast<const char*>(decryptedBuffer.data() + sizeof(uint32_t) + derLen)
+      );
 
+      packet = asn1::decode::Decode::decode(derBuffer);
+    } else {
+      memcpy(&networkSize, buffer.data(), sizeof(uint32_t));
+      uint32_t derLen = ntohl(networkSize);
+      std::vector<char> derBuffer(
+          reinterpret_cast<const char*>(buffer.data() + sizeof(uint32_t)),
+          reinterpret_cast<const char*>(buffer.data() + sizeof(uint32_t) + derLen)
+      );
+
+      packet = asn1::decode::Decode::decode(derBuffer);
+    }
+    
     // INFO: ACKNOWLEDGE
     const char *ackMessage = "1"; 
     sendto(this->receiveSocket, (const char *)ackMessage, strlen(ackMessage),  
@@ -150,14 +164,23 @@ namespace ttp2 {
     std::memcpy(finalBuffer.data() + sizeof(uint32_t), encodedPacket.data(), encodedPacket.size());
 
     if (this->useEncryption) {
-      finalBuffer = tabcrypt::encrypt(this->encryptSecret, finalBuffer);
+      std::vector<unsigned char> encryptedBuffer(finalBuffer.size() + tabcrypt::OVERHEAD);
+      tabcrypt::Error status = tabcrypt::encrypt(this->encryptSecret, finalBuffer, encryptedBuffer);
+      if (status != tabcrypt::Error::None) {
+        logger->log(tablog::ERROR, "Error when decrypting");
+      }
+      sendMessageTo(ip,
+                    port,
+                    reinterpret_cast<const char*>(encryptedBuffer.data()), 
+                    encryptedBuffer.size()
+                   );
+    } else {
+      sendMessageTo(ip,
+                    port,
+                    reinterpret_cast<const char*>(finalBuffer.data()), 
+                    finalBuffer.size()
+                   );
     }
-
-    sendMessageTo(ip,
-                  port,
-                  reinterpret_cast<const char*>(finalBuffer.data()), 
-                  finalBuffer.size()
-                 );
   }
   
   void UdpNetworking::sendMessageTo(std::string ip, int port, const char *buffer, size_t size) {
