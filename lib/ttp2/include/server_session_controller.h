@@ -8,7 +8,7 @@ namespace ttp2 {
   class ServerSessionController: public TcpNetworking
   {
       public:
-        ServerSessionController(int serverSocket, int clientSocket, const std::string cryptSecret = "");
+        ServerSessionController(int serverSocket, int clientSocket, const std::span<const unsigned char> secret = {});
         void networkingSession();
         void disconnect() override;
         

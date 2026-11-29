@@ -14,13 +14,19 @@
 #include <netinet/tcp.h>
 #include <poll.h>
 
+#include <tabcrypt.h>
+
 namespace ttp2 {
-  ClientSessionController::ClientSessionController(std::string ipV4, int port, const std::string cryptSecret) {
+  ClientSessionController::ClientSessionController(std::string ipV4, int port, const std::span<const unsigned char> secret) {
     configureLogger("TTP2");
 
-    if (cryptSecret.compare("") != 0) {
-      this->encryptSecret = cryptSecret;
-      this->decryptSecret = cryptSecret;
+    if (secret.size() != 0) {
+      if (secret.size() != tabcrypt::KEY_SIZE) {
+        throw std::invalid_argument("Wrong secret size");
+      }
+  
+      this->encryptSecret = secret;
+      this->decryptSecret = secret;
       this->useEncryption = true;
       this->useDecryption = true;
     }
@@ -82,13 +88,17 @@ namespace ttp2 {
     return this->initCompleat;
   }
 
-  ClientSessionController::ClientSessionController(int &socket, const std::string cryptSecret) {
+  ClientSessionController::ClientSessionController(int &socket, const std::span<const unsigned char> secret) {
     configureLogger("TTP2");
     this->socket = socket;
 
-    if (cryptSecret.compare("") != 0) {
-      this->encryptSecret = cryptSecret;
-      this->decryptSecret = cryptSecret;
+    if (secret.size() != 0) {
+      if (secret.size() != tabcrypt::KEY_SIZE) {
+        throw std::invalid_argument("Wrong secret size");
+      }
+      
+      this->encryptSecret = secret;
+      this->decryptSecret = secret;
       this->useEncryption = true;
       this->useDecryption = true;
     }

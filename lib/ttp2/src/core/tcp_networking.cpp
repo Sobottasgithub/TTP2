@@ -1,7 +1,7 @@
 #include "../../include/core/tcp_networking.h"
-#include "packet_types.h"
-#include "../include/helpers/asn1_decode.h"
-#include "helpers/asn1_encode.h"
+#include "../../include/packet_types.h"
+#include "../../include/helpers/asn1_decode.h"
+#include "../../include/helpers/asn1_encode.h"
 
 #include <tablog_registry.h>
 #include <tablog.h>
@@ -131,7 +131,7 @@ namespace ttp2 {
     }
 
     if (this->useEncryption) {
-      buffer = tabcrypt::encrypt(this->encryptSecret, buffer);
+      // buffer = tabcrypt::encrypt(this->encryptSecret, buffer); TODO
     }
 
     uint32_t netSize = htonl(static_cast<uint32_t>(buffer.size()));
@@ -194,7 +194,7 @@ namespace ttp2 {
     auto &buffer = sessionBuffers[socket];
 
     if (this->useDecryption) {
-      buffer = tabcrypt::decrypt(this->decryptSecret, buffer);
+      // buffer = tabcrypt::decrypt(this->decryptSecret, buffer); TODO
     }
 
     if (buffer.size() < sizeof(uint32_t)) {

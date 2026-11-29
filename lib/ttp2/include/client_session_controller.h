@@ -8,8 +8,8 @@ namespace ttp2 {
   class ClientSessionController: public TcpNetworking
   {
       public:
-        ClientSessionController(std::string ipV4, int port, const std::string cryptSecret = "");
-        ClientSessionController(int &socket, const std::string cryptSecret = "");
+        ClientSessionController(std::string ipV4, int port, const std::span<const unsigned char> secret = {});
+        ClientSessionController(int &socket, const std::span<const unsigned char> secret = {});
         void networkingSession();
         void disconnect() override;
         bool isInitCompleat();

@@ -12,15 +12,21 @@
 #include <thread>
 #include <sys/epoll.h>
 
+#include <tabcrypt.h>
+
 namespace ttp2 {
-  ServerSessionController::ServerSessionController(int serverSocket, int clientSocket, const std::string cryptSecret) {
+  ServerSessionController::ServerSessionController(int serverSocket, int clientSocket, const std::span<const unsigned char> secret) {
     configureLogger("TTP2");
     this->serverSocket = serverSocket;
     this->clientSocket = clientSocket;
 
-    if (cryptSecret.compare("") != 0) {
-      this->encryptSecret = cryptSecret;
-      this->decryptSecret = cryptSecret;
+    if (secret.size() != 0) {
+      if (secret.size() != tabcrypt::KEY_SIZE) {
+        throw std::invalid_argument("Wrong secret size");
+      }
+      
+      this->encryptSecret = secret;
+      this->decryptSecret = secret;
       this->useEncryption = true;
       this->useDecryption = true;
     }
