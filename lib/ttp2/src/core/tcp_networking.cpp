@@ -131,7 +131,20 @@ namespace ttp2 {
     }
 
     if (this->useEncryption) {
-      // buffer = tabcrypt::encrypt(this->encryptSecret, buffer); TODO
+      std::vector<unsigned char> encryptedPacket(buffer.size() + tabcrypt::OVERHEAD);
+      tabcrypt::Error status = tabcrypt::encrypt(this->encryptSecret, buffer, encryptedPacket);
+
+      uint32_t netSize = htonl(static_cast<uint32_t>(encryptedPacket.size()));
+    
+      if (sendBytes(socket, reinterpret_cast<const char *>(&netSize), sizeof(netSize)) != sizeof(netSize)) {
+        return -1;
+      }
+
+      if (sendBytes(socket, reinterpret_cast<const char *>(encryptedPacket.data()), encryptedPacket.size()) != static_cast<ssize_t>(encryptedPacket.size())) {
+        return -1;
+      }
+
+      return 0;
     }
 
     uint32_t netSize = htonl(static_cast<uint32_t>(buffer.size()));
@@ -193,10 +206,6 @@ namespace ttp2 {
 
     auto &buffer = sessionBuffers[socket];
 
-    if (this->useDecryption) {
-      // buffer = tabcrypt::decrypt(this->decryptSecret, buffer); TODO
-    }
-
     if (buffer.size() < sizeof(uint32_t)) {
       return data;
     }
@@ -210,19 +219,40 @@ namespace ttp2 {
       return data;
     }
 
-    std::vector<char> derBuffer(
-        buffer.begin() + sizeof(uint32_t),
-        buffer.begin() + totalMessageSize
-    );
+    if (this->useDecryption) {
+      std::vector<unsigned char> packetBuffer(
+          buffer.begin() + sizeof(uint32_t),
+          buffer.begin() + totalMessageSize
+      );
 
-    buffer.erase(buffer.begin(), buffer.begin() + totalMessageSize);
-    
-    try {
-      return asn1::decode::Decode::decode(derBuffer);
-    } catch (const std::invalid_argument& invalidArgument) {
-      logger->log(tablog::ERROR, invalidArgument.what());
-      return data;
+      std::vector<unsigned char> decryptedMessage(packetBuffer.size() - tabcrypt::OVERHEAD);
+      tabcrypt::Error status = tabcrypt::decrypt(this->decryptSecret, packetBuffer, decryptedMessage);
+
+      std::vector<char> derBuffer(
+        decryptedMessage.begin(),
+        decryptedMessage.end()
+      );
+
+      try {
+        return asn1::decode::Decode::decode(derBuffer);
+      } catch (const std::invalid_argument& invalidArgument) {
+        logger->log(tablog::ERROR, invalidArgument.what());
+        return data;
+      }
+    } else {
+      std::vector<char> derBuffer(
+          buffer.begin() + sizeof(uint32_t),
+          buffer.begin() + totalMessageSize
+      );
+
+      try {
+        return asn1::decode::Decode::decode(derBuffer);
+      } catch (const std::invalid_argument& invalidArgument) {
+        logger->log(tablog::ERROR, invalidArgument.what());
+        return data;
+      }
     }
+    buffer.erase(buffer.begin(), buffer.begin() + totalMessageSize);
   }
 
   TcpNetworking::PacketInfo TcpNetworking::peekResponse() {
