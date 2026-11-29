@@ -58,6 +58,10 @@ CopyFromLocal ::= SEQUENCE {
 	payload OCTET STRING
 }
 
+Mkdir ::= SEQUENCE {
+	dirPath OCTET STRING
+}
+
 Packet ::= SEQUENCE {
 	id INTEGER,
 	payload CHOICE {
@@ -70,7 +74,8 @@ Packet ::= SEQUENCE {
 		universal [6] Universal,
 		ls [7] Ls,
 		lsSolution [8] LsSolution,
-		copyFromLocal [9] CopyFromLocal
+		copyFromLocal [9] CopyFromLocal,
+		mkdir [10] Mkdir
 	}
 } 
 

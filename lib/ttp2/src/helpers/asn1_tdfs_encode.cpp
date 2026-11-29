@@ -57,5 +57,17 @@ namespace ttp2::asn1::encode {
 
       return packet;
     }
+
+    asn1_node encodeMkdir(asn1_node packet, ttp2::Packet::tdfs::Mkdir mkdir) {
+      int status = asn1_write_value(packet, "payload", "mkdir", 0);
+
+      if (status != ASN1_SUCCESS) {
+        throw std::invalid_argument("ASN1 set payload as mkdir failed!");
+      }
+
+      // Write contents
+      ttp2::Asn1Helpers::asn1EncodePayload(mkdir.dirPath, packet, "payload.mkdir.dirPath");
+      return packet;
+    }
   }
 }

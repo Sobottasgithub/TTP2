@@ -45,6 +45,8 @@ const asn1_static_node packets_asn1_tab[] = {
   { "start", 1073741827, NULL },
   { "end", 1073741827, NULL },
   { "payload", 7, NULL },
+  { "Mkdir", 1610612741, NULL },
+  { "dirPath", 7, NULL },
   { "Packet", 536870917, NULL },
   { "id", 1073741827, NULL },
   { "payload", 536870930, NULL },
@@ -66,7 +68,9 @@ const asn1_static_node packets_asn1_tab[] = {
   { NULL, 2056, "7"},
   { "lsSolution", 1610620930, "LsSolution"},
   { NULL, 2056, "8"},
-  { "copyFromLocal", 536879106, "CopyFromLocal"},
+  { "copyFromLocal", 1610620930, "CopyFromLocal"},
   { NULL, 2056, "9"},
+  { "mkdir", 536879106, "Mkdir"},
+  { NULL, 2056, "10"},
   { NULL, 0, NULL }
 };

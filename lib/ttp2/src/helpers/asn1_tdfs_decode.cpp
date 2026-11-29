@@ -1,5 +1,6 @@
 #include "../../include/helpers/asn1_tdfs_decode.h"
 #include "../../include/helpers/asn1_helpers.h"
+#include <libtasn1.h>
 
 namespace ttp2::asn1::decode {
   namespace tdfs {
@@ -28,6 +29,12 @@ namespace ttp2::asn1::decode {
       copyFromLocal.payload = ttp2::Asn1Helpers::bufferToTable(buffer.data(), buffer.size());
 
       return copyFromLocal;
+    }
+
+    ttp2::Packet::tdfs::Mkdir decodeMkdir(asn1_node packet) {
+      ttp2::Packet::tdfs::Mkdir mkdir;
+      mkdir.dirPath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.mkdir.dirPath");
+      return mkdir; 
     }
   }
 }

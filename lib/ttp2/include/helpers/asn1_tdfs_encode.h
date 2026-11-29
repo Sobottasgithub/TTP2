@@ -13,6 +13,7 @@ namespace ttp2::asn1::encode {
     asn1_node encodeLs(asn1_node packet, ttp2::Packet::tdfs::Ls ls);
     asn1_node encodeLsSolution(asn1_node packet, ttp2::Packet::tdfs::LsSolution lsSolution);
     asn1_node encodeCopyFromLocal(asn1_node packet, ttp2::Packet::tdfs::CopyFromLocal copyFromLocal);
+    asn1_node encodeMkdir(asn1_node packet, ttp2::Packet::tdfs::Mkdir mkdir);
   }
 }
 
