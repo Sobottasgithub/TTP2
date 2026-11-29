@@ -77,11 +77,11 @@
         "tablog": "tablog"
       },
       "locked": {
-        "lastModified": 1795951857,
-        "narHash": "sha256-0du+xpbEPuIJZULWVZD955gRy8p4rDadEXm3821bseo=",
+        "lastModified": 1795982797,
+        "narHash": "sha256-5M7QSPDU48v2+e9fIKrIMAWnZ/jlYnScNqlTwtigGew=",
         "owner": "Sobottasgithub",
         "repo": "tabcrypt",
-        "rev": "abb816fd52c43e6690f7a5cdeaaacf9a433cc982",
+        "rev": "46a7d9f8dfe832696190bbb9ec8e50f3412cb7b9",
         "type": "github"
       },
       "original": {
