@@ -2,6 +2,7 @@
 #define SERVER_SESSION_CONTROLLER_H
 
 #include "core/tcp_networking.h"
+#include <netinet/tcp.h>
 #include <sys/epoll.h>
 
 namespace ttp2 {
@@ -21,6 +22,17 @@ namespace ttp2 {
 
         void sendResponseSession();
         void receiveRequestSession();
+
+        using TcpNetworking::hasResponse;
+        using TcpNetworking::popResponse;
+        using TcpNetworking::getResponseQueueSize;
+        using TcpNetworking::pushRequest;
+
+        using TcpNetworking::sendMessage;
+        using TcpNetworking::sendPacket;
+        using TcpNetworking::receiveMessage;
+
+        using TcpNetworking::peekResponse;
   };
 }
 
