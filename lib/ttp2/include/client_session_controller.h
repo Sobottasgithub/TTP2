@@ -25,6 +25,17 @@ namespace ttp2 {
 
         void sendRequestSession();
         void receiveResponseSession();
+
+        using TcpNetworking::hasRequest;
+        using TcpNetworking::popRequest;
+        using TcpNetworking::getRequestQueueSize;
+        using TcpNetworking::pushResponse;
+
+        using TcpNetworking::sendMessage;
+        using TcpNetworking::sendPacket;
+        using TcpNetworking::receiveMessage;
+
+        using TcpNetworking::peekRequest;
   };
 }
 
