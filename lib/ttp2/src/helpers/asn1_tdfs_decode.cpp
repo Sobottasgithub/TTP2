@@ -33,8 +33,9 @@ namespace ttp2::asn1::decode {
 
     ttp2::Packet::tdfs::Mkdir decodeMkdir(asn1_node packet) {
       ttp2::Packet::tdfs::Mkdir mkdir;
+      mkdir.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.mkdir.requestId");
       mkdir.dirPath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.mkdir.dirPath");
-      return mkdir; 
+      return mkdir;
     }
   }
 }

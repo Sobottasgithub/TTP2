@@ -66,6 +66,7 @@ namespace ttp2::asn1::encode {
       }
 
       // Write contents
+      ttp2::Asn1Helpers::asn1EncodePayload(mkdir.requestId, packet, "payload.mkdir.requestId");
       ttp2::Asn1Helpers::asn1EncodePayload(mkdir.dirPath, packet, "payload.mkdir.dirPath");
       return packet;
     }

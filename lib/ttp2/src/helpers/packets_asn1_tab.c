@@ -46,6 +46,7 @@ const asn1_static_node packets_asn1_tab[] = {
   { "end", 1073741827, NULL },
   { "payload", 7, NULL },
   { "Mkdir", 1610612741, NULL },
+  { "requestId", 1073741827, NULL },
   { "dirPath", 7, NULL },
   { "Packet", 536870917, NULL },
   { "id", 1073741827, NULL },
