@@ -233,6 +233,8 @@ namespace ttp2 {
         decryptedMessage.end()
       );
 
+      buffer.erase(buffer.begin(), buffer.begin() + totalMessageSize);
+
       try {
         return asn1::decode::Decode::decode(derBuffer);
       } catch (const std::invalid_argument& invalidArgument) {
@@ -245,6 +247,8 @@ namespace ttp2 {
           buffer.begin() + totalMessageSize
       );
 
+      buffer.erase(buffer.begin(), buffer.begin() + totalMessageSize);
+
       try {
         return asn1::decode::Decode::decode(derBuffer);
       } catch (const std::invalid_argument& invalidArgument) {
@@ -252,7 +256,6 @@ namespace ttp2 {
         return data;
       }
     }
-    buffer.erase(buffer.begin(), buffer.begin() + totalMessageSize);
   }
 
   TcpNetworking::PacketInfo TcpNetworking::peekResponse() {
