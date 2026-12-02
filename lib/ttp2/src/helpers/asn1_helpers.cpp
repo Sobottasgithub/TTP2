@@ -83,7 +83,7 @@ namespace ttp2 {
   }
 
   asn1_node Asn1Helpers::asn1EncodePayload(bool payload, asn1_node packet, const char* asn1Key) {
-    std::string payloadString = payload ? "T" : "F";
+    std::string payloadString = payload ? "TRUE" : "FALSE";
     int status = asn1_write_value(packet, asn1Key,
                               payloadString.c_str(), 0);
 

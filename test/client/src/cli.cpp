@@ -15,6 +15,7 @@
 #include <thread>
 #include <arrow/csv/api.h>
 #include <arrow/io/api.h>
+#include <variant>
 
 namespace test {
   Cli::Cli() {
@@ -131,6 +132,9 @@ namespace test {
             std::cout << "ID: " << packet.id << std::endl;
             std::cout << copyFromLocal.payload->ToString() << std::endl;
             std::cout << "---------------------" << std::endl;
+        } else if (std::holds_alternative<ttp2::Packet::tdfs::Mkdir>(packet.payload)) {
+          ttp2::Packet::tdfs::Mkdir mkdir = std::get<ttp2::Packet::tdfs::Mkdir>(packet.payload);
+          std::cout << "TDFS: " << mkdir.status << std::endl;
         }
     }
   }
@@ -227,12 +231,12 @@ namespace test {
   }
   
   void Cli::tdfsOptions() {
-      int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\noption:");
+      int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Mkdir\noption:");
+      ttp2::Packet::Packet packet;
 
       if (tdfsOption == 0) {
         std::cout << "Back!" << std::endl;
       } else if (tdfsOption == 1) {
-        ttp2::Packet::Packet packet;
         ttp2::Packet::tdfs::Ls ls;
         ls.requestId = 1;
         ls.directory = "/home/test";
@@ -240,7 +244,6 @@ namespace test {
         this->clientSessionController->pushRequest(packet);
         std::cout << "Done!" << std::endl;
       } else if (tdfsOption == 2) {
-        ttp2::Packet::Packet packet;
         ttp2::Packet::tdfs::LsSolution lsSolution;
         lsSolution.requestId = 1;
         lsSolution.content = {"item1.txt", "item2.txt", "dir1/"};
@@ -249,12 +252,18 @@ namespace test {
         std::cout << "Done!" << std::endl;
       } else if (tdfsOption == 3) {
         std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
-        ttp2::Packet::Packet packet;
         ttp2::Packet::tdfs::CopyFromLocal copyFromLocal;
         copyFromLocal.start = 0;
         copyFromLocal.end = table->num_rows();
         copyFromLocal.payload = table;
         packet.payload = copyFromLocal;
+        this->clientSessionController->pushRequest(packet);
+
+        std::cout << "Done!" << std::endl;
+      } else if (tdfsOption == 4) {
+        ttp2::Packet::tdfs::Mkdir mkdir;
+        mkdir.status = false;
+        packet.payload = mkdir;
         this->clientSessionController->pushRequest(packet);
 
         std::cout << "Done!" << std::endl;
