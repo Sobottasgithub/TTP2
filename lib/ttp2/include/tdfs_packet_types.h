@@ -28,6 +28,8 @@ namespace ttp2::Packet {
     struct Mkdir {
       int requestId = 0;
       std::string dirPath = "";
+      std::string currentDirPath = "";
+      bool status = true;
     };
   }
 }

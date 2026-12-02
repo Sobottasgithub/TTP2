@@ -60,7 +60,9 @@ CopyFromLocal ::= SEQUENCE {
 
 Mkdir ::= SEQUENCE {
 	requestId INTEGER,
-	dirPath OCTET STRING
+	dirPath OCTET STRING,
+	currentDirPath OCTET STRING,
+	status BOOLEAN
 }
 
 Packet ::= SEQUENCE {
