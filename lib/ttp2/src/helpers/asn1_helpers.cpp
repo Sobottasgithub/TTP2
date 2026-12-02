@@ -82,6 +82,19 @@ namespace ttp2 {
     return packet;
   }
 
+  asn1_node Asn1Helpers::asn1EncodePayload(bool payload, asn1_node packet, const char* asn1Key) {
+    std::string payloadString = payload ? "T" : "F";
+    int status = asn1_write_value(packet, asn1Key,
+                              payloadString.c_str(), 0);
+
+    if (status != ASN1_SUCCESS) {
+      std::string asn1KeyString = asn1Key;
+      tablog::TablogRegistry::getInstance().get("TTP2")->log(tablog::ERROR, "ASN1 set " + asn1KeyString + " failed!");
+    }
+
+    return packet;
+  }
+
   std::string Asn1Helpers::asn1DecodePayloadString(asn1_node packet, const char* asn1Key) {
     int payloadLen = 0;
     std::vector<char> payloadStr(payloadLen);
@@ -161,6 +174,21 @@ namespace ttp2 {
     }
 
     return result;
+  }
+
+  bool Asn1Helpers::asn1DecodePayloadBool(asn1_node packet, const char* asn1Key) {
+    int payloadLen = 0;
+    std::vector<char> payloadBytes(payloadLen);
+    asn1_read_value(packet, asn1Key, nullptr, &payloadLen);
+    if (payloadLen > 0) {
+      payloadBytes.resize(payloadLen);
+      asn1_read_value(packet, asn1Key, payloadBytes.data(),
+                      &payloadLen);
+    }
+    if (!payloadBytes.empty() && (payloadBytes[0] == 'T' || payloadBytes[0] == 't')) {
+      return true;
+    }
+    return false;
   }
 
   std::shared_ptr<arrow::Buffer> Asn1Helpers::tableToBuffer(const std::shared_ptr<arrow::Table>& table) {
