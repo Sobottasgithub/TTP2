@@ -65,6 +65,13 @@ Mkdir ::= SEQUENCE {
 	status BOOLEAN
 }
 
+Cd ::= SEQUENCE {
+	requestId INTEGER,
+	dirPath OCTET STRING,
+	currentDirPath OCTET STRING,
+	status BOOLEAN
+}
+
 Packet ::= SEQUENCE {
 	id INTEGER,
 	payload CHOICE {
@@ -78,7 +85,8 @@ Packet ::= SEQUENCE {
 		ls [7] Ls,
 		lsSolution [8] LsSolution,
 		copyFromLocal [9] CopyFromLocal,
-		mkdir [10] Mkdir
+		mkdir [10] Mkdir,
+		cd [11] Cd
 	}
 } 
 

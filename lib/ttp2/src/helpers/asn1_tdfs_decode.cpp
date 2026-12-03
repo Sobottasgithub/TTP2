@@ -1,5 +1,6 @@
 #include "../../include/helpers/asn1_tdfs_decode.h"
 #include "../../include/helpers/asn1_helpers.h"
+#include "tdfs_packet_types.h"
 #include <libtasn1.h>
 
 namespace ttp2::asn1::decode {
@@ -38,6 +39,15 @@ namespace ttp2::asn1::decode {
       mkdir.currentDirPath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.mkdir.currentDirPath");
       mkdir.status = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.mkdir.status");
       return mkdir;
+    }
+
+    ttp2::Packet::tdfs::Cd decodeCd(asn1_node packet) {
+      ttp2::Packet::tdfs::Cd cd;
+      cd.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.cd.requestId");
+      cd.dirPath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.cd.dirPath");
+      cd.currentDirPath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.cd.currentDirPath");
+      cd.status = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.cd.status");
+      return cd;
     }
   }
 }

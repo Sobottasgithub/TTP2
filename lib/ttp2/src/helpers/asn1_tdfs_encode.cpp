@@ -72,5 +72,20 @@ namespace ttp2::asn1::encode {
       ttp2::Asn1Helpers::asn1EncodePayload(mkdir.status, packet, "payload.mkdir.status");
       return packet;
     }
+
+    asn1_node encodeCd(asn1_node packet, ttp2::Packet::tdfs::Cd cd) {
+      int status = asn1_write_value(packet, "payload", "cd", 0);
+
+      if (status != ASN1_SUCCESS) {
+        throw std::invalid_argument("ASN1 set payload as cd failed!");
+      }
+
+      // Write contents
+      ttp2::Asn1Helpers::asn1EncodePayload(cd.requestId, packet, "payload.cd.requestId");
+      ttp2::Asn1Helpers::asn1EncodePayload(cd.dirPath, packet, "payload.cd.dirPath");
+      ttp2::Asn1Helpers::asn1EncodePayload(cd.currentDirPath, packet, "payload.cd.currentDirPath");
+      ttp2::Asn1Helpers::asn1EncodePayload(cd.status, packet, "payload.cd.status");
+      return packet;
+    }
   }
 }

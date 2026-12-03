@@ -132,9 +132,11 @@ namespace test {
             std::cout << "ID: " << packet.id << std::endl;
             std::cout << copyFromLocal.payload->ToString() << std::endl;
             std::cout << "---------------------" << std::endl;
-        } else if (std::holds_alternative<ttp2::Packet::tdfs::Mkdir>(packet.payload)) {
-          ttp2::Packet::tdfs::Mkdir mkdir = std::get<ttp2::Packet::tdfs::Mkdir>(packet.payload);
-          std::cout << "TDFS: " << mkdir.status << std::endl;
+        } else if (std::holds_alternative<ttp2::Packet::tdfs::Cd>(packet.payload)) {
+          std::cout << "------ TDFS Cd ------" << std::endl;
+          ttp2::Packet::tdfs::Cd cd = std::get<ttp2::Packet::tdfs::Cd>(packet.payload);
+          std::cout << "TDFS cd: " << cd.status << std::endl;
+          std::cout << "---------------------" << std::endl;
         }
     }
   }
@@ -231,7 +233,7 @@ namespace test {
   }
   
   void Cli::tdfsOptions() {
-      int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Mkdir\noption:");
+      int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\noption:");
       ttp2::Packet::Packet packet;
 
       if (tdfsOption == 0) {
@@ -261,9 +263,9 @@ namespace test {
 
         std::cout << "Done!" << std::endl;
       } else if (tdfsOption == 4) {
-        ttp2::Packet::tdfs::Mkdir mkdir;
-        mkdir.status = false;
-        packet.payload = mkdir;
+        ttp2::Packet::tdfs::Cd cd;
+        cd.status = false;
+        packet.payload = cd;
         this->clientSessionController->pushRequest(packet);
 
         std::cout << "Done!" << std::endl;

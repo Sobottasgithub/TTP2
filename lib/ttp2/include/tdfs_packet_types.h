@@ -31,6 +31,13 @@ namespace ttp2::Packet {
       std::string currentDirPath = "";
       bool status = true;
     };
+
+    struct Cd {
+      int requestId = 0;
+      std::string dirPath = "";
+      std::string currentDirPath = "";
+      bool status = true;
+    };
   }
 }
 

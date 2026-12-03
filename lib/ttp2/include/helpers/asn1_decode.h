@@ -22,7 +22,7 @@ namespace ttp2::asn1::decode {
       static ttp2::Packet::Viewport decodeViewport(asn1_node packet);
       static ttp2::Packet::TqlQuery decodeTqlQuery(asn1_node packet);
       static ttp2::Packet::Error decodeError(asn1_node packet);
-      static ttp2::Packet::Universal decodeUniversal(asn1_node packet);      
+      static ttp2::Packet::Universal decodeUniversal(asn1_node packet);
   };
 }
 
