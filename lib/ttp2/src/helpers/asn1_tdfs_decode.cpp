@@ -16,6 +16,7 @@ namespace ttp2::asn1::decode {
       ttp2::Packet::tdfs::LsSolution lsSolution;
       lsSolution.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.lsSolution.requestId");
       lsSolution.content = ttp2::Asn1Helpers::asn1DecodePayloadVector(packet, "payload.lsSolution.directoryItems");
+      lsSolution.status = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.lsSolution.status");
       return lsSolution;
     }
 

@@ -125,6 +125,8 @@ namespace test {
             std::cout << item << std::flush;
         }
         std::cout << std::endl;
+        std::cout << lsSolution.status << std::endl;
+        std::cout << std::endl;
         std::cout << "---------------------" << std::endl;
       } else if (std::holds_alternative<ttp2::Packet::tdfs::CopyFromLocal>(packet.payload)) {
         ttp2::Packet::tdfs::CopyFromLocal copyFromLocal = std::get<ttp2::Packet::tdfs::CopyFromLocal>(packet.payload);
@@ -249,6 +251,7 @@ namespace test {
       ttp2::Packet::tdfs::LsSolution lsSolution;
       lsSolution.requestId = 1;
       lsSolution.content = {"item1.txt", "item2.txt", "dir1/"};
+      lsSolution.status = false;
       packet.payload = lsSolution;
       this->clientSessionController->pushRequest(packet);
       std::cout << "Done!" << std::endl;

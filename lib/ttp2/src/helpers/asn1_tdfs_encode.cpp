@@ -28,6 +28,7 @@ namespace ttp2::asn1::encode {
       // Write contents
       ttp2::Asn1Helpers::asn1EncodePayload(lsSolution.requestId, packet, "payload.lsSolution.requestId");
       ttp2::Asn1Helpers::asn1EncodePayload(lsSolution.content, packet, "payload.lsSolution.directoryItems");
+      ttp2::Asn1Helpers::asn1EncodePayload(lsSolution.status, packet, "payload.lsSolution.status");
       return packet;
     }
 

@@ -16,6 +16,7 @@ namespace ttp2::Packet {
     struct LsSolution {
       int requestId = 0;
       std::vector<std::string> content = {};
+      bool status = true;
     };
 
     struct CopyFromLocal {

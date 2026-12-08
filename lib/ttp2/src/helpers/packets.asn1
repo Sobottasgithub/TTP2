@@ -48,7 +48,8 @@ Ls ::= SEQUENCE {
 
 LsSolution ::= SEQUENCE {
 	requestId INTEGER,
-	directoryItems SEQUENCE OF UTF8String
+	directoryItems SEQUENCE OF UTF8String,
+	status BOOLEAN
 }
 
 CopyFromLocal ::= SEQUENCE {
