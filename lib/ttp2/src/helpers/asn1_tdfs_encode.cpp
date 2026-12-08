@@ -3,6 +3,19 @@
 
 namespace ttp2::asn1::encode {
   namespace tdfs {
+    asn1_node encodeFloatingNode(asn1_node packet, ttp2::Packet::tdfs::FloatingNode floatingNode) {
+      // Write structure
+      int status = asn1_write_value(packet, "payload", "floatingNode", 0);
+
+      if (status != ASN1_SUCCESS) {
+        throw std::invalid_argument("ASN1 set payload as FloatingNode failed!");
+      }
+
+      // Write contents
+      ttp2::Asn1Helpers::asn1EncodePayload(floatingNode.isFloating, packet, "payload.floatingNode.isFloating");
+      return packet;
+    }
+
     asn1_node encodeLs(asn1_node packet, ttp2::Packet::tdfs::Ls ls) {
       // Write structure
       int status = asn1_write_value(packet, "payload", "ls", 0);
