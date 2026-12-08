@@ -10,6 +10,7 @@ extern const asn1_static_node packets_asn1_tab[];
 
 namespace ttp2::asn1::decode {
   namespace tdfs {
+    ttp2::Packet::tdfs::FloatingNode decodeFloatingNode(asn1_node packet);
     ttp2::Packet::tdfs::Ls decodeLs(asn1_node packet);
     ttp2::Packet::tdfs::LsSolution decodeLsSolution(asn1_node packet);
     ttp2::Packet::tdfs::CopyFromLocal decodeCopyFromLocal(asn1_node packet);

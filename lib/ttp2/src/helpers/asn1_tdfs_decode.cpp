@@ -5,6 +5,12 @@
 
 namespace ttp2::asn1::decode {
   namespace tdfs {
+    ttp2::Packet::tdfs::FloatingNode decodeFloatingNode(asn1_node packet) {
+      ttp2::Packet::tdfs::FloatingNode floatingNode;
+      floatingNode.isFloating = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.floatingNode.isFloating");
+      return floatingNode;
+    }
+
     ttp2::Packet::tdfs::Ls decodeLs(asn1_node packet) {
       ttp2::Packet::tdfs::Ls ls;
       ls.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.ls.requestId");

@@ -44,6 +44,8 @@ namespace ttp2::asn1::decode {
         data.payload = decodeError(packet);
       } else if (typeNameString == "universal") {
         data.payload = decodeUniversal(packet);
+      } else if (typeNameString == "floatingNode") {
+        data.payload = tdfs::decodeFloatingNode(packet);
       } else if (typeNameString == "ls") {
         data.payload = tdfs::decodeLs(packet);
       } else if (typeNameString == "lsSolution") {
