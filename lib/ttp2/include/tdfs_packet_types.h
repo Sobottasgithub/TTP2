@@ -8,6 +8,10 @@
 
 namespace ttp2::Packet {
   namespace tdfs {
+    struct FloatingNode {
+      bool isFloating = true;
+    };
+    
     struct Ls {
       int requestId = 0;
       std::string directory = "";

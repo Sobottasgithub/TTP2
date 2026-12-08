@@ -41,6 +41,10 @@ Universal ::= SEQUENCE {
 }
 
 -- TDFS specific
+FloatingNode ::= SEQUENCE {
+	isFloating BOOLEAN
+}
+
 Ls ::= SEQUENCE {
 	requestId INTEGER,
 	directory OCTET STRING
@@ -83,11 +87,12 @@ Packet ::= SEQUENCE {
 		tqlQuery [4] TqlQuery,
 		error [5] Error,
 		universal [6] Universal,
-		ls [7] Ls,
-		lsSolution [8] LsSolution,
-		copyFromLocal [9] CopyFromLocal,
-		mkdir [10] Mkdir,
-		cd [11] Cd
+		floatingNode [7] FloatingNode,
+		ls [8] Ls,
+		lsSolution [9] LsSolution,
+		copyFromLocal [10] CopyFromLocal,
+		mkdir [11] Mkdir,
+		cd [12] Cd
 	}
 } 
 
