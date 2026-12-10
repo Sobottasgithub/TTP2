@@ -5,8 +5,15 @@
 #include "peer_session_controller.h"
 #include "packet_types.h"
 
+#include <arrow/table.h>
 #include <iostream>
+#include <memory>
 #include <thread>
+#include <variant>
+#include <filesystem>
+#include <arrow/csv/options.h>
+#include <arrow/csv/api.h>
+#include <arrow/io/file.h>
 
 namespace test {
   Cli::Cli() {
@@ -19,7 +26,7 @@ namespace test {
     });
     
     while (peerSessionController->isConnected()) {
-      int option = requestInt("(0) exit\n(1) send\n(2) receive\n(3) benchmark\nchoose option: ");
+      int option = requestInt("(0) exit\n(1) send\n(2) receive\n(3) benchmark\n(4) File\nchoose option: ");
       
       std::string receiverIp = "";
       int receiverPort = 0;
@@ -48,6 +55,7 @@ namespace test {
         } case 2: {
           while (peerSessionController->hasPacket()) {
             ttp2::PeerSessionController::AddressedPacket receivedPacket = peerSessionController->popReceivedPacket();
+
             std::cout << "-------------Start-------------" << std::endl;
             std::cout << "IP: " << receivedPacket.ip << std::endl;
             std::cout << "PORT: " << receivedPacket.port << std::endl;
@@ -55,6 +63,9 @@ namespace test {
             if (std::holds_alternative<ttp2::Packet::Standard>(receivedPacket.packet.payload)) {
               ttp2::Packet::Standard standard = std::get<ttp2::Packet::Standard>(receivedPacket.packet.payload);
               std::cout << "Payload: " << standard.payload << std::endl;
+            } else if (std::holds_alternative<ttp2::Packet::File>(receivedPacket.packet.payload)) {
+              ttp2::Packet::File file = std::get<ttp2::Packet::File>(receivedPacket.packet.payload);
+              std::cout << "FILE: " << file.payload->ToString() << std::endl;
             }
             std::cout << "------------- End -------------" << std::endl;
           }
@@ -69,6 +80,19 @@ namespace test {
           }
           std::cout << "Done..." << std::endl;
           continue;          
+        } case 4: {
+          receiverIp = requestString("Server ip: ");
+          receiverPort = requestInt("Server port: ");
+
+          ttp2::Packet::File file;
+          file.payload = openCsvFile();
+          packet.payload = file;
+          addressPacket.ip = receiverIp.c_str();
+          addressPacket.port = receiverPort;
+          addressPacket.packet = packet;
+
+          peerSessionController->sendPacket(addressPacket);
+          continue;
         } default: {
           std::cout << "Unknown option!" << std::endl;
         }
@@ -78,5 +102,42 @@ namespace test {
     if (networkingSession.joinable()) {
       networkingSession.join();
     }
+  }
+
+
+  std::shared_ptr<arrow::Table> Cli::openCsvFile() {
+    std::string filePath { "" };
+    do {
+      if (filePath.length() > 0 && !std::filesystem::exists(filePath)) {
+          std::cout << "Incorrect filepath!" << std::endl;
+      }
+      filePath = requestString("(string) Filepath: ");
+    } while (!std::filesystem::exists(filePath));
+
+    arrow::io::IOContext ioContext = arrow::io::default_io_context();
+
+    arrow::Result<std::shared_ptr<arrow::io::ReadableFile>> maybeFile = arrow::io::ReadableFile::Open(filePath);
+    std::shared_ptr<arrow::io::InputStream> fileInput = *maybeFile;
+
+    arrow::csv::ReadOptions readOptions = arrow::csv::ReadOptions::Defaults();
+    arrow::csv::ParseOptions parseOptions = arrow::csv::ParseOptions::Defaults();
+    arrow::csv::ConvertOptions convertOptions = arrow::csv::ConvertOptions::Defaults();
+
+    arrow::Result<std::shared_ptr<arrow::csv::TableReader>> maybeReader = arrow::csv::TableReader::Make(ioContext,
+                                                    fileInput,
+                                                    readOptions,
+                                                    parseOptions,
+                                                    convertOptions);
+    if (!maybeReader.ok()) {
+     std::cout << "Error while instantiating TableReader!" << std::endl;
+    }
+    std::shared_ptr<arrow::csv::TableReader> reader = *maybeReader;
+
+    arrow::Result<std::shared_ptr<arrow::Table>> maybeTable = reader->Read();
+    if (!maybeTable.ok()) {
+      std::cout << "Error while read table from CSV file!" << std::endl;
+    }
+    std::shared_ptr<arrow::Table> table = *maybeTable;
+    return table;
   }
 }
