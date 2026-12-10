@@ -90,19 +90,31 @@ namespace ttp2 {
   
   void PeerSessionController::sendSession() {
     while (isConnected()) {
-      std::unique_lock<std::mutex> lock(sendMutex);
-      if (this->sendQueue.size() > 0) {
-        AddressedPacket addressedPacket = this->sendQueue.at(0);
-        this->sendQueue.erase(this->sendQueue.begin());
-        sendPacketTo(addressedPacket.ip, addressedPacket.port, addressedPacket.packet);
+      {
+        std::unique_lock<std::mutex> lock(sendMutex);
+        sendConditionalVariable.wait(lock, [this] {
+          return !this->sendQueue.empty() || !isConnected();
+        });
+
+        if (!isConnected()) {
+          break;
+        }
+
+        if (this->sendQueue.size() > 0) {
+          AddressedPacket addressedPacket = this->sendQueue.at(0);
+          this->sendQueue.erase(this->sendQueue.begin());
+          sendPacketTo(addressedPacket.ip, addressedPacket.port, addressedPacket.packet);
+        }
       }
-      lock.unlock();
     }
   }
 
   void PeerSessionController::sendPacket(AddressedPacket addressedPacket) {
-    std::lock_guard<std::mutex> lock(sendMutex);
-    sendQueue.push_back(addressedPacket);
+    {
+      std::lock_guard<std::mutex> lock(sendMutex);
+      sendQueue.push_back(addressedPacket);
+    }
+    sendConditionalVariable.notify_one();
   }
   
   PeerSessionController::AddressedPacket PeerSessionController::popReceivedPacket() {
@@ -130,11 +142,14 @@ namespace ttp2 {
   }
   
   void PeerSessionController::disconnect() {
-    std::lock_guard<std::mutex> lock(connectedMutex);
-    logger->log(tablog::DEBUG, "Disconnect");
-    this->connected = false;
+    {
+      std::lock_guard<std::mutex> lock(connectedMutex);
+      logger->log(tablog::DEBUG, "Disconnect");
+      this->connected = false;
+    }
     close(this->sendSocket);
     close(this->receiveSocket);
     close(this->epollFd);
+    sendConditionalVariable.notify_all();
   }
 }

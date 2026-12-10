@@ -6,6 +6,7 @@
 
 #include <vector>
 #include <mutex>
+#include <condition_variable>
 
 namespace ttp2 {
   class PeerSessionController : public UdpNetworking {
@@ -30,7 +31,9 @@ namespace ttp2 {
       std::mutex connectedMutex;
       std::mutex receiveMutex;
       std::mutex sendMutex;
-      
+
+      std::condition_variable sendConditionalVariable;
+
       std::vector<AddressedPacket> receivedQueue = {};
       std::vector<AddressedPacket> sendQueue = {};
 
