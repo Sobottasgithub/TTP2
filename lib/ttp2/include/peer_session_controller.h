@@ -23,6 +23,7 @@ namespace ttp2 {
       void sendPacket(AddressedPacket addressedPacket);
       AddressedPacket popReceivedPacket();
       AddressedPacket popReceivedPacket(int index);
+      int receiveQueueSize();
       bool hasPacket();
 
       bool isConnected();

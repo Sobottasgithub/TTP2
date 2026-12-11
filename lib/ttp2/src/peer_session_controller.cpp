@@ -131,6 +131,11 @@ namespace ttp2 {
     }
     return addressedPacket;
   }
+
+  int PeerSessionController::receiveQueueSize() {
+    std::lock_guard<std::mutex> lock(receiveMutex);
+    return this->receivedQueue.size();
+  }
   
   bool PeerSessionController::hasPacket() {
     std::lock_guard<std::mutex> lock(receiveMutex);
