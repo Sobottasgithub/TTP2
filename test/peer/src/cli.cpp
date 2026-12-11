@@ -8,6 +8,7 @@
 #include <arrow/table.h>
 #include <iostream>
 #include <memory>
+#include <string>
 #include <thread>
 #include <variant>
 #include <filesystem>
@@ -26,7 +27,7 @@ namespace test {
     });
     
     while (peerSessionController->isConnected()) {
-      int option = requestInt("(0) exit\n(1) send\n(2) receive\n(3) benchmark\n(4) File\nchoose option: ");
+      int option = requestInt("(0) exit\n(1) send\n(2) receive\n(3) receive pos\n(4) benchmark\n(5) File\nchoose option: ");
       
       std::string receiverIp = "";
       int receiverPort = 0;
@@ -55,22 +56,26 @@ namespace test {
         } case 2: {
           while (peerSessionController->hasPacket()) {
             ttp2::PeerSessionController::AddressedPacket receivedPacket = peerSessionController->popReceivedPacket();
-
-            std::cout << "-------------Start-------------" << std::endl;
-            std::cout << "IP: " << receivedPacket.ip << std::endl;
-            std::cout << "PORT: " << receivedPacket.port << std::endl;
-            std::cout << "ID: " << receivedPacket.packet.id << std::endl;
-            if (std::holds_alternative<ttp2::Packet::Standard>(receivedPacket.packet.payload)) {
-              ttp2::Packet::Standard standard = std::get<ttp2::Packet::Standard>(receivedPacket.packet.payload);
-              std::cout << "Payload: " << standard.payload << std::endl;
-            } else if (std::holds_alternative<ttp2::Packet::File>(receivedPacket.packet.payload)) {
-              ttp2::Packet::File file = std::get<ttp2::Packet::File>(receivedPacket.packet.payload);
-              std::cout << "FILE: " << file.payload->ToString() << std::endl;
-            }
-            std::cout << "------------- End -------------" << std::endl;
+            displayReceived(receivedPacket);
           }
           continue;
         } case 3: {
+          int receivedPacketQueueSize = peerSessionController->receiveQueueSize();
+          if (receivedPacketQueueSize == 0) {
+            std::cout << "No packets received yet" << std::endl;
+            continue;
+          }
+          std::cout << "(max index start: 0 end: " + std::to_string(receivedPacketQueueSize-1) + "\n-1 to cancel" << std::endl;
+          int index = requestInt("Packet index: ");
+          if (index <= -1 || index >= receivedPacketQueueSize) {
+            continue;
+          }
+
+          ttp2::PeerSessionController::AddressedPacket receivedPacket = peerSessionController->popReceivedPacket(index);
+          displayReceived(receivedPacket);
+
+          continue;
+        } case 4: {
           std::thread benchmarkThread([this, &peerSessionController] {
             benchmark::Benchmark benchmark(peerSessionController);
           });
@@ -80,7 +85,7 @@ namespace test {
           }
           std::cout << "Done..." << std::endl;
           continue;          
-        } case 4: {
+        } case 5: {
           receiverIp = requestString("Server ip: ");
           receiverPort = requestInt("Server port: ");
 
@@ -104,6 +109,20 @@ namespace test {
     }
   }
 
+  void Cli::displayReceived(ttp2::PeerSessionController::AddressedPacket receivedPacket) {
+    std::cout << "-------------Start-------------" << std::endl;
+    std::cout << "IP: " << receivedPacket.ip << std::endl;
+    std::cout << "PORT: " << receivedPacket.port << std::endl;
+    std::cout << "ID: " << receivedPacket.packet.id << std::endl;
+    if (std::holds_alternative<ttp2::Packet::Standard>(receivedPacket.packet.payload)) {
+      ttp2::Packet::Standard standard = std::get<ttp2::Packet::Standard>(receivedPacket.packet.payload);
+      std::cout << "Payload: " << standard.payload << std::endl;
+    } else if (std::holds_alternative<ttp2::Packet::File>(receivedPacket.packet.payload)) {
+      ttp2::Packet::File file = std::get<ttp2::Packet::File>(receivedPacket.packet.payload);
+      std::cout << "FILE: " << file.payload->ToString() << std::endl;
+    }
+    std::cout << "------------- End -------------" << std::endl;
+  }
 
   std::shared_ptr<arrow::Table> Cli::openCsvFile() {
     std::string filePath { "" };

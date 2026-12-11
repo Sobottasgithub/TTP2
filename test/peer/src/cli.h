@@ -2,12 +2,14 @@
 #define CLI_H
 
 #include <arrow/table.h>
+#include "peer_session_controller.h"
 
 namespace test {
   class Cli {
     public:
       Cli();
     private:
+      void displayReceived(ttp2::PeerSessionController::AddressedPacket receivedPacket);
       std::shared_ptr<arrow::Table> openCsvFile();
   };
 }
