@@ -12,16 +12,17 @@ namespace ttp2 {
   class PeerSessionController : public UdpNetworking {
     public:
       struct AddressedPacket {
-        std::string ip;
+        std::string ip = "";
         int port = 0;
         Packet::Packet packet;
       };
-      
+
       PeerSessionController(const char *ip, int port, const std::span<const unsigned char> secret = {});
       void networkingSession();
 
       void sendPacket(AddressedPacket addressedPacket);
       AddressedPacket popReceivedPacket();
+      AddressedPacket popReceivedPacket(int index);
       bool hasPacket();
 
       bool isConnected();

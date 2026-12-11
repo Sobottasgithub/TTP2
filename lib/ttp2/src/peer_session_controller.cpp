@@ -118,11 +118,15 @@ namespace ttp2 {
   }
   
   PeerSessionController::AddressedPacket PeerSessionController::popReceivedPacket() {
+    return popReceivedPacket(0);
+  }
+
+  PeerSessionController::AddressedPacket PeerSessionController::popReceivedPacket(int index) {
     std::lock_guard<std::mutex> lock(receiveMutex);
     AddressedPacket addressedPacket;
-    if (receivedQueue.size() > 0) {
-      addressedPacket = this->receivedQueue.at(0);
-      this->receivedQueue.erase(this->receivedQueue.begin());
+    if (receivedQueue.size() > index) {
+      addressedPacket = this->receivedQueue.at(index);
+      this->receivedQueue.erase(this->receivedQueue.begin() + index);
       return addressedPacket;
     }
     return addressedPacket;
