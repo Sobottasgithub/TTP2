@@ -1,4 +1,5 @@
 #include "../include/peer_session_controller.h"
+#include "packet_types.h"
 
 #include <mutex>
 #include <optional>
@@ -143,6 +144,25 @@ namespace ttp2 {
       return true;
     }
     return false;
+  }
+
+  PeerSessionController::PacketInfo PeerSessionController::peekReceivedQueue() {
+    return peekReceivedQueue(0);
+  }
+
+  PeerSessionController::PacketInfo PeerSessionController::peekReceivedQueue(int index) {
+    PacketInfo packetInfo;
+    if (receiveQueueSize() <= index) {
+      return packetInfo;
+    }
+
+    std::lock_guard<std::mutex> lock(receiveMutex);
+    AddressedPacket addressedPacket = this->receivedQueue.at(index);
+    packetInfo.ip = addressedPacket.ip;
+    packetInfo.port = addressedPacket.port;
+    packetInfo.id = addressedPacket.packet.id;
+    packetInfo.payloadType = addressedPacket.packet.payload;
+    return packetInfo;
   }
 
   bool PeerSessionController::isConnected() {

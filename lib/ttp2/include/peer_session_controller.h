@@ -17,6 +17,13 @@ namespace ttp2 {
         Packet::Packet packet;
       };
 
+      struct PacketInfo {
+        std::string ip = "";
+        int port = 0;
+        int id;
+        Packet::payloadVariants payloadType;
+      };
+
       PeerSessionController(const char *ip, int port, const std::span<const unsigned char> secret = {});
       void networkingSession();
 
@@ -25,6 +32,9 @@ namespace ttp2 {
       AddressedPacket popReceivedPacket(int index);
       int receiveQueueSize();
       bool hasPacket();
+
+      PacketInfo peekReceivedQueue();
+      PacketInfo peekReceivedQueue(int index);
 
       bool isConnected();
       void disconnect();
