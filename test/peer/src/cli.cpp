@@ -27,7 +27,7 @@ namespace test {
     });
     
     while (peerSessionController->isConnected()) {
-      int option = requestInt("(0) exit\n(1) send\n(2) receive\n(3) receive pos\n(4) benchmark\n(5) File\nchoose option: ");
+      int option = requestInt("(0) exit\n(1) send\n(2) receive\n(3) receive pos\n(4) benchmark\n(5) File\n(6) Peek\nchoose option: ");
       
       std::string receiverIp = "";
       int receiverPort = 0;
@@ -97,6 +97,26 @@ namespace test {
           addressPacket.packet = packet;
 
           peerSessionController->sendPacket(addressPacket);
+          continue;
+        } case 6: {
+          int receivedPacketQueueSize = peerSessionController->receiveQueueSize();
+          if (receivedPacketQueueSize == 0) {
+            std::cout << "No packets received yet" << std::endl;
+            continue;
+          }
+          std::cout << "(max index start: 0 end: " + std::to_string(receivedPacketQueueSize-1) + "\n-1 to cancel" << std::endl;
+          int index = requestInt("Peek index: ");
+          if (index <= -1 || index >= receivedPacketQueueSize) {
+            continue;
+          }
+          ttp2::PeerSessionController::PacketInfo packetInfo = peerSessionController->peekReceivedQueue(index);
+
+          std::cout << "------- PEEK -------" << std::endl;
+          std::cout << "IP: " << packetInfo.ip << std::endl;
+          std::cout << "PORT: " << packetInfo.port << std::endl;
+          std::cout << "ID: " << packetInfo.id << std::endl;
+          std::cout << "--------------------" << std::endl;
+          
           continue;
         } default: {
           std::cout << "Unknown option!" << std::endl;
