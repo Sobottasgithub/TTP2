@@ -81,9 +81,13 @@ namespace ttp2 {
           addressedPacket.packet = packet;
 
           {
-            std::unique_lock<std::mutex> lock(receiveMutex);
+            // INFO: Lock both mutex here.
+            //       One is only for popReceivedPacket()
+            std::lock_guard<std::mutex> lock(receiveMutex);
+            std::lock_guard<std::mutex> popLock(popReceiveMutex);
             receivedQueue.push_back(addressedPacket);
           }
+          receiveConditionalVariable.notify_one();
         }
       }
     }
@@ -119,6 +123,18 @@ namespace ttp2 {
   }
   
   PeerSessionController::AddressedPacket PeerSessionController::popReceivedPacket() {
+    // INFO: Implement conditionalVariable wait here because if we popReceivedPacket at
+    // index we already know a packet exists. If we do popReceivedPacket we want to wait
+    // for the next one
+    std::unique_lock<std::mutex> lock(popReceiveMutex);
+    receiveConditionalVariable.wait(lock, [this] {
+      return hasPacket() || !isConnected();
+    });
+
+    if (!isConnected()) {
+      return PeerSessionController::AddressedPacket();
+    }
+
     return popReceivedPacket(0);
   }
 

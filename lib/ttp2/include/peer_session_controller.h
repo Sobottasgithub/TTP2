@@ -42,9 +42,11 @@ namespace ttp2 {
     private:
       std::mutex connectedMutex;
       std::mutex receiveMutex;
+      std::mutex popReceiveMutex;
       std::mutex sendMutex;
 
       std::condition_variable sendConditionalVariable;
+      std::condition_variable receiveConditionalVariable;
 
       std::vector<AddressedPacket> receivedQueue = {};
       std::vector<AddressedPacket> sendQueue = {};
