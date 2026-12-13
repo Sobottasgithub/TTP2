@@ -66,6 +66,10 @@ namespace ttp2 {
     while (isConnected()) {
       std::unique_lock<std::mutex> lock(responseMutex);
       responseConditionVariable.wait(lock, [this] { return !responseQueue.empty() || !isConnected(); });
+
+      if (!isConnected()) {
+        return;
+      }
     
       Packet::Packet firstResponse = responseQueue[0];
       responseQueue.erase(responseQueue.begin());
@@ -82,7 +86,7 @@ namespace ttp2 {
     
       for (int index = 0; index < eventCount; ++index) {
         int fd = incomingEvents[index].data.fd;
-        if (incomingEvents[index].events & (EPOLLHUP | EPOLLERR)) {
+        if (incomingEvents[index].events & (EPOLLHUP | EPOLLERR | EPOLLRDHUP)) {
           sessionBuffers.erase(fd);
           close(fd);
           disconnect();
@@ -100,8 +104,13 @@ namespace ttp2 {
   }
   
   void ServerSessionController::disconnect() {
-    std::lock_guard<std::mutex> lock(connectedMutex);
-    close(this->clientSocket);
-    connected = false;
+    {
+      std::lock_guard<std::mutex> lock(connectedMutex);
+      close(this->clientSocket);
+      connected = false;
+    }
+
+    responseConditionVariable.notify_all();
+    requestConditionVariable.notify_all();
   }
 }

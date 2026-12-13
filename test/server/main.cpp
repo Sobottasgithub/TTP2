@@ -50,15 +50,15 @@ void clientManager(int serverSocket, int clientSocket) {
     });
 
     while (serverSessionController->isConnected()) {
-        if (serverSessionController->hasRequest()) {
-            Packet::Packet packet = serverSessionController->popRequest();
-            // std::wcout << "Received packet id: " << packet.id << std::endl;
-            serverSessionController->pushResponse(packet);
-        }
+        Packet::Packet packet = serverSessionController->popRequest();
+        // std::wcout << "Received packet id: " << packet.id << std::endl;
+        serverSessionController->pushResponse(packet);
     }
 
     std::wcout << "Terminated!" << std::endl;
-    networkingSession.detach();    
+    if (networkingSession.joinable()) {
+        networkingSession.join();
+    }  
 }
 
 int main() {
