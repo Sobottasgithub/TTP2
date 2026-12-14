@@ -1,5 +1,6 @@
 #include "../../include/helpers/asn1_tdfs_encode.h"
 #include "../../include/helpers/asn1_helpers.h"
+#include <libtasn1.h>
 
 namespace ttp2::asn1::encode {
   namespace tdfs {
@@ -99,6 +100,21 @@ namespace ttp2::asn1::encode {
       ttp2::Asn1Helpers::asn1EncodePayload(cd.dirPath, packet, "payload.cd.dirPath");
       ttp2::Asn1Helpers::asn1EncodePayload(cd.currentDirPath, packet, "payload.cd.currentDirPath");
       ttp2::Asn1Helpers::asn1EncodePayload(cd.status, packet, "payload.cd.status");
+      return packet;
+    }
+
+    asn1_node encodeRm(asn1_node packet, ttp2::Packet::tdfs::Rm rm) {
+      int status = asn1_write_value(packet, "payload", "rm", 0);
+
+      if (status != ASN1_SUCCESS) {
+        throw std::invalid_argument("ASN1 set payload as rm failed!");
+      }
+
+      ttp2::Asn1Helpers::asn1EncodePayload(rm.path, packet, "payload.rm.path");
+      ttp2::Asn1Helpers::asn1EncodePayload(rm.recursive, packet, "payload.rm.recursive");
+      ttp2::Asn1Helpers::asn1EncodePayload(rm.force, packet, "payload.rm.force");
+      ttp2::Asn1Helpers::asn1EncodePayload(rm.interactive, packet, "payload.rm.interactive");
+      ttp2::Asn1Helpers::asn1EncodePayload(rm.status, packet, "payload.rm.status");
       return packet;
     }
   }
