@@ -77,6 +77,14 @@ Cd ::= SEQUENCE {
 	status BOOLEAN
 }
 
+Rm ::= SEQUENCE {
+	path OCTET STRING,
+	recursive BOOLEAN,
+	force BOOLEAN,
+	interactive BOOLEAN,
+	status BOOLEAN
+}
+
 Packet ::= SEQUENCE {
 	id INTEGER,
 	payload CHOICE {
@@ -92,7 +100,8 @@ Packet ::= SEQUENCE {
 		lsSolution [9] LsSolution,
 		copyFromLocal [10] CopyFromLocal,
 		mkdir [11] Mkdir,
-		cd [12] Cd
+		cd [12] Cd,
+		rm [13] Rm
 	}
 } 
 

@@ -58,6 +58,12 @@ const asn1_static_node packets_asn1_tab[] = {
   { "dirPath", 1073741831, NULL },
   { "currentDirPath", 1073741831, NULL },
   { "status", 4, NULL },
+  { "Rm", 1610612741, NULL },
+  { "path", 1073741831, NULL },
+  { "recursive", 1073741828, NULL },
+  { "force", 1073741828, NULL },
+  { "interactive", 1073741828, NULL },
+  { "status", 4, NULL },
   { "Packet", 536870917, NULL },
   { "id", 1073741827, NULL },
   { "payload", 536870930, NULL },
@@ -85,7 +91,9 @@ const asn1_static_node packets_asn1_tab[] = {
   { NULL, 2056, "10"},
   { "mkdir", 1610620930, "Mkdir"},
   { NULL, 2056, "11"},
-  { "cd", 536879106, "Cd"},
+  { "cd", 1610620930, "Cd"},
   { NULL, 2056, "12"},
+  { "rm", 536879106, "Rm"},
+  { NULL, 2056, "13"},
   { NULL, 0, NULL }
 };

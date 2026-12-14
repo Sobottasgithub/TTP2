@@ -43,6 +43,14 @@ namespace ttp2::Packet {
       std::string currentDirPath = "";
       bool status = true;
     };
+
+    struct Rm {
+      std::string path = "";
+      bool recursive = false;
+      bool force = false;
+      bool interactive = false;
+      bool status = true;
+    };
   }
 }
 
