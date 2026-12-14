@@ -139,6 +139,12 @@ namespace test {
         ttp2::Packet::tdfs::Cd cd = std::get<ttp2::Packet::tdfs::Cd>(packet.payload);
         std::cout << "TDFS cd: " << cd.status << std::endl;
         std::cout << "---------------------" << std::endl;
+      } else if (std::holds_alternative<ttp2::Packet::tdfs::Rm>(packet.payload)) {
+        std::cout << "------ TDFS Rm ------" << std::endl;
+        ttp2::Packet::tdfs::Rm rm = std::get<ttp2::Packet::tdfs::Rm>(packet.payload);
+        std::cout << "TDFS rm path: " << rm.path << std::endl;
+        std::cout << "TDFS recursive bool: " << rm.recursive << std::endl;
+        std::cout << "---------------------" << std::endl;
       }
     }
   }
@@ -235,7 +241,7 @@ namespace test {
   }
   
   void Cli::tdfsOptions() {
-    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\noption:");
+    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\noption:");
     ttp2::Packet::Packet packet;
 
     if (tdfsOption == 0) {
@@ -271,6 +277,14 @@ namespace test {
       packet.payload = cd;
       this->clientSessionController->pushRequest(packet);
 
+      std::cout << "Done!" << std::endl;
+    } else if (tdfsOption == 5) {
+      ttp2::Packet::tdfs::Rm rm;
+      rm.path = "/home/test";
+      rm.recursive = true;
+      rm.interactive = true;
+      packet.payload = rm;
+      this->clientSessionController->pushRequest(packet);
       std::cout << "Done!" << std::endl;
     } else {
       std::cout << "Invalid!" << std::endl;
