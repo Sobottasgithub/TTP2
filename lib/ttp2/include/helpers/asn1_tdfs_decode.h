@@ -17,6 +17,7 @@ namespace ttp2::asn1::decode {
     ttp2::Packet::tdfs::Mkdir decodeMkdir(asn1_node packet);
     ttp2::Packet::tdfs::Cd decodeCd(asn1_node packet);
     ttp2::Packet::tdfs::Rm decodeRm(asn1_node packet);
+    ttp2::Packet::tdfs::TdfsError decodeTdfsError(asn1_node packet);
   }
 }
 

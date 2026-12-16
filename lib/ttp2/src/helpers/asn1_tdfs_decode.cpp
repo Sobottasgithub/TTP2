@@ -66,5 +66,14 @@ namespace ttp2::asn1::decode {
       rm.status = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.rm.status");
       return rm;
     }
+
+    ttp2::Packet::tdfs::TdfsError decodeTdfsError(asn1_node packet) {
+      ttp2::Packet::tdfs::TdfsError tdfsError;
+      tdfsError.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.tdfsError.requestId");
+      tdfsError.code = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.tdfsError.code");
+      tdfsError.message = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.tdfsError.message");
+      tdfsError.status = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.tdfsError.status");
+      return tdfsError;
+    }
   }
 }
