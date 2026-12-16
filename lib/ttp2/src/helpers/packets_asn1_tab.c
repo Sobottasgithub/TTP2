@@ -62,7 +62,6 @@ const asn1_static_node packets_asn1_tab[] = {
   { "requestId", 1073741827, NULL },
   { "path", 1073741831, NULL },
   { "recursive", 1073741828, NULL },
-  { "interactive", 1073741828, NULL },
   { "status", 4, NULL },
   { "TdfsError", 1610612741, NULL },
   { "requestId", 1073741827, NULL },

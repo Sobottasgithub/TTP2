@@ -61,7 +61,6 @@ namespace ttp2::asn1::decode {
       ttp2::Packet::tdfs::Rm rm;
       rm.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.rm.requestId");
       rm.path = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.rm.path");
-      rm.interactive = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.rm.interactive");
       rm.recursive = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.rm.recursive");
       rm.status = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.rm.status");
       return rm;

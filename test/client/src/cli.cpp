@@ -290,7 +290,6 @@ namespace test {
       ttp2::Packet::tdfs::Rm rm;
       rm.path = "/home/test";
       rm.recursive = true;
-      rm.interactive = true;
       packet.payload = rm;
       this->clientSessionController->pushRequest(packet);
       std::cout << "Done!" << std::endl;

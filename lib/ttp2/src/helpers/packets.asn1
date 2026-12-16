@@ -81,7 +81,6 @@ Rm ::= SEQUENCE {
 	requestId INTEGER,
 	path OCTET STRING,
 	recursive BOOLEAN,
-	interactive BOOLEAN,
 	status BOOLEAN
 }
 
