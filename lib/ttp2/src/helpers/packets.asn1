@@ -78,9 +78,9 @@ Cd ::= SEQUENCE {
 }
 
 Rm ::= SEQUENCE {
+	requestId INTEGER,
 	path OCTET STRING,
 	recursive BOOLEAN,
-	force BOOLEAN,
 	interactive BOOLEAN,
 	status BOOLEAN
 }

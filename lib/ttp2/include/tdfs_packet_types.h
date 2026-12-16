@@ -45,9 +45,9 @@ namespace ttp2::Packet {
     };
 
     struct Rm {
+      int requestId = 0;
       std::string path = "";
       bool recursive = false;
-      bool force = false;
       bool interactive = false;
       bool status = true;
     };

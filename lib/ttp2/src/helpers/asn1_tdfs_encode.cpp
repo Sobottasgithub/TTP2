@@ -110,9 +110,9 @@ namespace ttp2::asn1::encode {
         throw std::invalid_argument("ASN1 set payload as rm failed!");
       }
 
+      ttp2::Asn1Helpers::asn1EncodePayload(rm.requestId, packet, "payload.rm.requestId");
       ttp2::Asn1Helpers::asn1EncodePayload(rm.path, packet, "payload.rm.path");
       ttp2::Asn1Helpers::asn1EncodePayload(rm.recursive, packet, "payload.rm.recursive");
-      ttp2::Asn1Helpers::asn1EncodePayload(rm.force, packet, "payload.rm.force");
       ttp2::Asn1Helpers::asn1EncodePayload(rm.interactive, packet, "payload.rm.interactive");
       ttp2::Asn1Helpers::asn1EncodePayload(rm.status, packet, "payload.rm.status");
       return packet;
