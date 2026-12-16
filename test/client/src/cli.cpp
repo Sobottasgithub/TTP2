@@ -145,6 +145,14 @@ namespace test {
         std::cout << "TDFS rm path: " << rm.path << std::endl;
         std::cout << "TDFS recursive bool: " << rm.recursive << std::endl;
         std::cout << "---------------------" << std::endl;
+      } else if (std::holds_alternative<ttp2::Packet::tdfs::TdfsError>(packet.payload)) {
+        std::cout << "------ TDFS TdfsError ------" << std::endl;
+        ttp2::Packet::tdfs::TdfsError tdfsError = std::get<ttp2::Packet::tdfs::TdfsError>(packet.payload);
+        std::cout << "TDFS error: " << tdfsError.message << std::endl;
+        std::cout << "TDFS code: " << tdfsError.code << std::endl;
+        std::cout << "TDFS status: " << tdfsError.status << std::endl;
+        std::cout << "TDFS requestId: " << tdfsError.requestId << std::endl;
+        std::cout << "---------------------" << std::endl;
       }
     }
   }
@@ -241,7 +249,7 @@ namespace test {
   }
   
   void Cli::tdfsOptions() {
-    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\noption:");
+    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) TDFS Error\noption:");
     ttp2::Packet::Packet packet;
 
     if (tdfsOption == 0) {
@@ -284,6 +292,15 @@ namespace test {
       rm.recursive = true;
       rm.interactive = true;
       packet.payload = rm;
+      this->clientSessionController->pushRequest(packet);
+      std::cout << "Done!" << std::endl;
+    } else if (tdfsOption == 6) {
+      ttp2::Packet::tdfs::TdfsError tdfsError;
+      tdfsError.code = 100;
+      tdfsError.status = false;
+      tdfsError.message = "ERROR";
+      tdfsError.requestId = 20;
+      packet.payload = tdfsError;
       this->clientSessionController->pushRequest(packet);
       std::cout << "Done!" << std::endl;
     } else {
