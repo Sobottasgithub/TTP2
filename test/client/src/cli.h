@@ -10,9 +10,10 @@ namespace test {
       Cli();
     private:
       std::shared_ptr<ttp2::ClientSessionController> clientSessionController;
-      
+
+      void send();
       void readMessages();
-      void sendMessagePacket();
+      void standardPacket();
       void benchmark();
       void filePacket();
       void peekIndex();

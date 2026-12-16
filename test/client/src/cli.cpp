@@ -34,35 +34,34 @@ namespace test {
     });
 
     while (this->clientSessionController->isConnected()) {
-      int option = test::Helpers::requestInt("Choose option\n(0) Exit\n(1) Send message\n(2) Read messages\n(3) Benchmark\n(4) Open file\n(5) peek index\n(6) Viewport\n(7) TqlQuery\n(8) Error\n(9) TDFS\nnumber: ");
-      if (option == 0) {
-        this->clientSessionController->disconnect();
-
-        if(networkThread.joinable()) {
-          networkThread.join();
-        }
-        std::cout << "Terminate!" << std::endl;
-        return;
-      } else if (option == 1) {
-        sendMessagePacket();
-      } else if (option == 2) {
-        readMessages();
-      } else if (option == 3) {
-        benchmark();
-      } else if (option == 4) {
-        filePacket();
-      } else if (option == 5) {
-        peekIndex();
-      } else if (option == 6) {
-        viewportPacket();
-      } else if (option == 7) {
-        tqlQueryPacket();
-      } else if (option == 8) {
-        errorPacket();
-      } else if (option == 9) {
-        tdfsOptions();
-      } else {
+      int option = test::Helpers::requestInt("Choose option\n(0) Exit\n(1) Send\n(2) Read\n(3) Benchmark\n(4) Peek\n(5) TDFS\nnumber: ");
+      switch (option) {
+        case 0: {
+          this->clientSessionController->disconnect();
+          if(networkThread.joinable()) {
+            networkThread.join();
+          }
+          std::cout << "Terminate!" << std::endl;
+          return;
+        } case 1: {
+          send();
+          continue;
+        } case 2: {
+          readMessages();
+          continue;
+        } case 3: {
+          benchmark();
+          continue;
+        } case 4: {
+          peekIndex();
+          continue;        
+        } case 5: {
+          tdfsOptions();
+          continue;
+        } default: {
           std::cout << "Invalid!" << std::endl;
+          continue;
+        }
       }
     }
     
@@ -139,8 +138,33 @@ namespace test {
       }, packet.payload);
     }
   }
-  
-  void Cli::sendMessagePacket() {
+
+  void Cli::send() {
+    int option = test::Helpers::requestInt("Choose option\n(0) Back\n(1) Standard\n(2) TqlQuery\n(3) Viewport\n(4) File\n(5) Error\nnumber: ");
+
+    switch (option) {
+      case 0: {
+        return;
+      } case 1: {
+        standardPacket();
+        return;
+      } case 2: {
+        tqlQueryPacket();
+        return;
+      } case 3: {
+        viewportPacket();
+        return;
+      } case 4: {
+        filePacket();
+        return;
+      } case 5: {
+        errorPacket();
+        return;
+      }
+    }
+  }
+
+  void Cli::standardPacket() {
     std::string payload = test::Helpers::requestString("(string) Payload: ");
 
     ttp2::Packet::Packet packet;
@@ -244,12 +268,14 @@ namespace test {
         ls.requestId = 1;
         ls.directory = "/home/test";
         packet.payload = ls;
+        return;
       } case 2: {
         ttp2::Packet::tdfs::LsSolution lsSolution;
         lsSolution.requestId = 1;
         lsSolution.content = {"item1.txt", "item2.txt", "dir1/"};
         lsSolution.status = false;
         packet.payload = lsSolution;
+        return;
       } case 3: {
         std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
         ttp2::Packet::tdfs::CopyFromLocal copyFromLocal;
@@ -257,15 +283,18 @@ namespace test {
         copyFromLocal.end = table->num_rows();
         copyFromLocal.payload = table;
         packet.payload = copyFromLocal;
+        return;
       } case 4: {
         ttp2::Packet::tdfs::Cd cd;
         cd.status = false;
         packet.payload = cd;
+        return;
       } case 5: {
         ttp2::Packet::tdfs::Rm rm;
         rm.path = "/home/test";
         rm.recursive = true;
         packet.payload = rm;
+        return;
       } case 6: {
         ttp2::Packet::tdfs::Error error;
         error.code = 100;
@@ -273,6 +302,7 @@ namespace test {
         error.message = "ERROR";
         error.requestId = 20;
         packet.payload = error;
+        return;
       } default: {
         std::cout << "Invalid!" << std::endl;
         return;
