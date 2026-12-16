@@ -85,6 +85,13 @@ Rm ::= SEQUENCE {
 	status BOOLEAN
 }
 
+TdfsError ::= SEQUENCE {
+	requestId INTEGER,
+	message OCTET STRING,
+	code INTEGER,
+	status BOOLEAN
+}
+
 Packet ::= SEQUENCE {
 	id INTEGER,
 	payload CHOICE {
@@ -101,7 +108,8 @@ Packet ::= SEQUENCE {
 		copyFromLocal [10] CopyFromLocal,
 		mkdir [11] Mkdir,
 		cd [12] Cd,
-		rm [13] Rm
+		rm [13] Rm,
+		tdfsError [14] TdfsError
 	}
 } 
 
