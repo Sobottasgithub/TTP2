@@ -55,7 +55,7 @@ namespace ttp2::Packet {
     struct TdfsError {
       int requestId = 0;
       std::string message = "";
-      unsigned int code = 0;
+      int code = 0;
       bool status = true;
     };
   }

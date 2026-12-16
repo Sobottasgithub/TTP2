@@ -17,6 +17,7 @@ namespace ttp2::asn1::encode {
     asn1_node encodeMkdir(asn1_node packet, ttp2::Packet::tdfs::Mkdir mkdir);
     asn1_node encodeCd(asn1_node packet, ttp2::Packet::tdfs::Cd cd);
     asn1_node encodeRm(asn1_node packet, ttp2::Packet::tdfs::Rm rm);
+    asn1_node encodeTdfsError(asn1_node packet, ttp2::Packet::tdfs::TdfsError tdfsError);
   }
 }
 

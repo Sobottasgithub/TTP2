@@ -51,6 +51,8 @@ namespace ttp2::asn1::encode {
       packet = tdfs::encodeCd(packet, std::get<ttp2::Packet::tdfs::Cd>(payload));
     } else if (std::holds_alternative<ttp2::Packet::tdfs::Rm>(payload)) {
       packet = tdfs::encodeRm(packet, std::get<ttp2::Packet::tdfs::Rm>(payload));
+    } else if (std::holds_alternative<ttp2::Packet::tdfs::TdfsError>(payload)) {
+      packet = tdfs::encodeTdfsError(packet, std::get<ttp2::Packet::tdfs::TdfsError>(payload));
     } else {
       throw std::invalid_argument("Error encoding payload: Unknown type!");
     }
