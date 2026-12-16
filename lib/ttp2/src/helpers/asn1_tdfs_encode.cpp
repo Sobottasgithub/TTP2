@@ -118,17 +118,17 @@ namespace ttp2::asn1::encode {
       return packet;
     }
 
-    asn1_node encodeTdfsError(asn1_node packet, ttp2::Packet::tdfs::TdfsError tdfsError) {
+    asn1_node encodeTdfsError(asn1_node packet, ttp2::Packet::tdfs::Error error) {
       int status = asn1_write_value(packet, "payload", "tdfsError", 0);
 
       if (status != ASN1_SUCCESS) {
         throw std::invalid_argument("ASN1 set payload as tdfs error failed!");
       }
 
-      ttp2::Asn1Helpers::asn1EncodePayload(tdfsError.requestId, packet, "payload.tdfsError.requestId");
-      ttp2::Asn1Helpers::asn1EncodePayload(tdfsError.message, packet, "payload.tdfsError.message");
-      ttp2::Asn1Helpers::asn1EncodePayload(tdfsError.code, packet, "payload.tdfsError.code");
-      ttp2::Asn1Helpers::asn1EncodePayload(tdfsError.status, packet, "payload.tdfsError.status");
+      ttp2::Asn1Helpers::asn1EncodePayload(error.requestId, packet, "payload.tdfsError.requestId");
+      ttp2::Asn1Helpers::asn1EncodePayload(error.message, packet, "payload.tdfsError.message");
+      ttp2::Asn1Helpers::asn1EncodePayload(error.code, packet, "payload.tdfsError.code");
+      ttp2::Asn1Helpers::asn1EncodePayload(error.status, packet, "payload.tdfsError.status");
       return packet;
     }
   }
