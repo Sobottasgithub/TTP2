@@ -29,7 +29,7 @@
         system:
         let
           pkgs = import nixpkgs { inherit system; };
-          version = "3.2.0";
+          version = "3.2.1";
           libtablog = tablog.packages.${system}.lib;
           libtabcrypt = tabcrypt.packages.${system}.lib;
 
