@@ -91,6 +91,12 @@ TdfsError ::= SEQUENCE {
 	status BOOLEAN
 }
 
+CopyToLocal ::= SEQUENCE {
+	requestId INTEGER,
+	filePath OCTET STRING,
+	payload OCTET STRING
+}
+
 Packet ::= SEQUENCE {
 	id INTEGER,
 	payload CHOICE {
@@ -108,7 +114,8 @@ Packet ::= SEQUENCE {
 		mkdir [11] Mkdir,
 		cd [12] Cd,
 		rm [13] Rm,
-		tdfsError [14] TdfsError
+		tdfsError [14] TdfsError,
+		copyToLocal [15] CopyToLocal
 	}
 } 
 

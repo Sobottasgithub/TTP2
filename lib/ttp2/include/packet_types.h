@@ -51,7 +51,7 @@ namespace ttp2::Packet {
   typedef std::variant<Standard, File, ViewportRequest, Viewport, TqlQuery, Error,
                        Universal, tdfs::FloatingNode, tdfs::Ls, tdfs::LsSolution,
                        tdfs::CopyFromLocal, tdfs::Mkdir, tdfs::Cd, tdfs::Rm,
-                       tdfs::Error> payloadVariants;
+                       tdfs::Error, tdfs::CopyToLocal> payloadVariants;
 
   struct Packet {
     int id = -1;

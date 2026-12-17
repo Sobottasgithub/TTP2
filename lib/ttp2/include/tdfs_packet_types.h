@@ -57,6 +57,12 @@ namespace ttp2::Packet {
       int code = 0;
       bool status = true;
     };
+
+    struct CopyToLocal {
+    	int requestId;
+    	std::string filePath;
+    	std::shared_ptr<arrow::Table> payload = arrow::Table::Make(arrow::schema({}), std::vector<std::shared_ptr<arrow::Array>>{}, 0);
+    };
   }
 }
 
