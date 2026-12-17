@@ -2,6 +2,7 @@
 #include "../../include/helpers/asn1_helpers.h"
 #include "../../include/helpers/asn1_tdfs_encode.h"
 #include "../../include/tdfs_packet_types.h"
+#include "packet_types.h"
 
 #include <stdexcept>
 #include <variant>
@@ -23,40 +24,43 @@ namespace ttp2::asn1::encode {
     asn1_create_element(definition, "Packets.Packet", &packet);
     packet = ttp2::Asn1Helpers::asn1EncodePayload(id, packet, "id");
 
-    if (std::holds_alternative<ttp2::Packet::Standard>(payload)) {
-      packet = encodeStandard(packet, std::get<ttp2::Packet::Standard>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::File>(payload)) {
-      packet = encodeFile(packet, std::get<ttp2::Packet::File>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::ViewportRequest>(payload)) {
-      packet = encodeViewportRequest(packet, std::get<ttp2::Packet::ViewportRequest>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::Viewport>(payload)) {
-      packet = encodeViewport(packet, std::get<ttp2::Packet::Viewport>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::TqlQuery>(payload)) {
-      packet = encodeTqlQuery(packet, std::get<ttp2::Packet::TqlQuery>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::Error>(payload)) {
-      packet = encodeError(packet, std::get<ttp2::Packet::Error>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::Universal>(payload)) {
-      packet = encodeUniversal(packet, std::get<ttp2::Packet::Universal>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::tdfs::FloatingNode>(payload)) {
-      packet = tdfs::encodeFloatingNode(packet, std::get<ttp2::Packet::tdfs::FloatingNode>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::tdfs::Ls>(payload)) {
-      packet = tdfs::encodeLs(packet, std::get<ttp2::Packet::tdfs::Ls>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::tdfs::LsSolution>(payload)) {
-      packet = tdfs::encodeLsSolution(packet, std::get<ttp2::Packet::tdfs::LsSolution>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::tdfs::CopyFromLocal>(payload)) {
-      packet = tdfs::encodeCopyFromLocal(packet, std::get<ttp2::Packet::tdfs::CopyFromLocal>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::tdfs::Mkdir>(payload)) {
-      packet = tdfs::encodeMkdir(packet, std::get<ttp2::Packet::tdfs::Mkdir>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::tdfs::Cd>(payload)) {
-      packet = tdfs::encodeCd(packet, std::get<ttp2::Packet::tdfs::Cd>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::tdfs::Rm>(payload)) {
-      packet = tdfs::encodeRm(packet, std::get<ttp2::Packet::tdfs::Rm>(payload));
-    } else if (std::holds_alternative<ttp2::Packet::tdfs::Error>(payload)) {
-      packet = tdfs::encodeTdfsError(packet, std::get<ttp2::Packet::tdfs::Error>(payload));
-    } else {
-      throw std::invalid_argument("Error encoding payload: Unknown type!");
-    }
-    
+    std::visit([&packet](const auto& payload) {
+      using PacketType = std::decay_t<decltype(payload)>;
+      if constexpr (std::is_same_v<PacketType, ttp2::Packet::Standard>) {
+        packet = encodeStandard(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::File>) {
+        packet = encodeFile(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::ViewportRequest>) {
+        packet = encodeViewportRequest(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Viewport>) {
+        packet = encodeViewport(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::TqlQuery>) {
+        packet = encodeTqlQuery(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Error>) {
+        packet = encodeError(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Universal>) {
+        packet = encodeUniversal(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::FloatingNode>) {
+        packet = tdfs::encodeFloatingNode(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Ls>) {
+        packet = tdfs::encodeLs(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::LsSolution>) {
+        packet = tdfs::encodeLsSolution(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::CopyFromLocal>) {
+        packet = tdfs::encodeCopyFromLocal(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Mkdir>) {
+        packet = tdfs::encodeMkdir(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Cd>) {
+        packet = tdfs::encodeCd(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Rm>) {
+        packet = tdfs::encodeRm(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Error>) {
+        packet = tdfs::encodeTdfsError(packet, payload);
+      } else {
+        throw std::invalid_argument("Error encoding payload: Unknown type!");
+      }
+    }, payload);
+
     int derLen = 0;
     asn1_der_coding(packet, "", nullptr, &derLen, nullptr);
     std::vector<unsigned char> buffer(derLen);
