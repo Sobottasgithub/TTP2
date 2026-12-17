@@ -60,6 +60,8 @@ namespace ttp2::asn1::decode {
         data.payload = tdfs::decodeRm(packet);
       } else if (typeNameString == "tdfsError") {
         data.payload = tdfs::decodeTdfsError(packet);
+      } else if (typeNameString == "copyToLocal") {
+        data.payload = tdfs::decodeCopyToLocal(packet);
       } else {
         throw std::invalid_argument("Error decoding payload: Unknown type!");
       }
