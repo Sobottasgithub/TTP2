@@ -139,13 +139,13 @@ namespace ttp2::asn1::encode {
       }
 
       ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.requestId, packet, "payload.copyToLocal.requestId");
-      packet = ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.filePath, packet, "payload.copyToLocal.filePath");
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.fromFilePath, packet, "payload.copyToLocal.fromFilePath");
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.toFilePath, packet, "payload.copyToLocal.toFilePath");
       std::shared_ptr<arrow::Table> table = copyToLocal.payload;
       std::shared_ptr<arrow::Buffer> buffer = ttp2::Asn1Helpers::tableToBuffer(table);
       if (buffer->size() > 0) {
         packet = ttp2::Asn1Helpers::asn1EncodePayload(buffer->data(), buffer->size(), packet, "payload.copyToLocal.payload");
       }
-
       return packet;
     }
   }

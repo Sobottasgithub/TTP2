@@ -78,7 +78,8 @@ namespace ttp2::asn1::decode {
     ttp2::Packet::tdfs::CopyToLocal decodeCopyToLocal(asn1_node packet) {
       ttp2::Packet::tdfs::CopyToLocal copyToLocal;
       copyToLocal.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.copyToLocal.requestId");
-      copyToLocal.filePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.copyToLocal.filePath");
+      copyToLocal.fromFilePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.copyToLocal.fromFilePath");
+      copyToLocal.toFilePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.copyToLocal.toFilePath");
       std::vector<uint8_t> buffer = ttp2::Asn1Helpers::asn1DecodePayloadBuffer(packet, "payload.copyToLocal.payload");
       copyToLocal.payload = ttp2::Asn1Helpers::bufferToTable(buffer.data(), buffer.size());
       return copyToLocal;

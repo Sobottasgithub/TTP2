@@ -93,7 +93,8 @@ TdfsError ::= SEQUENCE {
 
 CopyToLocal ::= SEQUENCE {
 	requestId INTEGER,
-	filePath OCTET STRING,
+	fromFilePath OCTET STRING,
+	toFilePath OCTET STRING,
 	payload OCTET STRING
 }
 
