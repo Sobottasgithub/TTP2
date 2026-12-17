@@ -133,6 +133,10 @@ namespace test {
           std::cout << "Message: " << payload.message << std::endl;
           std::cout << "Code: " << payload.code << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::CopyToLocal>) {
+          std::cout << "RequestId: " << payload.requestId << std::endl;
+          std::cout << "FilePath" << payload.filePath << std::endl;
+          std::cout << "File: " << payload.payload->ToString() << std::endl;
         }
         std::cout << "-------------------------------------" << std::endl;
       }, packet.payload);
@@ -256,13 +260,13 @@ namespace test {
   }
   
   void Cli::tdfsOptions() {
-    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) TDFS Error\noption:");
+    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) TDFS Error\n(7) CopyToLocal\noption:");
     ttp2::Packet::Packet packet;
 
     switch (tdfsOption) {
       case 0: {
         std::cout << "Back!" << std::endl;
-        return;
+        break;
       } case 1: {
         ttp2::Packet::tdfs::Ls ls;
         ls.requestId = 1;
@@ -275,7 +279,7 @@ namespace test {
         lsSolution.content = {"item1.txt", "item2.txt", "dir1/"};
         lsSolution.status = false;
         packet.payload = lsSolution;
-        return;
+        break;
       } case 3: {
         std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
         ttp2::Packet::tdfs::CopyFromLocal copyFromLocal;
@@ -283,18 +287,18 @@ namespace test {
         copyFromLocal.end = table->num_rows();
         copyFromLocal.payload = table;
         packet.payload = copyFromLocal;
-        return;
+        break;
       } case 4: {
         ttp2::Packet::tdfs::Cd cd;
         cd.status = false;
         packet.payload = cd;
-        return;
+        break;
       } case 5: {
         ttp2::Packet::tdfs::Rm rm;
         rm.path = "/home/test";
         rm.recursive = true;
         packet.payload = rm;
-        return;
+        break;
       } case 6: {
         ttp2::Packet::tdfs::Error error;
         error.code = 100;
@@ -302,7 +306,15 @@ namespace test {
         error.message = "ERROR";
         error.requestId = 20;
         packet.payload = error;
-        return;
+        break;
+      } case 7: {
+        std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
+        ttp2::Packet::tdfs::CopyToLocal copyToLocal;
+        copyToLocal.filePath = "/test/path";
+        copyToLocal.requestId = 420;
+        copyToLocal.payload = table;
+        packet.payload = copyToLocal;
+        break;
       } default: {
         std::cout << "Invalid!" << std::endl;
         return;
