@@ -56,6 +56,8 @@ namespace ttp2::asn1::encode {
         packet = tdfs::encodeRm(packet, payload);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Error>) {
         packet = tdfs::encodeTdfsError(packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::CopyToLocal>) {
+        packet = tdfs::encodeCopyToLocal(packet, payload);
       } else {
         throw std::invalid_argument("Error encoding payload: Unknown type!");
       }

@@ -18,6 +18,7 @@ namespace ttp2::asn1::encode {
     asn1_node encodeCd(asn1_node packet, ttp2::Packet::tdfs::Cd cd);
     asn1_node encodeRm(asn1_node packet, ttp2::Packet::tdfs::Rm rm);
     asn1_node encodeTdfsError(asn1_node packet, ttp2::Packet::tdfs::Error error);
+    asn1_node encodeCopyToLocal(asn1_node packet, ttp2::Packet::tdfs::CopyToLocal copyToLocal);
   }
 }
 

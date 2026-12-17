@@ -130,5 +130,23 @@ namespace ttp2::asn1::encode {
       ttp2::Asn1Helpers::asn1EncodePayload(error.status, packet, "payload.tdfsError.status");
       return packet;
     }
+
+    asn1_node encodeCopyToLocal(asn1_node packet, ttp2::Packet::tdfs::CopyToLocal copyToLocal) {
+      int status = asn1_write_value(packet, "payload", "copyToLocal", 0);
+
+      if (status != ASN1_SUCCESS) {
+        throw std::invalid_argument("ASN1 set payload as copyToLocal failed!");
+      }
+
+      ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.requestId, packet, "payload.copyToLocal.requestId");
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.filePath, packet, "payload.copyToLocal.filePath");
+      std::shared_ptr<arrow::Table> table = copyToLocal.payload;
+      std::shared_ptr<arrow::Buffer> buffer = ttp2::Asn1Helpers::tableToBuffer(table);
+      if (buffer->size() > 0) {
+        packet = ttp2::Asn1Helpers::asn1EncodePayload(buffer->data(), buffer->size(), packet, "payload.copyToLocal.payload");
+      }
+
+      return packet;
+    }
   }
 }
