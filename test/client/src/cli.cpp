@@ -117,8 +117,13 @@ namespace test {
           std::cout << "FilePath: " << payload.filePath << std::endl;
           std::cout << "Start: " << payload.start << " End: " << payload.end << std::endl;
           std::cout << "File: " << payload.payload->ToString() << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Mkdir>
-                             || std::is_same_v<PacketType, ttp2::Packet::tdfs::Cd>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Mkdir>) {
+          std::cout << "RequestId: " << payload.requestId << std::endl;
+          std::cout << "DirPath: " << payload.dirPath << std::endl;
+          std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
+          std::cout << "Status: " << payload.status << std::endl;
+          std::cout << "CreateOnDir: " << payload.createOnNode << std::endl;
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Cd>) {
           std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "DirPath: " << payload.dirPath << std::endl;
           std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
@@ -261,7 +266,7 @@ namespace test {
   }
   
   void Cli::tdfsOptions() {
-    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) TDFS Error\n(7) CopyToLocal\noption:");
+    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) Mkdir\n(7) TDFS Error\n(8) CopyToLocal\noption:");
     ttp2::Packet::Packet packet;
 
     switch (tdfsOption) {
@@ -301,6 +306,15 @@ namespace test {
         packet.payload = rm;
         break;
       } case 6: {
+        ttp2::Packet::tdfs::Mkdir mkdir;
+        mkdir.createOnNode = true;
+        mkdir.dirPath = "/test";
+        mkdir.currentDirPath = "/test2";
+        mkdir.status = false;
+        mkdir.requestId = 100;
+        packet.payload = mkdir;
+        break;
+      } case 7: {
         ttp2::Packet::tdfs::Error error;
         error.code = 100;
         error.status = false;
@@ -308,7 +322,7 @@ namespace test {
         error.requestId = 20;
         packet.payload = error;
         break;
-      } case 7: {
+      } case 8: {
         std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
         ttp2::Packet::tdfs::CopyToLocal copyToLocal;
         copyToLocal.fromFilePath = "from/test/path";
