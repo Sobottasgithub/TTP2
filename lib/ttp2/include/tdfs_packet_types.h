@@ -35,6 +35,7 @@ namespace ttp2::Packet {
       std::string dirPath = "";
       std::string currentDirPath = "";
       bool status = true;
+      bool createOnNode = false;
     };
 
     struct Cd {

@@ -85,6 +85,7 @@ namespace ttp2::asn1::encode {
       ttp2::Asn1Helpers::asn1EncodePayload(mkdir.dirPath, packet, "payload.mkdir.dirPath");
       ttp2::Asn1Helpers::asn1EncodePayload(mkdir.currentDirPath, packet, "payload.mkdir.currentDirPath");
       ttp2::Asn1Helpers::asn1EncodePayload(mkdir.status, packet, "payload.mkdir.status");
+      ttp2::Asn1Helpers::asn1EncodePayload(mkdir.createOnNode, packet, "payload.mkdir.createOnNode");
       return packet;
     }
 

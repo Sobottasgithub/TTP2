@@ -45,6 +45,7 @@ namespace ttp2::asn1::decode {
       mkdir.dirPath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.mkdir.dirPath");
       mkdir.currentDirPath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.mkdir.currentDirPath");
       mkdir.status = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.mkdir.status");
+      mkdir.createOnNode = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.mkdir.createOnNode");
       return mkdir;
     }
 

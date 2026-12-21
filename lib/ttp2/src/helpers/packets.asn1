@@ -67,7 +67,8 @@ Mkdir ::= SEQUENCE {
 	requestId INTEGER,
 	dirPath OCTET STRING,
 	currentDirPath OCTET STRING,
-	status BOOLEAN
+	status BOOLEAN,
+	createOnNode BOOLEAN
 }
 
 Cd ::= SEQUENCE {
