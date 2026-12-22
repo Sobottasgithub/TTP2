@@ -24,7 +24,8 @@ namespace ttp2::Packet {
     };
 
     struct CopyFromLocal {
-    	std::string filePath = "";
+    	std::string fromFilePath = "";
+    	std::string toFilePath = "";
       unsigned int start = 0;
     	unsigned int end = 0;
     	std::shared_ptr<arrow::Table> payload = arrow::Table::Make(arrow::schema({}), std::vector<std::shared_ptr<arrow::Array>>{}, 0);

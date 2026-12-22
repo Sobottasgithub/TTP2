@@ -55,8 +55,8 @@ namespace ttp2::asn1::encode {
       }
 
       // Write contents
-      std::string filePathString = copyFromLocal.filePath;
-      packet = ttp2::Asn1Helpers::asn1EncodePayload(filePathString, packet, "payload.copyFromLocal.filePath");
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(copyFromLocal.fromFilePath, packet, "payload.copyFromLocal.fromFilePath");
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(copyFromLocal.toFilePath, packet, "payload.copyFromLocal.toFilePath");
 
       int start = copyFromLocal.start;
       packet = ttp2::Asn1Helpers::asn1EncodePayload(start, packet, "payload.copyFromLocal.start");

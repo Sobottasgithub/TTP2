@@ -1,6 +1,6 @@
 #include "../../include/helpers/asn1_tdfs_decode.h"
 #include "../../include/helpers/asn1_helpers.h"
-#include "tdfs_packet_types.h"
+#include "../../include/tdfs_packet_types.h"
 #include <libtasn1.h>
 
 namespace ttp2::asn1::decode {
@@ -29,7 +29,8 @@ namespace ttp2::asn1::decode {
     ttp2::Packet::tdfs::CopyFromLocal decodeCopyFromLocal(asn1_node packet) {
       ttp2::Packet::tdfs::CopyFromLocal copyFromLocal;
 
-      copyFromLocal.filePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.copyFromLocal.filePath");
+      copyFromLocal.fromFilePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.copyFromLocal.fromFilePath");
+      copyFromLocal.toFilePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.copyFromLocal.toFilePath");
       copyFromLocal.start = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.copyFromLocal.start");
       copyFromLocal.end = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.copyFromLocal.end");
 
