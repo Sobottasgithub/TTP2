@@ -55,6 +55,7 @@ namespace ttp2::asn1::encode {
       }
 
       // Write contents
+      ttp2::Asn1Helpers::asn1EncodePayload(copyFromLocal.requestId, packet, "payload.copyFromLocal.requestId");
       packet = ttp2::Asn1Helpers::asn1EncodePayload(copyFromLocal.fromFilePath, packet, "payload.copyFromLocal.fromFilePath");
       packet = ttp2::Asn1Helpers::asn1EncodePayload(copyFromLocal.toFilePath, packet, "payload.copyFromLocal.toFilePath");
 

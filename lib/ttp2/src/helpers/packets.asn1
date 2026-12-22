@@ -57,6 +57,7 @@ LsSolution ::= SEQUENCE {
 }
 
 CopyFromLocal ::= SEQUENCE {
+	requestId INTEGER,
 	fromFilePath OCTET STRING,
 	toFilePath OCTET STRING,
 	start INTEGER,

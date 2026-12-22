@@ -29,6 +29,7 @@ namespace ttp2::asn1::decode {
     ttp2::Packet::tdfs::CopyFromLocal decodeCopyFromLocal(asn1_node packet) {
       ttp2::Packet::tdfs::CopyFromLocal copyFromLocal;
 
+      copyFromLocal.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.copyFromLocal.requestId");
       copyFromLocal.fromFilePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.copyFromLocal.fromFilePath");
       copyFromLocal.toFilePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.copyFromLocal.toFilePath");
       copyFromLocal.start = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.copyFromLocal.start");

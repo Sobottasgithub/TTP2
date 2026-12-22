@@ -44,6 +44,7 @@ const asn1_static_node packets_asn1_tab[] = {
   { NULL, 34, NULL },
   { "status", 4, NULL },
   { "CopyFromLocal", 1610612741, NULL },
+  { "requestId", 1073741827, NULL },
   { "fromFilePath", 1073741831, NULL },
   { "toFilePath", 1073741831, NULL },
   { "start", 1073741827, NULL },

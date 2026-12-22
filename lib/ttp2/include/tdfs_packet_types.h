@@ -24,6 +24,7 @@ namespace ttp2::Packet {
     };
 
     struct CopyFromLocal {
+      int requestId = 0;
     	std::string fromFilePath = "";
     	std::string toFilePath = "";
       unsigned int start = 0;

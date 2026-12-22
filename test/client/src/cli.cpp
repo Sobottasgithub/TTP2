@@ -114,6 +114,7 @@ namespace test {
           std::cout << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::CopyFromLocal>) {
+          std::cout << "RequetsId: " << payload.requestId << std::endl;
           std::cout << "FromFilePath: " << payload.fromFilePath << std::endl;
           std::cout << "ToFilePath: " << payload.toFilePath << std::endl;
           std::cout << "Start: " << payload.start << " End: " << payload.end << std::endl;
@@ -290,6 +291,7 @@ namespace test {
       } case 3: {
         std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
         ttp2::Packet::tdfs::CopyFromLocal copyFromLocal;
+        copyFromLocal.requestId = 100;
         copyFromLocal.fromFilePath = "/test/";
         copyFromLocal.toFilePath = "/test2/";
         copyFromLocal.start = 0;
