@@ -27,7 +27,7 @@ namespace ttp2::asn1::decode {
 
       char packetTypeName[64];
       int packetBranchSize = sizeof(packetTypeName);
-      int status = asn1_read_value(packet, "payload", packetTypeName, &packetBranchSize);
+      int status = asn1_read_value(packet, "packet", packetTypeName, &packetBranchSize);
       std::string packetTypeNameString = packetTypeName;
 
       if (packetTypeNameString == "commonPacket") {

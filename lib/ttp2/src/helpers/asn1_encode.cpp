@@ -25,10 +25,10 @@ namespace ttp2::asn1::encode {
 
     if (std::holds_alternative<ttp2::Packet::CommonPacket>(packet)) {
       ttp2::Packet::CommonPacket commonPacket = std::get<ttp2::Packet::CommonPacket>(packet);
-      const std::string identifier = "commonPacket";
-      int status = asn1_write_value(asn1Packet, "packet", identifier.c_str(), 0);
-    
-      asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(commonPacket.id, asn1Packet, "id");
+      int status = asn1_write_value(asn1Packet, "packet", "commonPacket", 0);
+
+      const std::string identifier = "packet.commonPacket";
+      asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(commonPacket.id, asn1Packet, (identifier + ".id").c_str());
 
       std::visit([&asn1Packet, &identifier](const auto& payload) {
         using PacketType = std::decay_t<decltype(payload)>;

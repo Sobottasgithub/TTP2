@@ -148,7 +148,7 @@ const asn1_static_node packets_asn1_tab[] = {
   { NULL, 2056, "15"},
   { "Packet", 536870917, NULL },
   { "packet", 536870930, NULL },
-  { "packet", 1610620930, "Packet"},
+  { "commonPacket", 1610620930, "CommonPacket"},
   { NULL, 2056, "0"},
   { "tdfsPacket", 536879106, "TdfsPacket"},
   { NULL, 2056, "1"},
