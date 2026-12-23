@@ -292,7 +292,7 @@ namespace test {
         ls.requestId = 1;
         ls.directory = "/home/test";
         packet.payload = ls;
-        return;
+        break;
       } case 2: {
         ttp2::Packet::Tdfs::LsSolution lsSolution;
         lsSolution.requestId = 1;
