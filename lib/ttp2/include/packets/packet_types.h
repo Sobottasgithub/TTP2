@@ -2,60 +2,31 @@
 #define PACKET_TYPE_H
 
 #include "tdfs_packet_types.h"
-
-#include <string>
-#include <arrow/table.h>
-#include <memory>
+#include "common_packet_types.h"
 
 namespace ttp2::Packet {
-  struct Standard {
-    std::string payload = "";
+
+  typedef std::variant<Common::Standard, Common::File, Common::ViewportRequest, Common::Viewport,
+                       Common::TqlQuery, Common::Error, Common::Universal, Tdfs::FloatingNode,
+                       Tdfs::Ls, Tdfs::LsSolution, Tdfs::CopyFromLocal, Tdfs::Mkdir, Tdfs::Cd,
+                       Tdfs::Rm, Tdfs::Error, Tdfs::CopyToLocal> payloadVariants;
+
+  struct TdfsPacket {
+    int id = -1;
+    int requestId = 0;
+    bool status = true;
+    payloadVariants payload;
   };
 
-  struct File {
-  	std::string filePath = "";
-    unsigned int start = 0;
-  	unsigned int end = 0;
-  	std::shared_ptr<arrow::Table> payload = arrow::Table::Make(arrow::schema({}), std::vector<std::shared_ptr<arrow::Array>>{}, 0);
+  struct CommonPacket {
+    int id = -1;
+    payloadVariants payload;
   };
 
-  struct ViewportRequest {
-    unsigned int xStart = 0;
-    unsigned int xEnd = 0;
-    unsigned int yStart = 0;
-    unsigned int yEnd = 0;
-  };
-
-  struct Viewport {
-    unsigned int xStart = 0;
-    unsigned int xEnd = 0;
-    unsigned int yStart = 0;
-    unsigned int yEnd = 0;
-    std::shared_ptr<arrow::Table> payload = arrow::Table::Make(arrow::schema({}), std::vector<std::shared_ptr<arrow::Array>>{}, 0);
-  };
-
-  struct TqlQuery {
-    std::string query = "";
-  };
-
-  struct Error {
-    unsigned int code = 0;
-    std::string message = "";
-  };
-
-  struct Universal {
-    int type;
-    std::vector<uint8_t> bytes;
-  };
-
-  typedef std::variant<Standard, File, ViewportRequest, Viewport, TqlQuery, Error,
-                       Universal, tdfs::FloatingNode, tdfs::Ls, tdfs::LsSolution,
-                       tdfs::CopyFromLocal, tdfs::Mkdir, tdfs::Cd, tdfs::Rm,
-                       tdfs::Error, tdfs::CopyToLocal> payloadVariants;
+  typedef std::variant<CommonPacket, TdfsPacket> packetVariants;
 
   struct Packet {
-    int id = -1;
-    payloadVariants payload;  
+    packetVariants packet;
   };
 }
 

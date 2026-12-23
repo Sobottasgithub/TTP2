@@ -7,7 +7,7 @@
 #include <arrow/table.h>
 
 namespace ttp2::Packet {
-  namespace tdfs {
+  namespace Tdfs {
     struct FloatingNode {
       bool isFloating = true;
     };
