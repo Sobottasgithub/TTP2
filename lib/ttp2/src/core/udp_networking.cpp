@@ -147,12 +147,23 @@ namespace ttp2 {
   }
 
   void UdpNetworking::sendPacketTo(std::string ip, int port, ttp2::Packet::Packet packet) {
-    if (packet.id == -1) {
-      packet.id = autoId;
-      autoId++;
+    if (std::holds_alternative<ttp2::Packet::CommonPacket>(packet.packet)) {
+      ttp2::Packet::CommonPacket commonPacket = std::get<ttp2::Packet::CommonPacket>(packet.packet);
+      if (commonPacket.id == -1) {
+        commonPacket.id = autoId;
+        autoId++;
+      }
+      packet.packet = commonPacket;
+    } else if (std::holds_alternative<ttp2::Packet::TdfsPacket>(packet.packet)) {
+      ttp2::Packet::TdfsPacket tdfsPacket = std::get<ttp2::Packet::TdfsPacket>(packet.packet);
+      if (tdfsPacket.id == -1) {
+        tdfsPacket.id = autoId;
+        autoId++;
+      }
+      packet.packet = tdfsPacket;
     }
-    
-    std::vector<unsigned char> encodedPacket = asn1::encode::Encode::encode(packet.payload, packet.id);
+
+    std::vector<unsigned char> encodedPacket = asn1::encode::Encode::encode(packet.packet);
 
     uint32_t dataLen = static_cast<uint32_t>(encodedPacket.size());
     uint32_t networkSize = htonl(dataLen);
