@@ -94,9 +94,6 @@ namespace ttp2 {
         }
         if (incomingEvents[index].events & EPOLLIN) {
           Packet::Packet packet = receiveMessage(fd);
-          if (packet.id == -1) {
-            continue;
-          }
           pushRequest(packet);
         }
       }

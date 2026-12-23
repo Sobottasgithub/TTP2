@@ -28,7 +28,6 @@ namespace ttp2 {
         using TcpNetworking::getResponseQueueSize;
         using TcpNetworking::pushRequest;
 
-        using TcpNetworking::sendMessage;
         using TcpNetworking::sendPacket;
         using TcpNetworking::receiveMessage;
 
