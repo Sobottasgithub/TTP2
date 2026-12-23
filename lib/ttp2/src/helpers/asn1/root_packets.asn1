@@ -1,0 +1,21 @@
+Packet ::= SEQUENCE {
+	id INTEGER,
+	payload CHOICE {
+		standard [0] Standard,
+		file [1] File,
+		viewportRequest [2] ViewportRequest,
+		viewport [3] Viewport,
+		tqlQuery [4] TqlQuery,
+		error [5] Error,
+		universal [6] Universal,
+		floatingNode [7] FloatingNode,
+		ls [8] Ls,
+		lsSolution [9] LsSolution,
+		copyFromLocal [10] CopyFromLocal,
+		mkdir [11] Mkdir,
+		cd [12] Cd,
+		rm [13] Rm,
+		tdfsError [14] TdfsError,
+		copyToLocal [15] CopyToLocal
+	}
+}

@@ -1,0 +1,39 @@
+Standard ::= SEQUENCE {
+	payload OCTET STRING
+}
+
+File ::= SEQUENCE {
+	filePath OCTET STRING,
+	start INTEGER,
+	end INTEGER,
+	payload OCTET STRING
+}
+
+ViewportRequest ::= SEQUENCE {
+	xStart INTEGER,
+	xEnd INTEGER,
+	yStart INTEGER,
+	yEnd INTEGER
+}
+
+Viewport ::= SEQUENCE {
+	xStart INTEGER,
+	xEnd INTEGER,
+	yStart INTEGER,
+	yEnd INTEGER,
+	payload OCTET STRING
+}
+
+TqlQuery ::= SEQUENCE {
+	query OCTET STRING
+}
+
+Error ::= SEQUENCE {
+	code INTEGER,
+	message OCTET STRING
+}
+
+Universal ::= SEQUENCE {
+	type INTEGER,
+	bytes OCTET STRING
+}
