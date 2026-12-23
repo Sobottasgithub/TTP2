@@ -112,9 +112,11 @@ namespace test::benchmark {
   void Benchmark::sendSession(const int packetSize) {
     std::string payload(std::max(0, packetSize), '0');
     ttp2::Packet::Packet packet;
-    ttp2::Packet::Standard standard;
+    ttp2::Packet::CommonPacket commonPacket;
+    ttp2::Packet::Common::Standard standard;
     standard.payload = payload;
-    packet.payload = standard;
+    commonPacket.payload = standard;
+    packet.packet = commonPacket;
 
     while (isConnected()) {
         {

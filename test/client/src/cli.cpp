@@ -1,4 +1,5 @@
 #include "cli.h"
+#include "packets/common_packet_types.h"
 #include "utils/benchmark.h"
 #include "utils/helpers.h"
 
@@ -75,37 +76,40 @@ namespace test {
         return;
     }
     while(this->clientSessionController->hasResponse()) {
-      ttp2::Packet::Packet packet = this->clientSessionController->popResponse();
+      ttp2::Packet::Packet packetWrapper = this->clientSessionController->popResponse();
+
+      // TODO: distinguish between commonPacket and tdfsPacket
+      ttp2::Packet::CommonPacket packet = std::get<ttp2::Packet::CommonPacket>(packetWrapper.packet);
 
       std::visit([packet](const auto& payload) {
         using PacketType = std::decay_t<decltype(payload)>;
 
         std::cout << "------ " << typeid(PacketType).name() << " ------" << std::endl;
         std::cout << "ID: " << packet.id << std::endl;
-        if constexpr (std::is_same_v<PacketType, ttp2::Packet::Standard>) {
+        if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Standard>) {
           std::cout << "Payload: " << payload.payload << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::File>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::File>) {
           std::cout << "FilePath" << payload.filePath << std::endl;
           std::cout << "Start: " << payload.start << " End: " << payload.end << std::endl; 
           std::cout << "File: " << payload.payload->ToString() << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Viewport>
-                           || std::is_same_v<PacketType, ttp2::Packet::ViewportRequest>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Viewport>
+                           || std::is_same_v<PacketType, ttp2::Packet::Common::ViewportRequest>) {
           std::cout << "xStart: " << payload.xStart << " xEnd: "<< payload.xEnd << std::endl;
           std::cout << "yStart: " << payload.yStart << " yEnd: "<< payload.yEnd << std::endl;
-          if constexpr(std::is_same_v<PacketType, ttp2::Packet::Viewport>) {
+          if constexpr(std::is_same_v<PacketType, ttp2::Packet::Common::Viewport>) {
             std::cout << "Viewport: "<< payload.payload->ToString() << std::endl;
           }
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::TqlQuery>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::TqlQuery>) {
           std::cout << "Query: " << payload.query << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Error>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Error>) {
           std::cout << "Code: " << payload.code << std::endl;
           std::cout << "Message: " << payload.message << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::FloatingNode>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::FloatingNode>) {
           std::cout << "IsFloating: " << payload.isFloating << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Ls>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Ls>) {
           std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "Directory: " << payload.directory << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::LsSolution>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::LsSolution>) {
           std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "Content: " << std::flush;
           for (const std::string& item : payload.content) {
@@ -113,34 +117,34 @@ namespace test {
           }
           std::cout << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::CopyFromLocal>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyFromLocal>) {
           std::cout << "RequetsId: " << payload.requestId << std::endl;
           std::cout << "FromFilePath: " << payload.fromFilePath << std::endl;
           std::cout << "ToFilePath: " << payload.toFilePath << std::endl;
           std::cout << "Start: " << payload.start << " End: " << payload.end << std::endl;
           std::cout << "File: " << payload.payload->ToString() << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Mkdir>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Mkdir>) {
           std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "DirPath: " << payload.dirPath << std::endl;
           std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
           std::cout << "CreateOnDir: " << payload.createOnNode << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Cd>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Cd>) {
           std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "DirPath: " << payload.dirPath << std::endl;
           std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Rm>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Rm>) {
           std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "Path: " << payload.path << std::endl;
           std::cout << "Recursive: " << payload.recursive << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Error>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Error>) {
           std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "Message: " << payload.message << std::endl;
           std::cout << "Code: " << payload.code << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::CopyToLocal>) {
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyToLocal>) {
           std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "FromFilePath: " << payload.fromFilePath << std::endl;
           std::cout << "ToFilePath: " << payload.toFilePath << std::endl;
@@ -179,11 +183,13 @@ namespace test {
   void Cli::standardPacket() {
     std::string payload = test::Helpers::requestString("(string) Payload: ");
 
-    ttp2::Packet::Packet packet;
-    ttp2::Packet::Standard standard;
+    ttp2::Packet::Packet packetWrapper;
+    ttp2::Packet::CommonPacket packet;
+    ttp2::Packet::Common::Standard standard;
     standard.payload = payload;
     packet.payload = standard;
-    this->clientSessionController->pushRequest(packet);
+    packetWrapper.packet = packet;
+    this->clientSessionController->pushRequest(packetWrapper);
   }
 
   void Cli::benchmark() {
@@ -193,14 +199,15 @@ namespace test {
     
   void Cli::filePacket() {
     std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
-    ttp2::Packet::Packet packet;
-    ttp2::Packet::File file;
+    ttp2::Packet::Packet packetWrapper;
+    ttp2::Packet::CommonPacket packet;
+    ttp2::Packet::Common::File file;
     file.start = 0;
     file.end = table->num_rows();
     file.payload = table;
     packet.payload = file;
-    this->clientSessionController->pushRequest(packet);
-
+    packetWrapper.packet = packet;
+    this->clientSessionController->pushRequest(packetWrapper);
     std::cout << "Done!" << std::endl;
   }
   
@@ -219,11 +226,11 @@ namespace test {
     ttp2::ClientSessionController::PacketInfo packetInfo = this->clientSessionController->peekResponse(index);
     std::cout << "--- PacketInfo ---" << std::endl;
     std::string payloadType = "";
-    if (std::holds_alternative<ttp2::Packet::Standard>(packetInfo.payloadType))
+    if (std::holds_alternative<ttp2::Packet::Common::Standard>(packetInfo.payloadType))
         payloadType = "Standard";
-    else if (std::holds_alternative<ttp2::Packet::File>(packetInfo.payloadType))
+    else if (std::holds_alternative<ttp2::Packet::Common::File>(packetInfo.payloadType))
         payloadType = "File";
-    else if (std::holds_alternative<ttp2::Packet::Viewport>(packetInfo.payloadType))
+    else if (std::holds_alternative<ttp2::Packet::Common::Viewport>(packetInfo.payloadType))
         payloadType = "Viewport";
     else
         payloadType = "Invalid";
@@ -234,55 +241,60 @@ namespace test {
   
   void Cli::viewportPacket() {
     std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
-    ttp2::Packet::Packet packet;
-    ttp2::Packet::Viewport viewport;
+    ttp2::Packet::Packet packetWrapper;
+    ttp2::Packet::CommonPacket packet;
+    ttp2::Packet::Common::Viewport viewport;
     viewport.xStart = 0;
     viewport.xEnd = table->num_rows();
     viewport.yStart = 0;
     viewport.yEnd = table->num_columns();
     viewport.payload = table;
     packet.payload = viewport;
-    this->clientSessionController->pushRequest(packet);
-
+    packetWrapper.packet = packet;
+    this->clientSessionController->pushRequest(packetWrapper);
     std::cout << "Done!" << std::endl;
   }
   
   void Cli::tqlQueryPacket() {
-    ttp2::Packet::Packet packet;
-    ttp2::Packet::TqlQuery tqlQuery;
+    ttp2::Packet::Packet packetWrapper;
+    ttp2::Packet::CommonPacket packet;
+    ttp2::Packet::Common::TqlQuery tqlQuery;
     std::string query = test::Helpers::requestString("Query >");
     tqlQuery.query = query;
     packet.payload = tqlQuery;
-    this->clientSessionController->pushRequest(packet);
+    packetWrapper.packet = packet;
+    this->clientSessionController->pushRequest(packetWrapper);
     std::cout << "Done!" << std::endl;
   }
   
   void Cli::errorPacket() {
-    ttp2::Packet::Packet packet;
-    ttp2::Packet::Error error;
+    ttp2::Packet::Packet packetWrapper;
+    ttp2::Packet::CommonPacket packet;
+    ttp2::Packet::Common::Error error;
     error.message = "ERROR!";
     error.code = 404;
     packet.payload = error;
-    this->clientSessionController->pushRequest(packet);
+    packetWrapper.packet = packet;
+    this->clientSessionController->pushRequest(packetWrapper);
     std::cout << "Done!" << std::endl;
   }
   
   void Cli::tdfsOptions() {
     int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) Mkdir\n(7) TDFS Error\n(8) CopyToLocal\noption:");
-    ttp2::Packet::Packet packet;
+    ttp2::Packet::CommonPacket packet;
 
     switch (tdfsOption) {
       case 0: {
         std::cout << "Back!" << std::endl;
         break;
       } case 1: {
-        ttp2::Packet::tdfs::Ls ls;
+        ttp2::Packet::Tdfs::Ls ls;
         ls.requestId = 1;
         ls.directory = "/home/test";
         packet.payload = ls;
         return;
       } case 2: {
-        ttp2::Packet::tdfs::LsSolution lsSolution;
+        ttp2::Packet::Tdfs::LsSolution lsSolution;
         lsSolution.requestId = 1;
         lsSolution.content = {"item1.txt", "item2.txt", "dir1/"};
         lsSolution.status = false;
@@ -290,7 +302,7 @@ namespace test {
         break;
       } case 3: {
         std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
-        ttp2::Packet::tdfs::CopyFromLocal copyFromLocal;
+        ttp2::Packet::Tdfs::CopyFromLocal copyFromLocal;
         copyFromLocal.requestId = 100;
         copyFromLocal.fromFilePath = "/test/";
         copyFromLocal.toFilePath = "/test2/";
@@ -300,18 +312,18 @@ namespace test {
         packet.payload = copyFromLocal;
         break;
       } case 4: {
-        ttp2::Packet::tdfs::Cd cd;
+        ttp2::Packet::Tdfs::Cd cd;
         cd.status = false;
         packet.payload = cd;
         break;
       } case 5: {
-        ttp2::Packet::tdfs::Rm rm;
+        ttp2::Packet::Tdfs::Rm rm;
         rm.path = "/home/test";
         rm.recursive = true;
         packet.payload = rm;
         break;
       } case 6: {
-        ttp2::Packet::tdfs::Mkdir mkdir;
+        ttp2::Packet::Tdfs::Mkdir mkdir;
         mkdir.createOnNode = true;
         mkdir.dirPath = "/test";
         mkdir.currentDirPath = "/test2";
@@ -320,7 +332,7 @@ namespace test {
         packet.payload = mkdir;
         break;
       } case 7: {
-        ttp2::Packet::tdfs::Error error;
+        ttp2::Packet::Tdfs::Error error;
         error.code = 100;
         error.status = false;
         error.message = "ERROR";
@@ -329,7 +341,7 @@ namespace test {
         break;
       } case 8: {
         std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
-        ttp2::Packet::tdfs::CopyToLocal copyToLocal;
+        ttp2::Packet::Tdfs::CopyToLocal copyToLocal;
         copyToLocal.fromFilePath = "from/test/path";
         copyToLocal.toFilePath = "to/test/path";
         copyToLocal.requestId = 420;
@@ -341,7 +353,9 @@ namespace test {
         return;
       }
     }
-    this->clientSessionController->pushRequest(packet);
+    ttp2::Packet::Packet packetWrapper;
+    packetWrapper.packet = packet;
+    this->clientSessionController->pushRequest(packetWrapper);
     std::cout << "Done!" << std::endl;
   }
 }
