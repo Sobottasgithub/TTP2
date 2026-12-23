@@ -9,16 +9,16 @@ extern const asn1_static_node packets_asn1_tab[];
 }
 
 namespace ttp2::asn1::decode {
-  namespace tdfs {
-    ttp2::Packet::tdfs::FloatingNode decodeFloatingNode(asn1_node packet);
-    ttp2::Packet::tdfs::Ls decodeLs(asn1_node packet);
-    ttp2::Packet::tdfs::LsSolution decodeLsSolution(asn1_node packet);
-    ttp2::Packet::tdfs::CopyFromLocal decodeCopyFromLocal(asn1_node packet);
-    ttp2::Packet::tdfs::Mkdir decodeMkdir(asn1_node packet);
-    ttp2::Packet::tdfs::Cd decodeCd(asn1_node packet);
-    ttp2::Packet::tdfs::Rm decodeRm(asn1_node packet);
-    ttp2::Packet::tdfs::Error decodeTdfsError(asn1_node packet);
-    ttp2::Packet::tdfs::CopyToLocal decodeCopyToLocal(asn1_node packet);
+  namespace Tdfs {
+    ttp2::Packet::Tdfs::FloatingNode decodeFloatingNode(asn1_node packet, const std::string identifier);
+    ttp2::Packet::Tdfs::Ls decodeLs(asn1_node packet, const std::string identifier);
+    ttp2::Packet::Tdfs::LsSolution decodeLsSolution(asn1_node packet, const std::string identifier);
+    ttp2::Packet::Tdfs::CopyFromLocal decodeCopyFromLocal(asn1_node packet, const std::string identifier);
+    ttp2::Packet::Tdfs::Mkdir decodeMkdir(asn1_node packet, const std::string identifier);
+    ttp2::Packet::Tdfs::Cd decodeCd(asn1_node packet, const std::string identifier);
+    ttp2::Packet::Tdfs::Rm decodeRm(asn1_node packet, const std::string identifier);
+    ttp2::Packet::Tdfs::Error decodeTdfsError(asn1_node packet, const std::string identifier);
+    ttp2::Packet::Tdfs::CopyToLocal decodeCopyToLocal(asn1_node packet, const std::string identifier);
   }
 }
 

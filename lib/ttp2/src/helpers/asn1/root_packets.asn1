@@ -44,7 +44,7 @@ TdfsPacket ::= SEQUENCE {
 
 Packet ::= SEQUENCE {
 	packet CHOICE {
-		packet [0] Packet,
+		commonPacket [0] CommonPacket,
 		tdfsPacket [1] TdfsPacket
 	}
 }

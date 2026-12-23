@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "../packets/packet_types.h"
+#include "../packets/common_packet_types.h"
 
 extern "C" {
 #include <libtasn1.h>
@@ -16,13 +17,13 @@ namespace ttp2::asn1::decode {
       static ttp2::Packet::Packet decode(std::vector<char> derBuffer);
 
     private:
-      static ttp2::Packet::Standard decodeStandard(asn1_node packet);
-      static ttp2::Packet::File decodeFile(asn1_node packet);
-      static ttp2::Packet::ViewportRequest decodeViewportRequest(asn1_node packet);
-      static ttp2::Packet::Viewport decodeViewport(asn1_node packet);
-      static ttp2::Packet::TqlQuery decodeTqlQuery(asn1_node packet);
-      static ttp2::Packet::Error decodeError(asn1_node packet);
-      static ttp2::Packet::Universal decodeUniversal(asn1_node packet);
+      static ttp2::Packet::Common::Standard decodeStandard(asn1_node packet, const std::string identifier);
+      static ttp2::Packet::Common::File decodeFile(asn1_node packet, const std::string identifier);
+      static ttp2::Packet::Common::ViewportRequest decodeViewportRequest(asn1_node packet, const std::string identifier);
+      static ttp2::Packet::Common::Viewport decodeViewport(asn1_node packet, const std::string identifier);
+      static ttp2::Packet::Common::TqlQuery decodeTqlQuery(asn1_node packet, const std::string identifier);
+      static ttp2::Packet::Common::Error decodeError(asn1_node packet, const std::string identifier);
+      static ttp2::Packet::Common::Universal decodeUniversal(asn1_node packet, const std::string identifier);
   };
 }
 

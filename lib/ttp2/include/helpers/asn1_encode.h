@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "../packets/packet_types.h"
+#include "../packets/common_packet_types.h"
 
 extern "C" {
 #include <libtasn1.h>
@@ -16,13 +17,13 @@ namespace ttp2::asn1::encode {
       static std::vector<unsigned char> encode(ttp2::Packet::payloadVariants payload, int id);
 
     private:
-      static asn1_node encodeStandard(asn1_node packet, ttp2::Packet::Standard standard);
-      static asn1_node encodeFile(asn1_node packet, ttp2::Packet::File file);
-      static asn1_node encodeViewportRequest(asn1_node packet, ttp2::Packet::ViewportRequest viewportRequest);
-      static asn1_node encodeViewport(asn1_node packet, ttp2::Packet::Viewport viewport);
-      static asn1_node encodeTqlQuery(asn1_node packet, ttp2::Packet::TqlQuery tqlQuery);
-      static asn1_node encodeError(asn1_node packet, ttp2::Packet::Error error);
-      static asn1_node encodeUniversal(asn1_node packet, ttp2::Packet::Universal universal);
+      static asn1_node encodeStandard(asn1_node packet, ttp2::Packet::Common::Standard standard);
+      static asn1_node encodeFile(asn1_node packet, ttp2::Packet::Common::File file);
+      static asn1_node encodeViewportRequest(asn1_node packet, ttp2::Packet::Common::ViewportRequest viewportRequest);
+      static asn1_node encodeViewport(asn1_node packet, ttp2::Packet::Common::Viewport viewport);
+      static asn1_node encodeTqlQuery(asn1_node packet, ttp2::Packet::Common::TqlQuery tqlQuery);
+      static asn1_node encodeError(asn1_node packet, ttp2::Packet::Common::Error error);
+      static asn1_node encodeUniversal(asn1_node packet, ttp2::Packet::Common::Universal universal);
   };
 }
 
