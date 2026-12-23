@@ -97,7 +97,7 @@ namespace ttp2::asn1::encode {
   
   asn1_node Encode::encodeFile(asn1_node packet, ttp2::Packet::Common::File file, const std::string identifier) {
     const std::string payloadIdentifier = identifier + ".payload";
-    int status = asn1_write_value(packet, "payload", "file", 0);
+    int status = asn1_write_value(packet, payloadIdentifier.c_str(), "file", 0);
     if (status != ASN1_SUCCESS) {
       throw std::invalid_argument("ASN1 set payload as file failed!");
     }
