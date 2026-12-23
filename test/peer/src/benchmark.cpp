@@ -96,15 +96,17 @@ namespace test::benchmark {
   }
 
   void Benchmark::sendBenchmarkPackets(const char* ip, const int port, const int payloadSize) {
-    ttp2::Packet::Standard standardPacket;
+    ttp2::Packet::Common::Standard standardPacket;
     const std::string payload(std::max(0, payloadSize), '0');
     standardPacket.payload = payload;
-    ttp2::Packet::Packet packet;
+    ttp2::Packet::CommonPacket packet;
     packet.payload = standardPacket;
     ttp2::PeerSessionController::AddressedPacket addressPacket;
     addressPacket.ip = ip;
     addressPacket.port = port;
-    addressPacket.packet = packet;
+    ttp2::Packet::Packet packetWrapper;
+    packetWrapper.packet = packet;
+    addressPacket.packet = packetWrapper;
 
     while(isConnected()) {
       peerSessionController->sendPacket(addressPacket);

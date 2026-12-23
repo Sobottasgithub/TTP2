@@ -32,9 +32,10 @@ namespace test {
       std::string receiverIp = "";
       int receiverPort = 0;
       std::string message = "";
-      ttp2::PeerSessionController::AddressedPacket addressPacket; 
-      ttp2::Packet::Packet packet;
-      ttp2::Packet::Standard standardPacket;
+      ttp2::PeerSessionController::AddressedPacket addressPacket;
+      ttp2::Packet::Packet packetWrapper;
+      ttp2::Packet::CommonPacket packet;
+      ttp2::Packet::Common::Standard standardPacket;
 
       switch (option) {
         case 0: {
@@ -49,7 +50,8 @@ namespace test {
           packet.payload = standardPacket;
           addressPacket.ip = receiverIp.c_str();
           addressPacket.port = receiverPort;
-          addressPacket.packet = packet;
+          packetWrapper.packet = packet;
+          addressPacket.packet = packetWrapper;
 
           peerSessionController->sendPacket(addressPacket);
           continue;
@@ -89,12 +91,13 @@ namespace test {
           receiverIp = requestString("Server ip: ");
           receiverPort = requestInt("Server port: ");
 
-          ttp2::Packet::File file;
+          ttp2::Packet::Common::File file;
           file.payload = openCsvFile();
           packet.payload = file;
           addressPacket.ip = receiverIp.c_str();
           addressPacket.port = receiverPort;
-          addressPacket.packet = packet;
+          packetWrapper.packet = packet;
+          addressPacket.packet = packetWrapper;
 
           peerSessionController->sendPacket(addressPacket);
           continue;
@@ -133,12 +136,21 @@ namespace test {
     std::cout << "-------------Start-------------" << std::endl;
     std::cout << "IP: " << receivedPacket.ip << std::endl;
     std::cout << "PORT: " << receivedPacket.port << std::endl;
-    std::cout << "ID: " << receivedPacket.packet.id << std::endl;
-    if (std::holds_alternative<ttp2::Packet::Standard>(receivedPacket.packet.payload)) {
-      ttp2::Packet::Standard standard = std::get<ttp2::Packet::Standard>(receivedPacket.packet.payload);
+
+    ttp2::Packet::payloadVariants payloadVariant;
+    if (std::holds_alternative<ttp2::Packet::CommonPacket>(receivedPacket.packet.packet)) {
+      ttp2::Packet::CommonPacket commonPacket = std::get<ttp2::Packet::CommonPacket>(receivedPacket.packet.packet);
+      payloadVariant = commonPacket.payload;
+    } else if (std::holds_alternative<ttp2::Packet::TdfsPacket>(receivedPacket.packet.packet)) {
+      ttp2::Packet::TdfsPacket tdfsPacket = std::get<ttp2::Packet::TdfsPacket>(receivedPacket.packet.packet);
+      payloadVariant = tdfsPacket.payload;
+    }
+    
+    if (std::holds_alternative<ttp2::Packet::Common::Standard>(payloadVariant)) {
+      ttp2::Packet::Common::Standard standard = std::get<ttp2::Packet::Common::Standard>(payloadVariant);
       std::cout << "Payload: " << standard.payload << std::endl;
-    } else if (std::holds_alternative<ttp2::Packet::File>(receivedPacket.packet.payload)) {
-      ttp2::Packet::File file = std::get<ttp2::Packet::File>(receivedPacket.packet.payload);
+    } else if (std::holds_alternative<ttp2::Packet::Common::File>(payloadVariant)) {
+      ttp2::Packet::Common::File file = std::get<ttp2::Packet::Common::File>(payloadVariant);
       std::cout << "FILE: " << file.payload->ToString() << std::endl;
     }
     std::cout << "------------- End -------------" << std::endl;
