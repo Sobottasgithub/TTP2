@@ -1,5 +1,5 @@
 #include "../../include/core/tcp_networking.h"
-#include "../../include/packet_types.h"
+#include "../../include/packets/packet_types.h"
 #include "../../include/helpers/asn1_decode.h"
 #include "../../include/helpers/asn1_encode.h"
 

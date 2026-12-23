@@ -2,7 +2,7 @@
 #define PEER_SESSION_CONTROLLER_H
 
 #include "core/udp_networking.h"
-#include "packet_types.h"
+#include "packets/packet_types.h"
 
 #include <vector>
 #include <mutex>

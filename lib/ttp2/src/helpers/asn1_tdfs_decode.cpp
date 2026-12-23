@@ -1,6 +1,6 @@
 #include "../../include/helpers/asn1_tdfs_decode.h"
 #include "../../include/helpers/asn1_helpers.h"
-#include "../../include/tdfs_packet_types.h"
+#include "../../include/packets/tdfs_packet_types.h"
 #include <libtasn1.h>
 
 namespace ttp2::asn1::decode {

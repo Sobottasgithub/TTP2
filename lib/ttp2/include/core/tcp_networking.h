@@ -1,7 +1,7 @@
 #ifndef TCP_NETWORKING_H
 #define TCP_NETWORKING_H
 
-#include "../packet_types.h"
+#include "../packets/packet_types.h"
 
 #include <tablog.h>
 

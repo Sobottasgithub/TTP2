@@ -3,7 +3,7 @@
 #include "helpers.h"
 
 #include "peer_session_controller.h"
-#include "packet_types.h"
+#include "packets/packet_types.h"
 
 #include <arrow/table.h>
 #include <iostream>

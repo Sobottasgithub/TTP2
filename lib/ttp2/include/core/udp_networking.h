@@ -6,7 +6,7 @@
 #include <tuple>
 #include <tablog.h>
 
-#include "../packet_types.h"
+#include "../packets/packet_types.h"
 
 namespace ttp2 {
   class UdpNetworking {
