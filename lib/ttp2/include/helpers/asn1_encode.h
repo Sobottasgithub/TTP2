@@ -14,16 +14,16 @@ extern const asn1_static_node packets_asn1_tab[];
 namespace ttp2::asn1::encode {
   class Encode {
     public:
-      static std::vector<unsigned char> encode(ttp2::Packet::payloadVariants payload, int id);
+      static std::vector<unsigned char> encode(ttp2::Packet::packetVariants packet);
 
     private:
-      static asn1_node encodeStandard(asn1_node packet, ttp2::Packet::Common::Standard standard);
-      static asn1_node encodeFile(asn1_node packet, ttp2::Packet::Common::File file);
-      static asn1_node encodeViewportRequest(asn1_node packet, ttp2::Packet::Common::ViewportRequest viewportRequest);
-      static asn1_node encodeViewport(asn1_node packet, ttp2::Packet::Common::Viewport viewport);
-      static asn1_node encodeTqlQuery(asn1_node packet, ttp2::Packet::Common::TqlQuery tqlQuery);
-      static asn1_node encodeError(asn1_node packet, ttp2::Packet::Common::Error error);
-      static asn1_node encodeUniversal(asn1_node packet, ttp2::Packet::Common::Universal universal);
+      static asn1_node encodeStandard(asn1_node packet, ttp2::Packet::Common::Standard standard, const std::string identifier);
+      static asn1_node encodeFile(asn1_node packet, ttp2::Packet::Common::File file, const std::string identifier);
+      static asn1_node encodeViewportRequest(asn1_node packet, ttp2::Packet::Common::ViewportRequest viewportRequest, const std::string identifier);
+      static asn1_node encodeViewport(asn1_node packet, ttp2::Packet::Common::Viewport viewport, const std::string identifier);
+      static asn1_node encodeTqlQuery(asn1_node packet, ttp2::Packet::Common::TqlQuery tqlQuery, const std::string identifier);
+      static asn1_node encodeError(asn1_node packet, ttp2::Packet::Common::Error error, const std::string identifier);
+      static asn1_node encodeUniversal(asn1_node packet, ttp2::Packet::Common::Universal universal, const std::string identifier);
   };
 }
 
