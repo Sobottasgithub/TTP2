@@ -107,19 +107,25 @@ namespace ttp2 {
   }
 
   int TcpNetworking::sendPacket(int socket, Packet::Packet packet) {
-    return sendMessage(socket, packet.id, packet.payload);
-  }
-
-  int TcpNetworking::sendMessage(int socket, int id,
-                              Packet::payloadVariants payload) {
-    if (id == -1) {
-      id = autoId;
-      autoId++;
+    if (std::holds_alternative<ttp2::Packet::CommonPacket>(packet.packet)) {
+      ttp2::Packet::CommonPacket commonPacket = std::get<ttp2::Packet::CommonPacket>(packet.packet);
+      if (commonPacket.id == -1) {
+        commonPacket.id = autoId;
+        autoId++;
+      }
+      packet.packet = commonPacket;
+    } else if (std::holds_alternative<ttp2::Packet::TdfsPacket>(packet.packet)) {
+      ttp2::Packet::TdfsPacket tdfsPacket = std::get<ttp2::Packet::TdfsPacket>(packet.packet);
+      if (tdfsPacket.id == -1) {
+        tdfsPacket.id = autoId;
+        autoId++;
+      }
+      packet.packet = tdfsPacket;
     }
 
     std::vector<unsigned char> buffer;
     try {
-      buffer = asn1::encode::Encode::encode(payload, id);
+      buffer = asn1::encode::Encode::encode(packet.packet);
     } catch (const std::invalid_argument& invalidArgument) {
       logger->log(tablog::ERROR, invalidArgument.what());
       return -1;
@@ -270,8 +276,17 @@ namespace ttp2 {
     }
 
     std::lock_guard<std::mutex> lock(responseMutex);
-    packetInfo.id = responseQueue[index].id;
-    packetInfo.payloadType = responseQueue[index].payload;
+    if (std::holds_alternative<ttp2::Packet::CommonPacket>(responseQueue[index].packet)) {
+      ttp2::Packet::CommonPacket commonPacket = std::get<ttp2::Packet::CommonPacket>(responseQueue[index].packet);
+      packetInfo.id = commonPacket.id;
+      packetInfo.payloadType = commonPacket.payload;
+      return packetInfo;
+    } else if (std::holds_alternative<ttp2::Packet::TdfsPacket>(responseQueue[index].packet)) {
+      ttp2::Packet::TdfsPacket tdfsPacket = std::get<ttp2::Packet::TdfsPacket>(responseQueue[index].packet);
+      packetInfo.id = tdfsPacket.id;
+      packetInfo.payloadType = tdfsPacket.payload;
+      return packetInfo;
+    }
     return packetInfo;
   }
 
@@ -287,8 +302,17 @@ namespace ttp2 {
     }
 
     std::lock_guard<std::mutex> lock(requestMutex);
-    packetInfo.id = requestQueue[index].id;
-    packetInfo.payloadType = requestQueue[index].payload;
+    if (std::holds_alternative<ttp2::Packet::CommonPacket>(requestQueue[index].packet)) {
+      ttp2::Packet::CommonPacket commonPacket = std::get<ttp2::Packet::CommonPacket>(requestQueue[index].packet);
+      packetInfo.id = commonPacket.id;
+      packetInfo.payloadType = commonPacket.payload;
+      return packetInfo;
+    } else if (std::holds_alternative<ttp2::Packet::TdfsPacket>(requestQueue[index].packet)) {
+      ttp2::Packet::TdfsPacket tdfsPacket = std::get<ttp2::Packet::TdfsPacket>(requestQueue[index].packet);
+      packetInfo.id = tdfsPacket.id;
+      packetInfo.payloadType = tdfsPacket.payload;
+      return packetInfo;
+    }
     return packetInfo;
   }
 
