@@ -2,6 +2,7 @@
 #define CLI_H
 
 #include "client_session_controller.h"
+#include "packets/packet_types.h"
 #include <memory>
 
 namespace test {
@@ -13,6 +14,7 @@ namespace test {
 
       void send();
       void readMessages();
+      void displayPayloadVariants(ttp2::Packet::payloadVariants& payload);
       void standardPacket();
       void benchmark();
       void filePacket();

@@ -55,7 +55,7 @@ namespace test {
           continue;
         } case 4: {
           peekIndex();
-          continue;        
+          continue;
         } case 5: {
           tdfsOptions();
           continue;
@@ -78,81 +78,89 @@ namespace test {
     while(this->clientSessionController->hasResponse()) {
       ttp2::Packet::Packet packetWrapper = this->clientSessionController->popResponse();
 
-      // TODO: distinguish between commonPacket and tdfsPacket
-      ttp2::Packet::CommonPacket packet = std::get<ttp2::Packet::CommonPacket>(packetWrapper.packet);
-
-      std::visit([packet](const auto& payload) {
-        using PacketType = std::decay_t<decltype(payload)>;
-
-        std::cout << "------ " << typeid(PacketType).name() << " ------" << std::endl;
-        std::cout << "ID: " << packet.id << std::endl;
-        if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Standard>) {
-          std::cout << "Payload: " << payload.payload << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::File>) {
-          std::cout << "FilePath" << payload.filePath << std::endl;
-          std::cout << "Start: " << payload.start << " End: " << payload.end << std::endl; 
-          std::cout << "File: " << payload.payload->ToString() << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Viewport>
-                           || std::is_same_v<PacketType, ttp2::Packet::Common::ViewportRequest>) {
-          std::cout << "xStart: " << payload.xStart << " xEnd: "<< payload.xEnd << std::endl;
-          std::cout << "yStart: " << payload.yStart << " yEnd: "<< payload.yEnd << std::endl;
-          if constexpr(std::is_same_v<PacketType, ttp2::Packet::Common::Viewport>) {
-            std::cout << "Viewport: "<< payload.payload->ToString() << std::endl;
-          }
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::TqlQuery>) {
-          std::cout << "Query: " << payload.query << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Error>) {
-          std::cout << "Code: " << payload.code << std::endl;
-          std::cout << "Message: " << payload.message << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::FloatingNode>) {
-          std::cout << "IsFloating: " << payload.isFloating << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Ls>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
-          std::cout << "Directory: " << payload.directory << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::LsSolution>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
-          std::cout << "Content: " << std::flush;
-          for (const std::string& item : payload.content) {
-              std::cout << item << std::flush;
-          }
-          std::cout << std::endl;
-          std::cout << "Status: " << payload.status << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyFromLocal>) {
-          std::cout << "RequetsId: " << payload.requestId << std::endl;
-          std::cout << "FromFilePath: " << payload.fromFilePath << std::endl;
-          std::cout << "ToFilePath: " << payload.toFilePath << std::endl;
-          std::cout << "Start: " << payload.start << " End: " << payload.end << std::endl;
-          std::cout << "File: " << payload.payload->ToString() << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Mkdir>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
-          std::cout << "DirPath: " << payload.dirPath << std::endl;
-          std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
-          std::cout << "Status: " << payload.status << std::endl;
-          std::cout << "CreateOnDir: " << payload.createOnNode << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Cd>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
-          std::cout << "DirPath: " << payload.dirPath << std::endl;
-          std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
-          std::cout << "Status: " << payload.status << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Rm>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
-          std::cout << "Path: " << payload.path << std::endl;
-          std::cout << "Recursive: " << payload.recursive << std::endl;
-          std::cout << "Status: " << payload.status << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Error>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
-          std::cout << "Message: " << payload.message << std::endl;
-          std::cout << "Code: " << payload.code << std::endl;
-          std::cout << "Status: " << payload.status << std::endl;
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyToLocal>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
-          std::cout << "FromFilePath: " << payload.fromFilePath << std::endl;
-          std::cout << "ToFilePath: " << payload.toFilePath << std::endl;
-          std::cout << "File: " << payload.payload->ToString() << std::endl;
-        }
-        std::cout << "-------------------------------------" << std::endl;
-      }, packet.payload);
+      if (std::holds_alternative<ttp2::Packet::CommonPacket>(packetWrapper.packet)) {
+        ttp2::Packet::CommonPacket packet = std::get<ttp2::Packet::CommonPacket>(packetWrapper.packet);
+        std::cout << "CommonPacketId: " << packet.id << std::endl;
+        displayPayloadVariants(packet.payload);
+      } else if (std::holds_alternative<ttp2::Packet::TdfsPacket>(packetWrapper.packet)) {
+        ttp2::Packet::TdfsPacket packet = std::get<ttp2::Packet::TdfsPacket>(packetWrapper.packet);
+        std::cout << "TdfsPacketId: " << packet.id << std::endl;
+        std::cout << "RequestId: " << packet.requestId << std::endl;
+        displayPayloadVariants(packet.payload);
+      }
     }
+  }
+
+  void Cli::displayPayloadVariants(ttp2::Packet::payloadVariants& payload) {
+    std::visit([](const auto& payload) {
+      using PacketType = std::decay_t<decltype(payload)>;
+      std::cout << "------ " << typeid(PacketType).name() << " ------" << std::endl;
+      if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Standard>) {
+        std::cout << "Payload: " << payload.payload << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::File>) {
+        std::cout << "FilePath" << payload.filePath << std::endl;
+        std::cout << "Start: " << payload.start << " End: " << payload.end << std::endl; 
+        std::cout << "File: " << payload.payload->ToString() << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Viewport>
+                         || std::is_same_v<PacketType, ttp2::Packet::Common::ViewportRequest>) {
+        std::cout << "xStart: " << payload.xStart << " xEnd: "<< payload.xEnd << std::endl;
+        std::cout << "yStart: " << payload.yStart << " yEnd: "<< payload.yEnd << std::endl;
+        if constexpr(std::is_same_v<PacketType, ttp2::Packet::Common::Viewport>) {
+          std::cout << "Viewport: "<< payload.payload->ToString() << std::endl;
+        }
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::TqlQuery>) {
+        std::cout << "Query: " << payload.query << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Error>) {
+        std::cout << "Code: " << payload.code << std::endl;
+        std::cout << "Message: " << payload.message << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::FloatingNode>) {
+        std::cout << "IsFloating: " << payload.isFloating << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Ls>) {
+        std::cout << "RequestId: " << payload.requestId << std::endl;
+        std::cout << "Directory: " << payload.directory << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::LsSolution>) {
+        std::cout << "RequestId: " << payload.requestId << std::endl;
+        std::cout << "Content: " << std::flush;
+        for (const std::string& item : payload.content) {
+            std::cout << item << std::flush;
+        }
+        std::cout << std::endl;
+        std::cout << "Status: " << payload.status << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyFromLocal>) {
+        std::cout << "RequetsId: " << payload.requestId << std::endl;
+        std::cout << "FromFilePath: " << payload.fromFilePath << std::endl;
+        std::cout << "ToFilePath: " << payload.toFilePath << std::endl;
+        std::cout << "Start: " << payload.start << " End: " << payload.end << std::endl;
+        std::cout << "File: " << payload.payload->ToString() << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Mkdir>) {
+        std::cout << "RequestId: " << payload.requestId << std::endl;
+        std::cout << "DirPath: " << payload.dirPath << std::endl;
+        std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
+        std::cout << "Status: " << payload.status << std::endl;
+        std::cout << "CreateOnDir: " << payload.createOnNode << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Cd>) {
+        std::cout << "RequestId: " << payload.requestId << std::endl;
+        std::cout << "DirPath: " << payload.dirPath << std::endl;
+        std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
+        std::cout << "Status: " << payload.status << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Rm>) {
+        std::cout << "RequestId: " << payload.requestId << std::endl;
+        std::cout << "Path: " << payload.path << std::endl;
+        std::cout << "Recursive: " << payload.recursive << std::endl;
+        std::cout << "Status: " << payload.status << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Error>) {
+        std::cout << "RequestId: " << payload.requestId << std::endl;
+        std::cout << "Message: " << payload.message << std::endl;
+        std::cout << "Code: " << payload.code << std::endl;
+        std::cout << "Status: " << payload.status << std::endl;
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyToLocal>) {
+        std::cout << "RequestId: " << payload.requestId << std::endl;
+        std::cout << "FromFilePath: " << payload.fromFilePath << std::endl;
+        std::cout << "ToFilePath: " << payload.toFilePath << std::endl;
+        std::cout << "File: " << payload.payload->ToString() << std::endl;
+      }
+      std::cout << "-------------------------------------" << std::endl;
+    }, payload);
   }
 
   void Cli::send() {
@@ -184,7 +192,7 @@ namespace test {
     std::string payload = test::Helpers::requestString("(string) Payload: ");
 
     ttp2::Packet::Packet packetWrapper;
-    ttp2::Packet::CommonPacket packet;
+    ttp2::Packet::TdfsPacket packet;
     ttp2::Packet::Common::Standard standard;
     standard.payload = payload;
     packet.payload = standard;
