@@ -36,6 +36,14 @@ namespace ttp2::asn1::decode {
         commonPacket.id = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".id").c_str());
         commonPacket.payload = decodePayloadVariants(packet, identifier);
         data.packet = commonPacket;
+      } else if (packetTypeNameString == "tdfsPacket") {
+        ttp2::Packet::TdfsPacket tdfsPacket;
+        const std::string identifier = "packet.tdfsPacket";
+        tdfsPacket.id = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".id").c_str());
+        tdfsPacket.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".requestId").c_str());
+        tdfsPacket.status = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, (identifier + ".status").c_str());
+        tdfsPacket.payload = decodePayloadVariants(packet, identifier);
+        data.packet = tdfsPacket;
       }
     } else {
       throw std::invalid_argument("Error decoding ASN1");

@@ -30,6 +30,16 @@ namespace ttp2::asn1::encode {
       const std::string identifier = "packet.commonPacket";
       asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(commonPacket.id, asn1Packet, (identifier + ".id").c_str());
       encodePayloadVariants(asn1Packet, identifier, commonPacket.payload);
+    } else if (std::holds_alternative<ttp2::Packet::TdfsPacket>(packet)) {
+      ttp2::Packet::TdfsPacket tdfsPacket = std::get<ttp2::Packet::TdfsPacket>(packet);
+      int status = asn1_write_value(asn1Packet, "packet", "tdfsPacket", 0);
+
+      const std::string identifier = "packet.tdfsPacket";
+      asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(tdfsPacket.id, asn1Packet, (identifier + ".id").c_str());
+      asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(tdfsPacket.requestId, asn1Packet, (identifier + ".requestId").c_str());
+      asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(tdfsPacket.status, asn1Packet, (identifier + ".status").c_str());
+      
+      encodePayloadVariants(asn1Packet, identifier, tdfsPacket.payload);
     }
 
     int derLen = 0;

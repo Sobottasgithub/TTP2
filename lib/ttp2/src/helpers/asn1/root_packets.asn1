@@ -22,6 +22,8 @@ CommonPacket ::= SEQUENCE {
 
 TdfsPacket ::= SEQUENCE {
 	id INTEGER,
+	requestId INTEGER,
+	status BOOLEAN,
 	payload CHOICE {
 		standard [0] Standard,
 		file [1] File,

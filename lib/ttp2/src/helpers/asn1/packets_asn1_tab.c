@@ -113,6 +113,8 @@ const asn1_static_node packets_asn1_tab[] = {
   { NULL, 2056, "15"},
   { "TdfsPacket", 1610612741, NULL },
   { "id", 1073741827, NULL },
+  { "requestId", 1073741827, NULL },
+  { "status", 1073741828, NULL },
   { "payload", 536870930, NULL },
   { "standard", 1610620930, "Standard"},
   { NULL, 2056, "0"},
