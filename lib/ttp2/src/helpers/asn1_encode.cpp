@@ -5,6 +5,7 @@
 #include "../../include/packets/packet_types.h"
 
 #include <stdexcept>
+#include <type_traits>
 #include <variant>
 
 namespace ttp2::asn1::encode {
@@ -23,30 +24,31 @@ namespace ttp2::asn1::encode {
 
     asn1_create_element(definition, "Packets.Packet", &asn1Packet);
 
-    if (std::holds_alternative<ttp2::Packet::CommonPacket>(packet)) {
-      ttp2::Packet::CommonPacket commonPacket = std::get<ttp2::Packet::CommonPacket>(packet);
-      int status = asn1_write_value(asn1Packet, "packet", "commonPacket", 0);
+    std::visit([&asn1Packet](auto& packet) {
+      using PacketType = std::decay_t<decltype(packet)>;
+      if constexpr (std::is_same_v<PacketType, ttp2::Packet::CommonPacket>) {
+        int status = asn1_write_value(asn1Packet, "packet", "commonPacket", 0);
+        const std::string identifier = "packet.commonPacket";
+        asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(packet.id, asn1Packet, (identifier + ".id").c_str());
+        encodePayloadVariants(asn1Packet, identifier, packet.payload);
 
-      const std::string identifier = "packet.commonPacket";
-      asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(commonPacket.id, asn1Packet, (identifier + ".id").c_str());
-      encodePayloadVariants(asn1Packet, identifier, commonPacket.payload);
-    } else if (std::holds_alternative<ttp2::Packet::TdfsPacket>(packet)) {
-      ttp2::Packet::TdfsPacket tdfsPacket = std::get<ttp2::Packet::TdfsPacket>(packet);
-      int status = asn1_write_value(asn1Packet, "packet", "tdfsPacket", 0);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::TdfsPacket>) {
+        int status = asn1_write_value(asn1Packet, "packet", "tdfsPacket", 0);
+        const std::string identifier = "packet.tdfsPacket";
+        asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(packet.id, asn1Packet, (identifier + ".id").c_str());
+        asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(packet.requestId, asn1Packet, (identifier + ".requestId").c_str());
+        asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(packet.status, asn1Packet, (identifier + ".status").c_str());
+        encodePayloadVariants(asn1Packet, identifier, packet.payload);
 
-      const std::string identifier = "packet.tdfsPacket";
-      asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(tdfsPacket.id, asn1Packet, (identifier + ".id").c_str());
-      asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(tdfsPacket.requestId, asn1Packet, (identifier + ".requestId").c_str());
-      asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(tdfsPacket.status, asn1Packet, (identifier + ".status").c_str());
-      
-      encodePayloadVariants(asn1Packet, identifier, tdfsPacket.payload);
-    }
+      } else {
+        throw std::invalid_argument("Unknown Packet variant type!");
+      }
+    }, packet);
 
     int derLen = 0;
     asn1_der_coding(asn1Packet, "", nullptr, &derLen, nullptr);
     std::vector<unsigned char> buffer(derLen);
-    if (asn1_der_coding(asn1Packet, "", buffer.data(), &derLen, errorDescription) !=
-        ASN1_SUCCESS) {
+    if (asn1_der_coding(asn1Packet, "", buffer.data(), &derLen, errorDescription) != ASN1_SUCCESS) {
       std::string errorDescriptionString = errorDescription;
       throw std::invalid_argument("Error while encoding packet: " + errorDescriptionString);
       abort();
