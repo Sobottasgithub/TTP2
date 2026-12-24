@@ -5,20 +5,20 @@
 
 namespace ttp2::asn1::decode {
   namespace Tdfs {
-    ttp2::Packet::Tdfs::FloatingNode decodeFloatingNode(asn1_node packet, const std::string identifier) {
+    ttp2::Packet::Tdfs::FloatingNode decodeFloatingNode(asn1_node& packet, const std::string identifier) {
       ttp2::Packet::Tdfs::FloatingNode floatingNode;
       floatingNode.isFloating = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, (identifier + ".payload.floatingNode.isFloating").c_str());
       return floatingNode;
     }
 
-    ttp2::Packet::Tdfs::Ls decodeLs(asn1_node packet, const std::string identifier) {
+    ttp2::Packet::Tdfs::Ls decodeLs(asn1_node& packet, const std::string identifier) {
       ttp2::Packet::Tdfs::Ls ls;
       ls.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.ls.requestId").c_str());
       ls.directory = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, (identifier + ".payload.ls.directory").c_str());
       return ls;
     }
     
-    ttp2::Packet::Tdfs::LsSolution decodeLsSolution(asn1_node packet, const std::string identifier) {
+    ttp2::Packet::Tdfs::LsSolution decodeLsSolution(asn1_node& packet, const std::string identifier) {
       ttp2::Packet::Tdfs::LsSolution lsSolution;
       lsSolution.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.lsSolution.requestId").c_str());
       lsSolution.content = ttp2::Asn1Helpers::asn1DecodePayloadVector(packet, (identifier + ".payload.lsSolution.directoryItems").c_str());
@@ -26,7 +26,7 @@ namespace ttp2::asn1::decode {
       return lsSolution;
     }
 
-    ttp2::Packet::Tdfs::CopyFromLocal decodeCopyFromLocal(asn1_node packet, const std::string identifier) {
+    ttp2::Packet::Tdfs::CopyFromLocal decodeCopyFromLocal(asn1_node& packet, const std::string identifier) {
       ttp2::Packet::Tdfs::CopyFromLocal copyFromLocal;
 
       copyFromLocal.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.copyFromLocal.requestId").c_str());
@@ -41,7 +41,7 @@ namespace ttp2::asn1::decode {
       return copyFromLocal;
     }
 
-    ttp2::Packet::Tdfs::Mkdir decodeMkdir(asn1_node packet, const std::string identifier) {
+    ttp2::Packet::Tdfs::Mkdir decodeMkdir(asn1_node& packet, const std::string identifier) {
       ttp2::Packet::Tdfs::Mkdir mkdir;
       mkdir.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.mkdir.requestId").c_str());
       mkdir.dirPath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, (identifier + ".payload.mkdir.dirPath").c_str());
@@ -51,7 +51,7 @@ namespace ttp2::asn1::decode {
       return mkdir;
     }
 
-    ttp2::Packet::Tdfs::Cd decodeCd(asn1_node packet, const std::string identifier) {
+    ttp2::Packet::Tdfs::Cd decodeCd(asn1_node& packet, const std::string identifier) {
       ttp2::Packet::Tdfs::Cd cd;
       cd.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.cd.requestId").c_str());
       cd.dirPath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, (identifier + ".payload.cd.dirPath").c_str());
@@ -60,7 +60,7 @@ namespace ttp2::asn1::decode {
       return cd;
     }
 
-    ttp2::Packet::Tdfs::Rm decodeRm(asn1_node packet, const std::string identifier) {
+    ttp2::Packet::Tdfs::Rm decodeRm(asn1_node& packet, const std::string identifier) {
       ttp2::Packet::Tdfs::Rm rm;
       rm.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.rm.requestId").c_str());
       rm.path = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, (identifier + ".payload.rm.path").c_str());
@@ -69,7 +69,7 @@ namespace ttp2::asn1::decode {
       return rm;
     }
 
-    ttp2::Packet::Tdfs::Error decodeTdfsError(asn1_node packet, const std::string identifier) {
+    ttp2::Packet::Tdfs::Error decodeTdfsError(asn1_node& packet, const std::string identifier) {
       ttp2::Packet::Tdfs::Error error;
       error.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.tdfsError.requestId").c_str());
       error.code = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.tdfsError.code").c_str());
@@ -78,7 +78,7 @@ namespace ttp2::asn1::decode {
       return error;
     }
 
-    ttp2::Packet::Tdfs::CopyToLocal decodeCopyToLocal(asn1_node packet, const std::string identifier) {
+    ttp2::Packet::Tdfs::CopyToLocal decodeCopyToLocal(asn1_node& packet, const std::string identifier) {
       ttp2::Packet::Tdfs::CopyToLocal copyToLocal;
       copyToLocal.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.copyToLocal.requestId").c_str());
       copyToLocal.fromFilePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, (identifier + ".payload.copyToLocal.fromFilePath").c_str());

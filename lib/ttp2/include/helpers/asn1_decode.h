@@ -18,13 +18,13 @@ namespace ttp2::asn1::decode {
 
     private:
       static ttp2::Packet::payloadVariants decodePayloadVariants(asn1_node& packet, const std::string& identifier);
-      static ttp2::Packet::Common::Standard decodeStandard(asn1_node packet, const std::string identifier);
-      static ttp2::Packet::Common::File decodeFile(asn1_node packet, const std::string identifier);
-      static ttp2::Packet::Common::ViewportRequest decodeViewportRequest(asn1_node packet, const std::string identifier);
-      static ttp2::Packet::Common::Viewport decodeViewport(asn1_node packet, const std::string identifier);
-      static ttp2::Packet::Common::TqlQuery decodeTqlQuery(asn1_node packet, const std::string identifier);
-      static ttp2::Packet::Common::Error decodeError(asn1_node packet, const std::string identifier);
-      static ttp2::Packet::Common::Universal decodeUniversal(asn1_node packet, const std::string identifier);
+      static ttp2::Packet::Common::Standard decodeStandard(asn1_node& packet, const std::string identifier);
+      static ttp2::Packet::Common::File decodeFile(asn1_node& packet, const std::string identifier);
+      static ttp2::Packet::Common::ViewportRequest decodeViewportRequest(asn1_node& packet, const std::string identifier);
+      static ttp2::Packet::Common::Viewport decodeViewport(asn1_node& packet, const std::string identifier);
+      static ttp2::Packet::Common::TqlQuery decodeTqlQuery(asn1_node& packet, const std::string identifier);
+      static ttp2::Packet::Common::Error decodeError(asn1_node& packet, const std::string identifier);
+      static ttp2::Packet::Common::Universal decodeUniversal(asn1_node& packet, const std::string identifier);
   };
 }
 

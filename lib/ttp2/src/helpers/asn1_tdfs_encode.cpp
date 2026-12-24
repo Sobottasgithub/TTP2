@@ -4,7 +4,7 @@
 
 namespace ttp2::asn1::encode {
   namespace Tdfs {
-    asn1_node encodeFloatingNode(asn1_node packet, ttp2::Packet::Tdfs::FloatingNode floatingNode, const std::string identifier) {
+    void encodeFloatingNode(asn1_node& packet, ttp2::Packet::Tdfs::FloatingNode floatingNode, const std::string identifier) {
       const std::string payloadIdentifier = identifier + ".payload";
       int status = asn1_write_value(packet, payloadIdentifier.c_str(), "floatingNode", 0);
       if (status != ASN1_SUCCESS) {
@@ -13,10 +13,9 @@ namespace ttp2::asn1::encode {
 
       // Write contents
       ttp2::Asn1Helpers::asn1EncodePayload(floatingNode.isFloating, packet, (payloadIdentifier + ".floatingNode.isFloating").c_str());
-      return packet;
     }
 
-    asn1_node encodeLs(asn1_node packet, ttp2::Packet::Tdfs::Ls ls, const std::string identifier) {
+    void encodeLs(asn1_node& packet, ttp2::Packet::Tdfs::Ls ls, const std::string identifier) {
       const std::string payloadIdentifier = identifier + ".payload";
       int status = asn1_write_value(packet, payloadIdentifier.c_str(), "ls", 0);
       if (status != ASN1_SUCCESS) {
@@ -26,10 +25,9 @@ namespace ttp2::asn1::encode {
       // Write contents
       ttp2::Asn1Helpers::asn1EncodePayload(ls.requestId, packet, (payloadIdentifier + ".ls.requestId").c_str());
       ttp2::Asn1Helpers::asn1EncodePayload(ls.directory, packet, (payloadIdentifier + ".ls.directory").c_str());
-      return packet;
     }
     
-    asn1_node encodeLsSolution(asn1_node packet, ttp2::Packet::Tdfs::LsSolution lsSolution, const std::string identifier) {
+    void encodeLsSolution(asn1_node& packet, ttp2::Packet::Tdfs::LsSolution lsSolution, const std::string identifier) {
       const std::string payloadIdentifier = identifier + ".payload";
       int status = asn1_write_value(packet, payloadIdentifier.c_str(), "lsSolution", 0);
       if (status != ASN1_SUCCESS) {
@@ -40,10 +38,9 @@ namespace ttp2::asn1::encode {
       ttp2::Asn1Helpers::asn1EncodePayload(lsSolution.requestId, packet, (payloadIdentifier + ".lsSolution.requestId").c_str());
       ttp2::Asn1Helpers::asn1EncodePayload(lsSolution.content, packet, (payloadIdentifier + ".lsSolution.directoryItems").c_str());
       ttp2::Asn1Helpers::asn1EncodePayload(lsSolution.status, packet, (payloadIdentifier + ".lsSolution.status").c_str());
-      return packet;
     }
 
-    asn1_node encodeCopyFromLocal(asn1_node packet, ttp2::Packet::Tdfs::CopyFromLocal copyFromLocal, const std::string identifier) {
+    void encodeCopyFromLocal(asn1_node& packet, ttp2::Packet::Tdfs::CopyFromLocal copyFromLocal, const std::string identifier) {
       const std::string payloadIdentifier = identifier + ".payload";
       int status = asn1_write_value(packet, payloadIdentifier.c_str(), "copyFromLocal", 0);
       if (status != ASN1_SUCCESS) {
@@ -66,11 +63,9 @@ namespace ttp2::asn1::encode {
       if (buffer->size() > 0) {
         packet = ttp2::Asn1Helpers::asn1EncodePayload(buffer->data(), buffer->size(), packet, (payloadIdentifier + ".copyFromLocal.payload").c_str());
       }
-
-      return packet;
     }
 
-    asn1_node encodeMkdir(asn1_node packet, ttp2::Packet::Tdfs::Mkdir mkdir, const std::string identifier) {
+    void encodeMkdir(asn1_node& packet, ttp2::Packet::Tdfs::Mkdir mkdir, const std::string identifier) {
       const std::string payloadIdentifier = identifier + ".payload";
       int status = asn1_write_value(packet, payloadIdentifier.c_str(), "mkdir", 0);
       if (status != ASN1_SUCCESS) {
@@ -83,10 +78,9 @@ namespace ttp2::asn1::encode {
       ttp2::Asn1Helpers::asn1EncodePayload(mkdir.currentDirPath, packet, (payloadIdentifier + ".mkdir.currentDirPath").c_str());
       ttp2::Asn1Helpers::asn1EncodePayload(mkdir.status, packet, (payloadIdentifier + ".mkdir.status").c_str());
       ttp2::Asn1Helpers::asn1EncodePayload(mkdir.createOnNode, packet, (payloadIdentifier + ".mkdir.createOnNode").c_str());
-      return packet;
     }
 
-    asn1_node encodeCd(asn1_node packet, ttp2::Packet::Tdfs::Cd cd, const std::string identifier) {
+    void encodeCd(asn1_node& packet, ttp2::Packet::Tdfs::Cd cd, const std::string identifier) {
       const std::string payloadIdentifier = identifier + ".payload";
       int status = asn1_write_value(packet, payloadIdentifier.c_str(), "cd", 0);
       if (status != ASN1_SUCCESS) {
@@ -98,10 +92,9 @@ namespace ttp2::asn1::encode {
       ttp2::Asn1Helpers::asn1EncodePayload(cd.dirPath, packet, (payloadIdentifier + ".cd.dirPath").c_str());
       ttp2::Asn1Helpers::asn1EncodePayload(cd.currentDirPath, packet, (payloadIdentifier + ".cd.currentDirPath").c_str());
       ttp2::Asn1Helpers::asn1EncodePayload(cd.status, packet, (payloadIdentifier + ".cd.status").c_str());
-      return packet;
     }
 
-    asn1_node encodeRm(asn1_node packet, ttp2::Packet::Tdfs::Rm rm, const std::string identifier) {
+    void encodeRm(asn1_node& packet, ttp2::Packet::Tdfs::Rm rm, const std::string identifier) {
       const std::string payloadIdentifier = identifier + ".payload";
       int status = asn1_write_value(packet, payloadIdentifier.c_str(), "rm", 0);
       if (status != ASN1_SUCCESS) {
@@ -112,10 +105,9 @@ namespace ttp2::asn1::encode {
       ttp2::Asn1Helpers::asn1EncodePayload(rm.path, packet, (payloadIdentifier + ".rm.path").c_str());
       ttp2::Asn1Helpers::asn1EncodePayload(rm.recursive, packet, (payloadIdentifier + ".rm.recursive").c_str());
       ttp2::Asn1Helpers::asn1EncodePayload(rm.status, packet, (payloadIdentifier + ".rm.status").c_str());
-      return packet;
     }
 
-    asn1_node encodeTdfsError(asn1_node packet, ttp2::Packet::Tdfs::Error error, const std::string identifier) {
+    void encodeTdfsError(asn1_node& packet, ttp2::Packet::Tdfs::Error error, const std::string identifier) {
       const std::string payloadIdentifier = identifier + ".payload";
       int status = asn1_write_value(packet, payloadIdentifier.c_str(), "tdfsError", 0);
       if (status != ASN1_SUCCESS) {
@@ -126,10 +118,9 @@ namespace ttp2::asn1::encode {
       ttp2::Asn1Helpers::asn1EncodePayload(error.message, packet, (payloadIdentifier + ".tdfsError.message").c_str());
       ttp2::Asn1Helpers::asn1EncodePayload(error.code, packet, (payloadIdentifier + ".tdfsError.code").c_str());
       ttp2::Asn1Helpers::asn1EncodePayload(error.status, packet, (payloadIdentifier + ".tdfsError.status").c_str());
-      return packet;
     }
 
-    asn1_node encodeCopyToLocal(asn1_node packet, ttp2::Packet::Tdfs::CopyToLocal copyToLocal, const std::string identifier) {
+    void encodeCopyToLocal(asn1_node& packet, ttp2::Packet::Tdfs::CopyToLocal copyToLocal, const std::string identifier) {
       const std::string payloadIdentifier = identifier + ".payload";
       int status = asn1_write_value(packet, payloadIdentifier.c_str(), "copyToLocal", 0);
       if (status != ASN1_SUCCESS) {
@@ -144,7 +135,6 @@ namespace ttp2::asn1::encode {
       if (buffer->size() > 0) {
         packet = ttp2::Asn1Helpers::asn1EncodePayload(buffer->data(), buffer->size(), packet, (payloadIdentifier + ".copyToLocal.payload").c_str());
       }
-      return packet;
     }
   }
 }

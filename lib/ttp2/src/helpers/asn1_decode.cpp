@@ -98,13 +98,13 @@ namespace ttp2::asn1::decode {
     return payloadVariant;
   }
 
-  ttp2::Packet::Common::Standard Decode::decodeStandard(asn1_node packet, const std::string identifier) {
+  ttp2::Packet::Common::Standard Decode::decodeStandard(asn1_node& packet, const std::string identifier) {
     ttp2::Packet::Common::Standard standard;
     standard.payload = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, (identifier + ".payload.standard.payload").c_str());
     return standard;
   }
   
-  ttp2::Packet::Common::File Decode::decodeFile(asn1_node packet, const std::string identifier) {
+  ttp2::Packet::Common::File Decode::decodeFile(asn1_node& packet, const std::string identifier) {
     ttp2::Packet::Common::File file;
     file.filePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, (identifier + ".payload.file.filePath").c_str());
     file.start = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.file.start").c_str());
@@ -117,7 +117,7 @@ namespace ttp2::asn1::decode {
     return file;
   }
 
-  ttp2::Packet::Common::ViewportRequest Decode::decodeViewportRequest(asn1_node packet, const std::string identifier) {
+  ttp2::Packet::Common::ViewportRequest Decode::decodeViewportRequest(asn1_node& packet, const std::string identifier) {
     ttp2::Packet::Common::ViewportRequest viewportRequest;
 
     viewportRequest.xStart = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.viewportRequest.xStart").c_str());
@@ -128,7 +128,7 @@ namespace ttp2::asn1::decode {
     return viewportRequest;
   }
   
-  ttp2::Packet::Common::Viewport Decode::decodeViewport(asn1_node packet, const std::string identifier) {
+  ttp2::Packet::Common::Viewport Decode::decodeViewport(asn1_node& packet, const std::string identifier) {
     ttp2::Packet::Common::Viewport viewport;
     viewport.xStart = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.viewport.xStart").c_str());
     viewport.xEnd = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.viewport.xEnd").c_str());
@@ -140,20 +140,20 @@ namespace ttp2::asn1::decode {
     return viewport;
   }
   
-  ttp2::Packet::Common::TqlQuery Decode::decodeTqlQuery(asn1_node packet, const std::string identifier) {
+  ttp2::Packet::Common::TqlQuery Decode::decodeTqlQuery(asn1_node& packet, const std::string identifier) {
     ttp2::Packet::Common::TqlQuery tqlQuery;
     tqlQuery.query = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, (identifier + ".payload.tqlQuery.query").c_str());
     return tqlQuery;
   }
 
-  ttp2::Packet::Common::Error Decode::decodeError(asn1_node packet, const std::string identifier) {
+  ttp2::Packet::Common::Error Decode::decodeError(asn1_node& packet, const std::string identifier) {
     ttp2::Packet::Common::Error error;
     error.code = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.error.code").c_str());
     error.message = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, (identifier + ".payload.error.message").c_str());
     return error;
   }
 
-  ttp2::Packet::Common::Universal Decode::decodeUniversal(asn1_node packet, const std::string identifier) {
+  ttp2::Packet::Common::Universal Decode::decodeUniversal(asn1_node& packet, const std::string identifier) {
     ttp2::Packet::Common::Universal universal;
     universal.type = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".payload.universal.type").c_str());
     universal.bytes = ttp2::Asn1Helpers::asn1DecodePayloadBuffer(packet, (identifier + ".payload.universal.bytes").c_str());

@@ -61,54 +61,54 @@ namespace ttp2::asn1::encode {
     std::visit([&asn1Packet, &identifier](const auto& payload) {
       using PacketType = std::decay_t<decltype(payload)>;
       if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Standard>) {
-        asn1Packet = encodeStandard(asn1Packet, payload, identifier);
+        encodeStandard(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::File>) {
-        asn1Packet = encodeFile(asn1Packet, payload, identifier);
+        encodeFile(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::ViewportRequest>) {
-        asn1Packet = encodeViewportRequest(asn1Packet, payload, identifier);
+        encodeViewportRequest(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Viewport>) {
-        asn1Packet = encodeViewport(asn1Packet, payload, identifier);
+        encodeViewport(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::TqlQuery>) {
-        asn1Packet = encodeTqlQuery(asn1Packet, payload, identifier);
+        encodeTqlQuery(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Error>) {
-        asn1Packet = encodeError(asn1Packet, payload, identifier);
+        encodeError(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Universal>) {
-        asn1Packet = encodeUniversal(asn1Packet, payload, identifier);
+        encodeUniversal(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::FloatingNode>) {
-        asn1Packet = Tdfs::encodeFloatingNode(asn1Packet, payload, identifier);
+        Tdfs::encodeFloatingNode(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Ls>) {
-        asn1Packet = Tdfs::encodeLs(asn1Packet, payload, identifier);
+        Tdfs::encodeLs(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::LsSolution>) {
-        asn1Packet = Tdfs::encodeLsSolution(asn1Packet, payload, identifier);
+        Tdfs::encodeLsSolution(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyFromLocal>) {
-        asn1Packet = Tdfs::encodeCopyFromLocal(asn1Packet, payload, identifier);
+        Tdfs::encodeCopyFromLocal(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Mkdir>) {
-        asn1Packet = Tdfs::encodeMkdir(asn1Packet, payload, identifier);
+        Tdfs::encodeMkdir(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Cd>) {
-        asn1Packet = Tdfs::encodeCd(asn1Packet, payload, identifier);
+        Tdfs::encodeCd(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Rm>) {
-        asn1Packet = Tdfs::encodeRm(asn1Packet, payload, identifier);
+        Tdfs::encodeRm(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Error>) {
-        asn1Packet = Tdfs::encodeTdfsError(asn1Packet, payload, identifier);
+        Tdfs::encodeTdfsError(asn1Packet, payload, identifier);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyToLocal>) {
-        asn1Packet = Tdfs::encodeCopyToLocal(asn1Packet, payload, identifier);
+        Tdfs::encodeCopyToLocal(asn1Packet, payload, identifier);
       } else {
         throw std::invalid_argument("Error encoding payload: Unknown type!");
       }
     }, payloadVariants);
   }
 
-  asn1_node Encode::encodeStandard(asn1_node packet, ttp2::Packet::Common::Standard standard, const std::string identifier) {
+  void Encode::encodeStandard(asn1_node& packet, ttp2::Packet::Common::Standard standard, const std::string identifier) {
     const std::string payloadIdentifier = identifier + ".payload";
     int status = asn1_write_value(packet, payloadIdentifier.c_str(), "standard", 0);
     if (status != ASN1_SUCCESS) {
       throw std::invalid_argument("ASN1 set payload as standard failed!");
     }
 
-    return ttp2::Asn1Helpers::asn1EncodePayload(standard.payload, packet, (payloadIdentifier + ".standard.payload").c_str());
+    packet = ttp2::Asn1Helpers::asn1EncodePayload(standard.payload, packet, (payloadIdentifier + ".standard.payload").c_str());
   }
   
-  asn1_node Encode::encodeFile(asn1_node packet, ttp2::Packet::Common::File file, const std::string identifier) {
+  void Encode::encodeFile(asn1_node& packet, ttp2::Packet::Common::File file, const std::string identifier) {
     const std::string payloadIdentifier = identifier + ".payload";
     int status = asn1_write_value(packet, payloadIdentifier.c_str(), "file", 0);
     if (status != ASN1_SUCCESS) {
@@ -129,11 +129,9 @@ namespace ttp2::asn1::encode {
     if (buffer->size() > 0) {
       packet = ttp2::Asn1Helpers::asn1EncodePayload(buffer->data(), buffer->size(), packet, (payloadIdentifier + ".file.payload").c_str());
     }
-
-    return packet;
   }
   
-  asn1_node Encode::encodeViewportRequest(asn1_node packet, ttp2::Packet::Common::ViewportRequest viewportRequest, const std::string identifier) {
+  void Encode::encodeViewportRequest(asn1_node& packet, ttp2::Packet::Common::ViewportRequest viewportRequest, const std::string identifier) {
     const std::string payloadIdentifier = identifier + ".payload";
     int status = asn1_write_value(packet, payloadIdentifier.c_str(), "viewportRequest", 0);
     if (status != ASN1_SUCCESS) {
@@ -152,10 +150,9 @@ namespace ttp2::asn1::encode {
     packet = ttp2::Asn1Helpers::asn1EncodePayload(yStart, packet, (payloadIdentifier + ".viewportRequest.yStart").c_str());
     int yEnd = viewportRequest.yEnd;
     packet = ttp2::Asn1Helpers::asn1EncodePayload(yEnd, packet, (payloadIdentifier + ".viewportRequest.yEnd").c_str());
-    return packet;
   }
 
-  asn1_node Encode::encodeViewport(asn1_node packet, ttp2::Packet::Common::Viewport viewport, const std::string identifier) {
+  void Encode::encodeViewport(asn1_node& packet, ttp2::Packet::Common::Viewport viewport, const std::string identifier) {
     const std::string payloadIdentifier = identifier + ".payload";
     int status = asn1_write_value(packet, payloadIdentifier.c_str(), "viewport", 0);
     if (status != ASN1_SUCCESS) {
@@ -178,10 +175,9 @@ namespace ttp2::asn1::encode {
     std::shared_ptr<arrow::Table> table = viewport.payload;
     std::shared_ptr<arrow::Buffer> buffer = ttp2::Asn1Helpers::tableToBuffer(table);
     packet = ttp2::Asn1Helpers::asn1EncodePayload(buffer->data(), buffer->size(), packet, (payloadIdentifier + ".viewport.payload").c_str());
-    return packet;
   }
 
-  asn1_node Encode::encodeTqlQuery(asn1_node packet, ttp2::Packet::Common::TqlQuery tqlQuery, const std::string identifier) {
+  void Encode::encodeTqlQuery(asn1_node& packet, ttp2::Packet::Common::TqlQuery tqlQuery, const std::string identifier) {
     const std::string payloadIdentifier = identifier + ".payload";
     int status = asn1_write_value(packet, payloadIdentifier.c_str(), "tqlQuery", 0);
     if (status != ASN1_SUCCESS) {
@@ -191,10 +187,9 @@ namespace ttp2::asn1::encode {
     // Write content
     std::string query = tqlQuery.query;
     packet = ttp2::Asn1Helpers::asn1EncodePayload(query, packet, (payloadIdentifier + ".tqlQuery.query").c_str());
-    return packet;
   }
 
-  asn1_node Encode::encodeError(asn1_node packet, ttp2::Packet::Common::Error error, const std::string identifier) {
+  void Encode::encodeError(asn1_node& packet, ttp2::Packet::Common::Error error, const std::string identifier) {
     const std::string payloadIdentifier = identifier + ".payload";
     int status = asn1_write_value(packet, payloadIdentifier.c_str(), "error", 0);
     if (status != ASN1_SUCCESS) {
@@ -207,11 +202,9 @@ namespace ttp2::asn1::encode {
 
     std::string errorMessage = error.message;
     packet = ttp2::Asn1Helpers::asn1EncodePayload(errorMessage, packet, (payloadIdentifier + ".error.message").c_str());
-    
-    return packet;
   }
 
-  asn1_node Encode::encodeUniversal(asn1_node packet, ttp2::Packet::Common::Universal universal, const std::string identifier) {
+  void Encode::encodeUniversal(asn1_node& packet, ttp2::Packet::Common::Universal universal, const std::string identifier) {
     const std::string payloadIdentifier = identifier + ".payload";
     int status = asn1_write_value(packet, payloadIdentifier.c_str(), "universal", 0);
     if (status != ASN1_SUCCESS) {
@@ -222,7 +215,5 @@ namespace ttp2::asn1::encode {
     int type = universal.type;
     packet = ttp2::Asn1Helpers::asn1EncodePayload(type, packet, (payloadIdentifier + ".universal.type").c_str());
     packet = ttp2::Asn1Helpers::asn1EncodePayload(universal.bytes.data(), universal.bytes.size(), packet, (payloadIdentifier + ".universal.bytes").c_str());
-
-    return packet;
   }
 }
