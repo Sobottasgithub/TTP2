@@ -29,45 +29,7 @@ namespace ttp2::asn1::encode {
 
       const std::string identifier = "packet.commonPacket";
       asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(commonPacket.id, asn1Packet, (identifier + ".id").c_str());
-
-      std::visit([&asn1Packet, &identifier](const auto& payload) {
-        using PacketType = std::decay_t<decltype(payload)>;
-        if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Standard>) {
-          asn1Packet = encodeStandard(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::File>) {
-          asn1Packet = encodeFile(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::ViewportRequest>) {
-          asn1Packet = encodeViewportRequest(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Viewport>) {
-          asn1Packet = encodeViewport(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::TqlQuery>) {
-          asn1Packet = encodeTqlQuery(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Error>) {
-          asn1Packet = encodeError(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Universal>) {
-          asn1Packet = encodeUniversal(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::FloatingNode>) {
-          asn1Packet = Tdfs::encodeFloatingNode(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Ls>) {
-          asn1Packet = Tdfs::encodeLs(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::LsSolution>) {
-          asn1Packet = Tdfs::encodeLsSolution(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyFromLocal>) {
-          asn1Packet = Tdfs::encodeCopyFromLocal(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Mkdir>) {
-          asn1Packet = Tdfs::encodeMkdir(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Cd>) {
-          asn1Packet = Tdfs::encodeCd(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Rm>) {
-          asn1Packet = Tdfs::encodeRm(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Error>) {
-          asn1Packet = Tdfs::encodeTdfsError(asn1Packet, payload, identifier);
-        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyToLocal>) {
-          asn1Packet = Tdfs::encodeCopyToLocal(asn1Packet, payload, identifier);
-        } else {
-          throw std::invalid_argument("Error encoding payload: Unknown type!");
-        }
-      }, commonPacket.payload);
+      encodePayloadVariants(asn1Packet, identifier, commonPacket.payload);
     }
 
     int derLen = 0;
@@ -83,6 +45,47 @@ namespace ttp2::asn1::encode {
     asn1_delete_structure(&asn1Packet);
 
     return buffer;
+  }
+
+  void Encode::encodePayloadVariants(asn1_node& asn1Packet, const std::string& identifier, ttp2::Packet::payloadVariants& payloadVariants) {
+    std::visit([&asn1Packet, &identifier](const auto& payload) {
+      using PacketType = std::decay_t<decltype(payload)>;
+      if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Standard>) {
+        asn1Packet = encodeStandard(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::File>) {
+        asn1Packet = encodeFile(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::ViewportRequest>) {
+        asn1Packet = encodeViewportRequest(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Viewport>) {
+        asn1Packet = encodeViewport(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::TqlQuery>) {
+        asn1Packet = encodeTqlQuery(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Error>) {
+        asn1Packet = encodeError(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Common::Universal>) {
+        asn1Packet = encodeUniversal(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::FloatingNode>) {
+        asn1Packet = Tdfs::encodeFloatingNode(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Ls>) {
+        asn1Packet = Tdfs::encodeLs(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::LsSolution>) {
+        asn1Packet = Tdfs::encodeLsSolution(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyFromLocal>) {
+        asn1Packet = Tdfs::encodeCopyFromLocal(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Mkdir>) {
+        asn1Packet = Tdfs::encodeMkdir(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Cd>) {
+        asn1Packet = Tdfs::encodeCd(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Rm>) {
+        asn1Packet = Tdfs::encodeRm(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::Error>) {
+        asn1Packet = Tdfs::encodeTdfsError(asn1Packet, payload, identifier);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::Tdfs::CopyToLocal>) {
+        asn1Packet = Tdfs::encodeCopyToLocal(asn1Packet, payload, identifier);
+      } else {
+        throw std::invalid_argument("Error encoding payload: Unknown type!");
+      }
+    }, payloadVariants);
   }
 
   asn1_node Encode::encodeStandard(asn1_node packet, ttp2::Packet::Common::Standard standard, const std::string identifier) {

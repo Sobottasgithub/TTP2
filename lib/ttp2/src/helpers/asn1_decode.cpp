@@ -5,7 +5,6 @@
 
 #include <libtasn1.h>
 #include <stdexcept>
-#include <iostream>
 
 namespace ttp2::asn1::decode {
   static asn1_node definition = nullptr;
@@ -34,48 +33,8 @@ namespace ttp2::asn1::decode {
       if (packetTypeNameString == "commonPacket") {
         ttp2::Packet::CommonPacket commonPacket;
         const std::string identifier = "packet.commonPacket";
-
         commonPacket.id = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, (identifier + ".id").c_str());
-
-        char typeName[64];
-        int branchSize = sizeof(typeName);
-        status = asn1_read_value(packet, (identifier + ".payload").c_str(), typeName, &branchSize);
-        std::string typeNameString = typeName;
-        if (typeNameString == "standard") {
-          commonPacket.payload = decodeStandard(packet, identifier);
-        } else if (typeNameString == "file") {
-          commonPacket.payload = decodeFile(packet, identifier);
-        } else if (typeNameString == "viewportRequest") {
-          commonPacket.payload = decodeViewportRequest(packet, identifier);
-        } else if (typeNameString == "viewport") {
-          commonPacket.payload = decodeViewport(packet, identifier);
-        } else if (typeNameString == "tqlQuery") {
-          commonPacket.payload = decodeTqlQuery(packet, identifier);
-        } else if (typeNameString == "error") {
-          commonPacket.payload = decodeError(packet, identifier);
-        } else if (typeNameString == "universal") {
-          commonPacket.payload = decodeUniversal(packet, identifier);
-        } else if (typeNameString == "floatingNode") {
-          commonPacket.payload = Tdfs::decodeFloatingNode(packet, identifier);
-        } else if (typeNameString == "ls") {
-          commonPacket.payload = Tdfs::decodeLs(packet, identifier);
-        } else if (typeNameString == "lsSolution") {
-          commonPacket.payload = Tdfs::decodeLsSolution(packet, identifier);
-        } else if (typeNameString == "copyFromLocal") {
-          commonPacket.payload = Tdfs::decodeCopyFromLocal(packet, identifier);
-        } else if (typeNameString == "mkdir") {
-          commonPacket.payload = Tdfs::decodeMkdir(packet, identifier);
-        } else if (typeNameString == "cd") {
-          commonPacket.payload = Tdfs::decodeCd(packet, identifier);
-        } else if (typeNameString == "rm") {
-          commonPacket.payload = Tdfs::decodeRm(packet, identifier);
-        } else if (typeNameString == "tdfsError") {
-          commonPacket.payload = Tdfs::decodeTdfsError(packet, identifier);
-        } else if (typeNameString == "copyToLocal") {
-          commonPacket.payload = Tdfs::decodeCopyToLocal(packet, identifier);
-        } else {
-          throw std::invalid_argument("Error decoding payload: Unknown type!");
-        }
+        commonPacket.payload = decodePayloadVariants(packet, identifier);
         data.packet = commonPacket;
       }
     } else {
@@ -85,6 +44,50 @@ namespace ttp2::asn1::decode {
     asn1_delete_structure(&packet);
 
     return data;
+  }
+
+  ttp2::Packet::payloadVariants Decode::decodePayloadVariants(asn1_node& packet, const std::string& identifier) {
+    ttp2::Packet::payloadVariants payloadVariant;
+    char typeName[64];
+    int branchSize = sizeof(typeName);
+    int status = asn1_read_value(packet, (identifier + ".payload").c_str(), typeName, &branchSize);
+    std::string typeNameString = typeName;
+    if (typeNameString == "standard") {
+      payloadVariant = decodeStandard(packet, identifier);
+    } else if (typeNameString == "file") {
+      payloadVariant = decodeFile(packet, identifier);
+    } else if (typeNameString == "viewportRequest") {
+      payloadVariant = decodeViewportRequest(packet, identifier);
+    } else if (typeNameString == "viewport") {
+      payloadVariant = decodeViewport(packet, identifier);
+    } else if (typeNameString == "tqlQuery") {
+      payloadVariant = decodeTqlQuery(packet, identifier);
+    } else if (typeNameString == "error") {
+      payloadVariant = decodeError(packet, identifier);
+    } else if (typeNameString == "universal") {
+      payloadVariant = decodeUniversal(packet, identifier);
+    } else if (typeNameString == "floatingNode") {
+      payloadVariant = Tdfs::decodeFloatingNode(packet, identifier);
+    } else if (typeNameString == "ls") {
+      payloadVariant = Tdfs::decodeLs(packet, identifier);
+    } else if (typeNameString == "lsSolution") {
+      payloadVariant = Tdfs::decodeLsSolution(packet, identifier);
+    } else if (typeNameString == "copyFromLocal") {
+      payloadVariant = Tdfs::decodeCopyFromLocal(packet, identifier);
+    } else if (typeNameString == "mkdir") {
+      payloadVariant = Tdfs::decodeMkdir(packet, identifier);
+    } else if (typeNameString == "cd") {
+      payloadVariant = Tdfs::decodeCd(packet, identifier);
+    } else if (typeNameString == "rm") {
+      payloadVariant = Tdfs::decodeRm(packet, identifier);
+    } else if (typeNameString == "tdfsError") {
+      payloadVariant = Tdfs::decodeTdfsError(packet, identifier);
+    } else if (typeNameString == "copyToLocal") {
+      payloadVariant = Tdfs::decodeCopyToLocal(packet, identifier);
+    } else {
+      throw std::invalid_argument("Error decoding payload: Unknown type!");
+    }
+    return payloadVariant;
   }
 
   ttp2::Packet::Common::Standard Decode::decodeStandard(asn1_node packet, const std::string identifier) {

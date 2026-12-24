@@ -17,6 +17,7 @@ namespace ttp2::asn1::encode {
       static std::vector<unsigned char> encode(ttp2::Packet::packetVariants packet);
 
     private:
+      static void encodePayloadVariants(asn1_node& asn1Packet, const std::string& identifier, ttp2::Packet::payloadVariants& payloadVariants);
       static asn1_node encodeStandard(asn1_node packet, ttp2::Packet::Common::Standard standard, const std::string identifier);
       static asn1_node encodeFile(asn1_node packet, ttp2::Packet::Common::File file, const std::string identifier);
       static asn1_node encodeViewportRequest(asn1_node packet, ttp2::Packet::Common::ViewportRequest viewportRequest, const std::string identifier);

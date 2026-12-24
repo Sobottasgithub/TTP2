@@ -17,6 +17,7 @@ namespace ttp2::asn1::decode {
       static ttp2::Packet::Packet decode(std::vector<char> derBuffer);
 
     private:
+      static ttp2::Packet::payloadVariants decodePayloadVariants(asn1_node& packet, const std::string& identifier);
       static ttp2::Packet::Common::Standard decodeStandard(asn1_node packet, const std::string identifier);
       static ttp2::Packet::Common::File decodeFile(asn1_node packet, const std::string identifier);
       static ttp2::Packet::Common::ViewportRequest decodeViewportRequest(asn1_node packet, const std::string identifier);
