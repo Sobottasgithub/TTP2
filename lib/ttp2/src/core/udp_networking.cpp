@@ -1,7 +1,7 @@
-#include "../../include/core/udp_networking.h"
+#include "../../include/ttp2/core/udp_networking.h"
 
-#include "../include/helpers/asn1_decode.h"
-#include "helpers/asn1_encode.h"
+#include "../../include/ttp2/helpers/asn1_decode.h"
+#include "../../include/ttp2/helpers/asn1_encode.h"
 
 #include <bits/stdc++.h> 
 #include <stdexcept>

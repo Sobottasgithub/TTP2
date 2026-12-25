@@ -1,5 +1,5 @@
-#include "../../include/helpers/asn1_tdfs_encode.h"
-#include "../../include/helpers/asn1_helpers.h"
+#include "../../include/ttp2/helpers/asn1_tdfs_encode.h"
+#include "../../include/ttp2/helpers/asn1_helpers.h"
 #include <libtasn1.h>
 
 namespace ttp2::asn1::encode {

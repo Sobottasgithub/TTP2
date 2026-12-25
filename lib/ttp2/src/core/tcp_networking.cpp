@@ -1,7 +1,7 @@
-#include "../../include/core/tcp_networking.h"
-#include "../../include/packet_types.h"
-#include "../../include/helpers/asn1_decode.h"
-#include "../../include/helpers/asn1_encode.h"
+#include "../../include/ttp2/core/tcp_networking.h"
+#include "../../include/ttp2/packet_types.h"
+#include "../../include/ttp2/helpers/asn1_decode.h"
+#include "../../include/ttp2/helpers/asn1_encode.h"
 
 #include <tablog_registry.h>
 #include <tablog.h>

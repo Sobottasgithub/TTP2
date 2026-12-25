@@ -1,6 +1,6 @@
-#include "../include/server_session_controller.h"
+#include "../include/ttp2/server_session_controller.h"
 
-#include "../include/packet_types.h"
+#include "../include/ttp2/packet_types.h"
 
 #include <tablog.h>
 

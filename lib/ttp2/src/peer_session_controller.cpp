@@ -1,5 +1,5 @@
-#include "../include/peer_session_controller.h"
-#include "packet_types.h"
+#include "../include/ttp2/peer_session_controller.h"
+#include "../include/ttp2/packet_types.h"
 
 #include <mutex>
 #include <optional>
