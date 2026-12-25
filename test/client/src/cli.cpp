@@ -78,13 +78,12 @@ namespace test {
     while(this->clientSessionController->hasResponse()) {
       ttp2::Packet::Packet packetWrapper = this->clientSessionController->popResponse();
 
+      std::cout << "CommonPacketId: " << packetWrapper.id << std::endl;
       if (std::holds_alternative<ttp2::Packet::CommonPacket>(packetWrapper.packet)) {
         ttp2::Packet::CommonPacket packet = std::get<ttp2::Packet::CommonPacket>(packetWrapper.packet);
-        std::cout << "CommonPacketId: " << packet.id << std::endl;
         displayPayloadVariants(packet.payload);
       } else if (std::holds_alternative<ttp2::Packet::TdfsPacket>(packetWrapper.packet)) {
         ttp2::Packet::TdfsPacket packet = std::get<ttp2::Packet::TdfsPacket>(packetWrapper.packet);
-        std::cout << "TdfsPacketId: " << packet.id << std::endl;
         std::cout << "RequestId: " << packet.requestId << std::endl;
         displayPayloadVariants(packet.payload);
       }

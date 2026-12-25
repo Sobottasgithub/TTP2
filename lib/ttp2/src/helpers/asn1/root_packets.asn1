@@ -1,5 +1,4 @@
 CommonPacket ::= SEQUENCE {
-	id INTEGER,
 	payload CHOICE {
 		standard [0] Standard,
 		file [1] File,
@@ -21,7 +20,6 @@ CommonPacket ::= SEQUENCE {
 }
 
 TdfsPacket ::= SEQUENCE {
-	id INTEGER,
 	requestId INTEGER,
 	status BOOLEAN,
 	payload CHOICE {
@@ -45,6 +43,7 @@ TdfsPacket ::= SEQUENCE {
 }
 
 Packet ::= SEQUENCE {
+	id INTEGER,
 	packet CHOICE {
 		commonPacket [0] CommonPacket,
 		tdfsPacket [1] TdfsPacket

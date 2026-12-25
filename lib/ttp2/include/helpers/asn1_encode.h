@@ -14,7 +14,7 @@ extern const asn1_static_node packets_asn1_tab[];
 namespace ttp2::asn1::encode {
   class Encode {
     public:
-      static std::vector<unsigned char> encode(ttp2::Packet::packetVariants packet);
+      static std::vector<unsigned char> encode(ttp2::Packet::Packet& packet);
 
     private:
       static void encodePayloadVariants(asn1_node& asn1Packet, const std::string& identifier, ttp2::Packet::payloadVariants& payloadVariants);

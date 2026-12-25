@@ -177,14 +177,12 @@ namespace ttp2 {
     packetInfo.ip = addressedPacket.ip;
     packetInfo.port = addressedPacket.port;
 
-
+    packetInfo.id = addressedPacket.packet.id;
     if (std::holds_alternative<ttp2::Packet::CommonPacket>(addressedPacket.packet.packet)) {
       ttp2::Packet::CommonPacket commonPacket = std::get<ttp2::Packet::CommonPacket>(addressedPacket.packet.packet);
-      packetInfo.id = commonPacket.id;
       packetInfo.payloadType = commonPacket.payload;
     } else if (std::holds_alternative<ttp2::Packet::TdfsPacket>(addressedPacket.packet.packet)) {
       ttp2::Packet::TdfsPacket tdfsPacket = std::get<ttp2::Packet::TdfsPacket>(addressedPacket.packet.packet);
-      packetInfo.id = tdfsPacket.id;
       packetInfo.payloadType = tdfsPacket.payload;
     }
     return packetInfo;

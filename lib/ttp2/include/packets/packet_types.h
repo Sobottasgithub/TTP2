@@ -12,20 +12,19 @@ namespace ttp2::Packet {
                        Tdfs::Rm, Tdfs::Error, Tdfs::CopyToLocal> payloadVariants;
 
   struct TdfsPacket {
-    int id = -1;
     int requestId = 0;
     bool status = true;
     payloadVariants payload;
   };
 
   struct CommonPacket {
-    int id = -1;
     payloadVariants payload;
   };
 
   typedef std::variant<CommonPacket, TdfsPacket> packetVariants;
 
   struct Packet {
+    int id = -1;
     packetVariants packet;
   };
 }
