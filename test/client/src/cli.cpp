@@ -2,8 +2,8 @@
 #include "utils/benchmark.h"
 #include "utils/helpers.h"
 
-#include "ttp2/packet_types.h"
-#include "ttp2/tdfs_packet_types.h"
+#include <ttp2/packet_types.h>
+#include <ttp2/tdfs_packet_types.h>
 
 #include <arrow/csv/options.h>
 #include <arrow/table.h>
