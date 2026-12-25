@@ -1,7 +1,7 @@
 #ifndef CLI_H
 #define CLI_H
 
-#include "client_session_controller.h"
+#include "ttp2/client_session_controller.h"
 #include <memory>
 
 namespace test {
