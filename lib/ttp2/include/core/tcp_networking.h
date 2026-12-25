@@ -29,7 +29,6 @@ namespace ttp2 {
         void pushResponse(Packet::Packet);
         void pushRequest(Packet::Packet request);
   
-        int sendMessage(int socket, int id, Packet::payloadVariants payload);
         int sendPacket(int socket, Packet::Packet packet);
         Packet::Packet receiveMessage(int socket);
 

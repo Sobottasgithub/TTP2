@@ -107,19 +107,14 @@ namespace ttp2 {
   }
 
   int TcpNetworking::sendPacket(int socket, Packet::Packet packet) {
-    return sendMessage(socket, packet.id, packet.payload);
-  }
-
-  int TcpNetworking::sendMessage(int socket, int id,
-                              Packet::payloadVariants payload) {
-    if (id == -1) {
-      id = autoId;
+    if (packet.id == -1) {
+      packet.id = autoId;
       autoId++;
     }
 
     std::vector<unsigned char> buffer;
     try {
-      buffer = asn1::encode::Encode::encode(payload, id);
+      buffer = asn1::encode::Encode::encode(packet);
     } catch (const std::invalid_argument& invalidArgument) {
       logger->log(tablog::ERROR, invalidArgument.what());
       return -1;

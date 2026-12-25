@@ -13,7 +13,7 @@ extern const asn1_static_node packets_asn1_tab[];
 namespace ttp2::asn1::encode {
   class Encode {
     public:
-      static std::vector<unsigned char> encode(ttp2::Packet::payloadVariants payload, int id);
+      static std::vector<unsigned char> encode(ttp2::Packet::Packet& packet);
 
     private:
       static asn1_node encodeStandard(asn1_node packet, ttp2::Packet::Standard standard);
