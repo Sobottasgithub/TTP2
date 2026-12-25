@@ -2,7 +2,7 @@
 #define CLI_H
 
 #include <arrow/table.h>
-#include "peer_session_controller.h"
+#include <ttp2/peer_session_controller.h>
 
 namespace test {
   class Cli {

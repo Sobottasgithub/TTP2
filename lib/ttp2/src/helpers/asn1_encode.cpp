@@ -1,8 +1,8 @@
-#include "../../include/helpers/asn1_encode.h"
-#include "../../include/helpers/asn1_helpers.h"
-#include "../../include/helpers/asn1_tdfs_encode.h"
-#include "../../include/tdfs_packet_types.h"
-#include "../../include/packet_types.h"
+#include "../../include/ttp2/helpers/asn1_encode.h"
+#include "../../include/ttp2/helpers/asn1_helpers.h"
+#include "../../include/ttp2/helpers/asn1_tdfs_encode.h"
+#include "../../include/ttp2/tdfs_packet_types.h"
+#include "../../include/ttp2/packet_types.h"
 
 #include <stdexcept>
 #include <variant>

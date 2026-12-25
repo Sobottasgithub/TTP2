@@ -1,7 +1,7 @@
 #ifndef BENCHMARK_H
 #define BENCHMARK_H
 
-#include <peer_session_controller.h>
+#include <ttp2/peer_session_controller.h>
 #include <memory.h>
 
 namespace test::benchmark {
