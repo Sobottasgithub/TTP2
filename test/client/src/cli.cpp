@@ -82,6 +82,7 @@ namespace test {
 
         std::cout << "------ " << typeid(PacketType).name() << " ------" << std::endl;
         std::cout << "ID: " << packet.id << std::endl;
+        std::cout << "REQUESTID: " << packet.requestId << std::endl;
         if constexpr (std::is_same_v<PacketType, ttp2::Packet::Standard>) {
           std::cout << "Payload: " << payload.payload << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::File>) {
@@ -103,10 +104,8 @@ namespace test {
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::FloatingNode>) {
           std::cout << "IsFloating: " << payload.isFloating << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Ls>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "Directory: " << payload.directory << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::LsSolution>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "Content: " << std::flush;
           for (const std::string& item : payload.content) {
               std::cout << item << std::flush;
@@ -114,34 +113,28 @@ namespace test {
           std::cout << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::CopyFromLocal>) {
-          std::cout << "RequetsId: " << payload.requestId << std::endl;
           std::cout << "FromFilePath: " << payload.fromFilePath << std::endl;
           std::cout << "ToFilePath: " << payload.toFilePath << std::endl;
           std::cout << "Start: " << payload.start << " End: " << payload.end << std::endl;
           std::cout << "File: " << payload.payload->ToString() << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Mkdir>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "DirPath: " << payload.dirPath << std::endl;
           std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
           std::cout << "CreateOnDir: " << payload.createOnNode << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Cd>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "DirPath: " << payload.dirPath << std::endl;
           std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Rm>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "Path: " << payload.path << std::endl;
           std::cout << "Recursive: " << payload.recursive << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Error>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "Message: " << payload.message << std::endl;
           std::cout << "Code: " << payload.code << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::CopyToLocal>) {
-          std::cout << "RequestId: " << payload.requestId << std::endl;
           std::cout << "FromFilePath: " << payload.fromFilePath << std::endl;
           std::cout << "ToFilePath: " << payload.toFilePath << std::endl;
           std::cout << "File: " << payload.payload->ToString() << std::endl;
@@ -270,6 +263,7 @@ namespace test {
   void Cli::tdfsOptions() {
     int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) Mkdir\n(7) TDFS Error\n(8) CopyToLocal\noption:");
     ttp2::Packet::Packet packet;
+    packet.requestId = 100;
 
     switch (tdfsOption) {
       case 0: {
@@ -277,13 +271,11 @@ namespace test {
         break;
       } case 1: {
         ttp2::Packet::tdfs::Ls ls;
-        ls.requestId = 1;
         ls.directory = "/home/test";
         packet.payload = ls;
-        return;
+        break;
       } case 2: {
         ttp2::Packet::tdfs::LsSolution lsSolution;
-        lsSolution.requestId = 1;
         lsSolution.content = {"item1.txt", "item2.txt", "dir1/"};
         lsSolution.status = false;
         packet.payload = lsSolution;
@@ -291,7 +283,6 @@ namespace test {
       } case 3: {
         std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
         ttp2::Packet::tdfs::CopyFromLocal copyFromLocal;
-        copyFromLocal.requestId = 100;
         copyFromLocal.fromFilePath = "/test/";
         copyFromLocal.toFilePath = "/test2/";
         copyFromLocal.start = 0;
@@ -316,7 +307,6 @@ namespace test {
         mkdir.dirPath = "/test";
         mkdir.currentDirPath = "/test2";
         mkdir.status = false;
-        mkdir.requestId = 100;
         packet.payload = mkdir;
         break;
       } case 7: {
@@ -324,7 +314,6 @@ namespace test {
         error.code = 100;
         error.status = false;
         error.message = "ERROR";
-        error.requestId = 20;
         packet.payload = error;
         break;
       } case 8: {
@@ -332,7 +321,6 @@ namespace test {
         ttp2::Packet::tdfs::CopyToLocal copyToLocal;
         copyToLocal.fromFilePath = "from/test/path";
         copyToLocal.toFilePath = "to/test/path";
-        copyToLocal.requestId = 420;
         copyToLocal.payload = table;
         packet.payload = copyToLocal;
         break;

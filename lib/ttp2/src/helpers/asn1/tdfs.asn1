@@ -3,18 +3,15 @@ FloatingNode ::= SEQUENCE {
 }
 
 Ls ::= SEQUENCE {
-	requestId INTEGER,
 	directory OCTET STRING
 }
 
 LsSolution ::= SEQUENCE {
-	requestId INTEGER,
 	directoryItems SEQUENCE OF UTF8String,
 	status BOOLEAN
 }
 
 CopyFromLocal ::= SEQUENCE {
-	requestId INTEGER,
 	fromFilePath OCTET STRING,
 	toFilePath OCTET STRING,
 	start INTEGER,
@@ -23,7 +20,6 @@ CopyFromLocal ::= SEQUENCE {
 }
 
 Mkdir ::= SEQUENCE {
-	requestId INTEGER,
 	dirPath OCTET STRING,
 	currentDirPath OCTET STRING,
 	status BOOLEAN,
@@ -31,28 +27,24 @@ Mkdir ::= SEQUENCE {
 }
 
 Cd ::= SEQUENCE {
-	requestId INTEGER,
 	dirPath OCTET STRING,
 	currentDirPath OCTET STRING,
 	status BOOLEAN
 }
 
 Rm ::= SEQUENCE {
-	requestId INTEGER,
 	path OCTET STRING,
 	recursive BOOLEAN,
 	status BOOLEAN
 }
 
 TdfsError ::= SEQUENCE {
-	requestId INTEGER,
 	message OCTET STRING,
 	code INTEGER,
 	status BOOLEAN
 }
 
 CopyToLocal ::= SEQUENCE {
-	requestId INTEGER,
 	fromFilePath OCTET STRING,
 	toFilePath OCTET STRING,
 	payload OCTET STRING

@@ -13,18 +13,15 @@ namespace ttp2::Packet {
     };
     
     struct Ls {
-      int requestId = 0;
       std::string directory = "";
     };
 
     struct LsSolution {
-      int requestId = 0;
       std::vector<std::string> content = {};
       bool status = true;
     };
 
     struct CopyFromLocal {
-      int requestId = 0;
     	std::string fromFilePath = "";
     	std::string toFilePath = "";
       unsigned int start = 0;
@@ -33,7 +30,6 @@ namespace ttp2::Packet {
     };
 
     struct Mkdir {
-      int requestId = 0;
       std::string dirPath = "";
       std::string currentDirPath = "";
       bool status = true;
@@ -41,30 +37,26 @@ namespace ttp2::Packet {
     };
 
     struct Cd {
-      int requestId = 0;
       std::string dirPath = "";
       std::string currentDirPath = "";
       bool status = true;
     };
 
     struct Rm {
-      int requestId = 0;
       std::string path = "";
       bool recursive = false;
       bool status = true;
     };
 
     struct Error {
-      int requestId = 0;
       std::string message = "";
       int code = 0;
       bool status = true;
     };
 
     struct CopyToLocal {
-    	int requestId;
-    	std::string fromFilePath;
-    	std::string toFilePath;
+    	std::string fromFilePath = "";
+    	std::string toFilePath = "";
     	std::shared_ptr<arrow::Table> payload = arrow::Table::Make(arrow::schema({}), std::vector<std::shared_ptr<arrow::Array>>{}, 0);
     };
   }

@@ -26,7 +26,6 @@ namespace ttp2::asn1::encode {
       }
 
       // Write contents
-      ttp2::Asn1Helpers::asn1EncodePayload(ls.requestId, packet, "payload.ls.requestId");
       ttp2::Asn1Helpers::asn1EncodePayload(ls.directory, packet, "payload.ls.directory");
       return packet;
     }
@@ -40,7 +39,6 @@ namespace ttp2::asn1::encode {
       }
 
       // Write contents
-      ttp2::Asn1Helpers::asn1EncodePayload(lsSolution.requestId, packet, "payload.lsSolution.requestId");
       ttp2::Asn1Helpers::asn1EncodePayload(lsSolution.content, packet, "payload.lsSolution.directoryItems");
       ttp2::Asn1Helpers::asn1EncodePayload(lsSolution.status, packet, "payload.lsSolution.status");
       return packet;
@@ -55,7 +53,6 @@ namespace ttp2::asn1::encode {
       }
 
       // Write contents
-      ttp2::Asn1Helpers::asn1EncodePayload(copyFromLocal.requestId, packet, "payload.copyFromLocal.requestId");
       packet = ttp2::Asn1Helpers::asn1EncodePayload(copyFromLocal.fromFilePath, packet, "payload.copyFromLocal.fromFilePath");
       packet = ttp2::Asn1Helpers::asn1EncodePayload(copyFromLocal.toFilePath, packet, "payload.copyFromLocal.toFilePath");
 
@@ -82,7 +79,6 @@ namespace ttp2::asn1::encode {
       }
 
       // Write contents
-      ttp2::Asn1Helpers::asn1EncodePayload(mkdir.requestId, packet, "payload.mkdir.requestId");
       ttp2::Asn1Helpers::asn1EncodePayload(mkdir.dirPath, packet, "payload.mkdir.dirPath");
       ttp2::Asn1Helpers::asn1EncodePayload(mkdir.currentDirPath, packet, "payload.mkdir.currentDirPath");
       ttp2::Asn1Helpers::asn1EncodePayload(mkdir.status, packet, "payload.mkdir.status");
@@ -98,7 +94,6 @@ namespace ttp2::asn1::encode {
       }
 
       // Write contents
-      ttp2::Asn1Helpers::asn1EncodePayload(cd.requestId, packet, "payload.cd.requestId");
       ttp2::Asn1Helpers::asn1EncodePayload(cd.dirPath, packet, "payload.cd.dirPath");
       ttp2::Asn1Helpers::asn1EncodePayload(cd.currentDirPath, packet, "payload.cd.currentDirPath");
       ttp2::Asn1Helpers::asn1EncodePayload(cd.status, packet, "payload.cd.status");
@@ -112,7 +107,6 @@ namespace ttp2::asn1::encode {
         throw std::invalid_argument("ASN1 set payload as rm failed!");
       }
 
-      ttp2::Asn1Helpers::asn1EncodePayload(rm.requestId, packet, "payload.rm.requestId");
       ttp2::Asn1Helpers::asn1EncodePayload(rm.path, packet, "payload.rm.path");
       ttp2::Asn1Helpers::asn1EncodePayload(rm.recursive, packet, "payload.rm.recursive");
       ttp2::Asn1Helpers::asn1EncodePayload(rm.status, packet, "payload.rm.status");
@@ -126,7 +120,6 @@ namespace ttp2::asn1::encode {
         throw std::invalid_argument("ASN1 set payload as tdfs error failed!");
       }
 
-      ttp2::Asn1Helpers::asn1EncodePayload(error.requestId, packet, "payload.tdfsError.requestId");
       ttp2::Asn1Helpers::asn1EncodePayload(error.message, packet, "payload.tdfsError.message");
       ttp2::Asn1Helpers::asn1EncodePayload(error.code, packet, "payload.tdfsError.code");
       ttp2::Asn1Helpers::asn1EncodePayload(error.status, packet, "payload.tdfsError.status");
@@ -140,7 +133,6 @@ namespace ttp2::asn1::encode {
         throw std::invalid_argument("ASN1 set payload as copyToLocal failed!");
       }
 
-      ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.requestId, packet, "payload.copyToLocal.requestId");
       packet = ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.fromFilePath, packet, "payload.copyToLocal.fromFilePath");
       packet = ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.toFilePath, packet, "payload.copyToLocal.toFilePath");
       std::shared_ptr<arrow::Table> table = copyToLocal.payload;
