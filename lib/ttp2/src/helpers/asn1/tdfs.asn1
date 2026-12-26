@@ -23,7 +23,10 @@ Mkdir ::= SEQUENCE {
 	dirPath OCTET STRING,
 	currentDirPath OCTET STRING,
 	status BOOLEAN,
-	createOnNode BOOLEAN
+	createOnNode BOOLEAN,
+
+	nodeIps SEQUENCE OF UTF8String,
+	nodePort INTEGER
 }
 
 Cd ::= SEQUENCE {

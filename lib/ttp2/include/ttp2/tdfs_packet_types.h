@@ -34,6 +34,9 @@ namespace ttp2::Packet {
       std::string currentDirPath = "";
       bool status = true;
       bool createOnNode = false;
+
+      std::vector<std::string> nodeIps = {};
+      int nodePort = 0;
     };
 
     struct Cd {
