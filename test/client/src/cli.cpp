@@ -122,6 +122,12 @@ namespace test {
           std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
           std::cout << "CreateOnDir: " << payload.createOnNode << std::endl;
+          std::cout << "NodeIps: " << std::flush;
+          for (const std::string& item : payload.nodeIps) {
+              std::cout << item << std::flush;
+          }
+          std::cout << std::endl;
+          std::cout << "NodePort: " << payload.nodePort << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Cd>) {
           std::cout << "DirPath: " << payload.dirPath << std::endl;
           std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
@@ -307,6 +313,8 @@ namespace test {
         mkdir.dirPath = "/test";
         mkdir.currentDirPath = "/test2";
         mkdir.status = false;
+        mkdir.nodeIps = {"127.0.0.1", "127.0.0.2", "127.0.0.3"};
+        mkdir.nodePort = 10;
         packet.payload = mkdir;
         break;
       } case 7: {
