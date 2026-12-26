@@ -33,8 +33,8 @@ namespace ttp2::Packet {
       std::string dirPath = "";
       std::string currentDirPath = "";
       bool status = true;
-      bool createOnNode = false;
 
+      bool createOnNode = false;
       std::vector<std::string> nodeIps = {};
       int nodePort = 0;
     };
@@ -49,6 +49,10 @@ namespace ttp2::Packet {
       std::string path = "";
       bool recursive = false;
       bool status = true;
+
+      bool removeOnNode = false;
+      std::vector<std::string> nodeIps = {};
+      int nodePort = 0;
     };
 
     struct Error {

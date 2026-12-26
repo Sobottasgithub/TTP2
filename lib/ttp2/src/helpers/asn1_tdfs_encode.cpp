@@ -112,6 +112,10 @@ namespace ttp2::asn1::encode {
       ttp2::Asn1Helpers::asn1EncodePayload(rm.path, packet, "payload.rm.path");
       ttp2::Asn1Helpers::asn1EncodePayload(rm.recursive, packet, "payload.rm.recursive");
       ttp2::Asn1Helpers::asn1EncodePayload(rm.status, packet, "payload.rm.status");
+
+      ttp2::Asn1Helpers::asn1EncodePayload(rm.removeOnNode, packet, "payload.rm.removeOnNode");
+      ttp2::Asn1Helpers::asn1EncodePayload(rm.nodeIps, packet, "payload.rm.nodeIps");
+      ttp2::Asn1Helpers::asn1EncodePayload(rm.nodePort, packet, "payload.rm.nodePort");
       return packet;
     }
 

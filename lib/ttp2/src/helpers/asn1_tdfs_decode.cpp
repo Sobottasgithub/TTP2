@@ -62,6 +62,9 @@ namespace ttp2::asn1::decode {
       rm.path = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.rm.path");
       rm.recursive = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.rm.recursive");
       rm.status = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.rm.status");
+      rm.removeOnNode = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.rm.removeOnNode");
+      rm.nodeIps = ttp2::Asn1Helpers::asn1DecodePayloadVector(packet, "payload.rm.nodeIps");
+      rm.nodePort = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.rm.nodePort");
       return rm;
     }
 

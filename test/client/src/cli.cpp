@@ -136,6 +136,13 @@ namespace test {
           std::cout << "Path: " << payload.path << std::endl;
           std::cout << "Recursive: " << payload.recursive << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
+          std::cout << "RemoveOnDir: " << payload.removeOnNode << std::endl;
+          std::cout << "NodeIps: " << std::flush;
+          for (const std::string& item : payload.nodeIps) {
+              std::cout << item << std::flush;
+          }
+          std::cout << std::endl;
+          std::cout << "NodePort: " << payload.nodePort << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Error>) {
           std::cout << "Message: " << payload.message << std::endl;
           std::cout << "Code: " << payload.code << std::endl;
@@ -305,6 +312,9 @@ namespace test {
         ttp2::Packet::tdfs::Rm rm;
         rm.path = "/home/test";
         rm.recursive = true;
+        rm.removeOnNode = true;
+        rm.nodeIps = {"127.0.0.1", "127.0.0.2", "127.0.0.3"};
+        rm.nodePort = 10;
         packet.payload = rm;
         break;
       } case 6: {
