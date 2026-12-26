@@ -56,6 +56,7 @@ namespace ttp2::Packet {
   struct Packet {
     int id = -1;
     int requestId = 0;
+    int processId = 0;
     payloadVariants payload;  
   };
 }

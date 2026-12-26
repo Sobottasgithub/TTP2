@@ -83,6 +83,7 @@ namespace test {
         std::cout << "------ " << typeid(PacketType).name() << " ------" << std::endl;
         std::cout << "ID: " << packet.id << std::endl;
         std::cout << "REQUESTID: " << packet.requestId << std::endl;
+        std::cout << "PROCESSID: " << packet.processId << std::endl;
         if constexpr (std::is_same_v<PacketType, ttp2::Packet::Standard>) {
           std::cout << "Payload: " << payload.payload << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::File>) {
@@ -277,6 +278,7 @@ namespace test {
     int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) Mkdir\n(7) TDFS Error\n(8) CopyToLocal\noption:");
     ttp2::Packet::Packet packet;
     packet.requestId = 100;
+    packet.processId = 100;
 
     switch (tdfsOption) {
       case 0: {

@@ -24,6 +24,7 @@ namespace ttp2::asn1::encode {
     asn1_create_element(definition, "Packets.Packet", &asn1Packet);
     asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(packet.id, asn1Packet, "id");
     asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(packet.requestId, asn1Packet, "requestId");
+    asn1Packet = ttp2::Asn1Helpers::asn1EncodePayload(packet.processId, asn1Packet, "processId");
 
     std::visit([&asn1Packet](const auto& payload) {
       using PacketType = std::decay_t<decltype(payload)>;

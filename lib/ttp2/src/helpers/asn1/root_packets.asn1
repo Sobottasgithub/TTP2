@@ -1,6 +1,7 @@
 Packet ::= SEQUENCE {
 	id INTEGER,
 	requestId INTEGER,
+	processId INTEGER,
 	payload CHOICE {
 		standard [0] Standard,
 		file [1] File,

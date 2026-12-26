@@ -26,6 +26,7 @@ namespace ttp2::asn1::decode {
         ASN1_SUCCESS) {
       data.id = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "id");
       data.requestId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "requestId");
+      data.processId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "processId");
 
       char typeName[64];
       int branchSize = sizeof(typeName);
