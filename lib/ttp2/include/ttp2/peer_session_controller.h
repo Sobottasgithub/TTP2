@@ -20,7 +20,8 @@ namespace ttp2 {
       struct PacketInfo {
         std::string ip = "";
         int port = 0;
-        int id;
+        int id = 0;
+        int processId = 0;
         Packet::payloadVariants payloadType;
       };
 

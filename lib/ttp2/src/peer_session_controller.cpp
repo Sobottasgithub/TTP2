@@ -177,6 +177,7 @@ namespace ttp2 {
     packetInfo.ip = addressedPacket.ip;
     packetInfo.port = addressedPacket.port;
     packetInfo.id = addressedPacket.packet.id;
+    packetInfo.processId = addressedPacket.packet.processId;
     packetInfo.payloadType = addressedPacket.packet.payload;
     return packetInfo;
   }

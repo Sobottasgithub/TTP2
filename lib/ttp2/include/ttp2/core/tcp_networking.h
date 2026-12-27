@@ -35,6 +35,8 @@ namespace ttp2 {
         // WARNING: This struct cant be send as a payload type!
         struct PacketInfo {
           int id;
+          int requestId;
+          int processId;
           Packet::payloadVariants payloadType;
         };
         PacketInfo peekResponse();

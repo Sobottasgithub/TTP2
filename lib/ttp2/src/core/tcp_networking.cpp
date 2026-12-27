@@ -266,6 +266,8 @@ namespace ttp2 {
 
     std::lock_guard<std::mutex> lock(responseMutex);
     packetInfo.id = responseQueue[index].id;
+    packetInfo.requestId = responseQueue[index].requestId;
+    packetInfo.processId = responseQueue[index].processId;
     packetInfo.payloadType = responseQueue[index].payload;
     return packetInfo;
   }
@@ -283,6 +285,8 @@ namespace ttp2 {
 
     std::lock_guard<std::mutex> lock(requestMutex);
     packetInfo.id = requestQueue[index].id;
+    packetInfo.requestId = requestQueue[index].requestId;
+    packetInfo.processId = requestQueue[index].processId;
     packetInfo.payloadType = requestQueue[index].payload;
     return packetInfo;
   }
