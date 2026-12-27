@@ -23,10 +23,7 @@ Mkdir ::= SEQUENCE {
 	dirPath OCTET STRING,
 	currentDirPath OCTET STRING,
 	status BOOLEAN,
-
-	createOnNode BOOLEAN,
-	nodeIps SEQUENCE OF UTF8String,
-	nodePort INTEGER
+	createOnNode BOOLEAN
 }
 
 Cd ::= SEQUENCE {
@@ -40,9 +37,7 @@ Rm ::= SEQUENCE {
 	recursive BOOLEAN,
 	status BOOLEAN,
 
-	removeOnNode BOOLEAN,
-	nodeIps SEQUENCE OF UTF8String,
-	nodePort INTEGER
+	removeOnNode BOOLEAN
 }
 
 TdfsError ::= SEQUENCE {
