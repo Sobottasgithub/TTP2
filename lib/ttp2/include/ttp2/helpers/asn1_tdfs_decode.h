@@ -19,6 +19,7 @@ namespace ttp2::asn1::decode {
     ttp2::Packet::tdfs::Rm decodeRm(asn1_node packet);
     ttp2::Packet::tdfs::Error decodeTdfsError(asn1_node packet);
     ttp2::Packet::tdfs::CopyToLocal decodeCopyToLocal(asn1_node packet);
+    ttp2::Packet::tdfs::Replication decodeReplication(asn1_node packet);
   }
 }
 
