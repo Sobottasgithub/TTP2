@@ -15,6 +15,7 @@
 #include <thread>
 #include <arrow/csv/api.h>
 #include <arrow/io/api.h>
+#include <type_traits>
 #include <variant>
 #include <typeinfo>
 
@@ -147,6 +148,12 @@ namespace test {
               std::cout << item << std::flush;
           }
           std::cout << std::endl;
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Replication>) {
+          std::cout << "FilePath: " << payload.filePath << std::endl;
+          std::cout << "SnippetId: " << payload.snippetId << std::endl;
+          std::cout << "ReplicationId: " << payload.replicationId << std::endl;
+          std::cout << "File: " << payload.payload->ToString() << std::endl;
+          std::cout << "Status: " << payload.status << std::endl;
         }
         std::cout << "-------------------------------------" << std::endl;
       }, packet.payload);
@@ -270,7 +277,7 @@ namespace test {
   }
   
   void Cli::tdfsOptions() {
-    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) Mkdir\n(7) TDFS Error\n(8) CopyToLocal\noption:");
+    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) Mkdir\n(7) TDFS Error\n(8) CopyToLocal\n(9) Replication\noption:");
     ttp2::Packet::Packet packet;
     packet.requestId = 100;
     packet.processId = 100;
@@ -336,6 +343,15 @@ namespace test {
         copyToLocal.snippetIds = {1, 2, 3, 4, 5, 6};
         packet.payload = copyToLocal;
         break;
+      } case 9: {
+        std::shared_ptr<arrow::Table> table = test::Helpers::openCsvFile();
+        ttp2::Packet::tdfs::Replication replication;
+        replication.filePath = "/test/test2.csv";
+        replication.snippetId = 1;
+        replication.replicationId = 2;
+        replication.payload = table;
+        replication.status = false;
+        packet.payload = replication;
       } default: {
         std::cout << "Invalid!" << std::endl;
         return;
