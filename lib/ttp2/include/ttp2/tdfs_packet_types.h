@@ -1,6 +1,7 @@
 #ifndef TDFS_PACKET_TYPES_H
 #define TDFS_PACKET_TYPES_H
 
+#include "ttp2/helpers/asn1_encode.h"
 #include <string>
 #include <vector>
 #include <memory>
@@ -60,6 +61,14 @@ namespace ttp2::Packet {
     	std::string toFilePath = "";
     	std::shared_ptr<arrow::Table> payload = arrow::Table::Make(arrow::schema({}), std::vector<std::shared_ptr<arrow::Array>>{}, 0);
     	std::vector<int> snippetIds = {};
+    };
+
+    struct Replication {
+      std::string filePath = "";
+      int snippetId = 0;
+      int replicationId = 0;
+    	std::shared_ptr<arrow::Table> payload = arrow::Table::Make(arrow::schema({}), std::vector<std::shared_ptr<arrow::Array>>{}, 0);
+      bool status = true;
     };
   }
 }

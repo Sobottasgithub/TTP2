@@ -52,3 +52,11 @@ CopyToLocal ::= SEQUENCE {
 	payload OCTET STRING,
 	snippetIds SEQUENCE OF INTEGER
 }
+
+Replication ::= SEQUENCE {
+	filePath OCTET STRING,
+	snippetId INTEGER,
+	replicationId INTEGER,
+	payload OCTET STRING,
+	status BOOLEAN
+}

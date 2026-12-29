@@ -71,6 +71,12 @@ const asn1_static_node packets_asn1_tab[] = {
   { "payload", 1073741831, NULL },
   { "snippetIds", 536870923, NULL },
   { NULL, 3, NULL },
+  { "Replication", 1610612741, NULL },
+  { "filePath", 1073741831, NULL },
+  { "snippetId", 1073741827, NULL },
+  { "replicationId", 1073741827, NULL },
+  { "payload", 1073741831, NULL },
+  { "status", 4, NULL },
   { "Packet", 536870917, NULL },
   { "id", 1073741827, NULL },
   { "requestId", 1073741827, NULL },
@@ -106,7 +112,9 @@ const asn1_static_node packets_asn1_tab[] = {
   { NULL, 2056, "13"},
   { "tdfsError", 1610620930, "TdfsError"},
   { NULL, 2056, "14"},
-  { "copyToLocal", 536879106, "CopyToLocal"},
+  { "copyToLocal", 1610620930, "CopyToLocal"},
   { NULL, 2056, "15"},
+  { "replication", 536879106, "Replication"},
+  { NULL, 2056, "16"},
   { NULL, 0, NULL }
 };
