@@ -64,6 +64,8 @@ namespace ttp2::asn1::decode {
         data.payload = tdfs::decodeTdfsError(packet);
       } else if (typeNameString == "copyToLocal") {
         data.payload = tdfs::decodeCopyToLocal(packet);
+      } else if (typeNameString == "snippet") {
+        data.payload = tdfs::decodeSnippet(packet);
       } else if (typeNameString == "replication") {
         data.payload = tdfs::decodeReplication(packet);
       } else {

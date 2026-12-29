@@ -78,8 +78,15 @@ namespace ttp2::asn1::decode {
       copyToLocal.toFilePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.copyToLocal.toFilePath");
       std::vector<uint8_t> buffer = ttp2::Asn1Helpers::asn1DecodePayloadBuffer(packet, "payload.copyToLocal.payload");
       copyToLocal.payload = ttp2::Asn1Helpers::bufferToTable(buffer.data(), buffer.size());
-      copyToLocal.snippetIds = ttp2::Asn1Helpers::asn1DecodePayloadIntVector(packet, "payload.copyToLocal.snippetIds");
       return copyToLocal;
+    }
+
+    ttp2::Packet::tdfs::Snippet decodeSnippet(asn1_node packet) {
+      ttp2::Packet::tdfs::Snippet snippet;
+      snippet.filePath = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.snippet.filePath");
+      snippet.snippetIds = ttp2::Asn1Helpers::asn1DecodePayloadIntVector(packet, "payload.snippet.snippetIds");
+      snippet.status = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.snippet.status");
+      return snippet;
     }
 
     ttp2::Packet::tdfs::Replication decodeReplication(asn1_node packet) {
