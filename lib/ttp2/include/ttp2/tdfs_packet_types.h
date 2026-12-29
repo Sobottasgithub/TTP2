@@ -1,7 +1,6 @@
 #ifndef TDFS_PACKET_TYPES_H
 #define TDFS_PACKET_TYPES_H
 
-#include "ttp2/helpers/asn1_encode.h"
 #include <string>
 #include <vector>
 #include <memory>
