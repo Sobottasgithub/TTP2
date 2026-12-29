@@ -19,6 +19,7 @@ Packet ::= SEQUENCE {
 		rm [13] Rm,
 		tdfsError [14] TdfsError,
 		copyToLocal [15] CopyToLocal,
-		replication [16] Replication
+		snippet [16] Snippet,
+		replication [17] Replication
 	}
 }
