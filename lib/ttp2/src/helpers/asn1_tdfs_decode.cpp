@@ -96,6 +96,8 @@ namespace ttp2::asn1::decode {
       replication.replicationId = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.replication.replicationId");
       std::vector<uint8_t> buffer = ttp2::Asn1Helpers::asn1DecodePayloadBuffer(packet, "payload.replication.payload");
       replication.payload = ttp2::Asn1Helpers::bufferToTable(buffer.data(), buffer.size());
+      replication.ip = ttp2::Asn1Helpers::asn1DecodePayloadString(packet, "payload.replication.ip");
+      replication.port = ttp2::Asn1Helpers::asn1DecodePayloadInt(packet, "payload.replication.port");
       replication.status = ttp2::Asn1Helpers::asn1DecodePayloadBool(packet, "payload.replication.status");
       return replication;
     }

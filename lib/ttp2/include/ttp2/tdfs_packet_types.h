@@ -72,6 +72,8 @@ namespace ttp2::Packet {
       int snippetId = 0;
       int replicationId = 0;
     	std::shared_ptr<arrow::Table> payload = arrow::Table::Make(arrow::schema({}), std::vector<std::shared_ptr<arrow::Array>>{}, 0);
+    	std::string ip = "";
+    	int port = 0;
       bool status = true;
     };
   }

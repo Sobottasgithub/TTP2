@@ -156,6 +156,8 @@ namespace test {
           std::cout << "SnippetId: " << payload.snippetId << std::endl;
           std::cout << "ReplicationId: " << payload.replicationId << std::endl;
           std::cout << "File: " << payload.payload->ToString() << std::endl;
+          std::cout << "Ip: " << payload.ip << std::endl;
+          std::cout << "Port: " << payload.port << std::endl;
           std::cout << "Status: " << payload.status << std::endl;
         }
         std::cout << "-------------------------------------" << std::endl;
@@ -352,6 +354,8 @@ namespace test {
         replication.snippetId = 1;
         replication.replicationId = 2;
         replication.payload = table;
+        replication.ip = "127.0.0.1";
+        replication.port = 3030;
         replication.status = false;
         packet.payload = replication;
         break;

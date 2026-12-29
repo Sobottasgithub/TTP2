@@ -79,6 +79,8 @@ const asn1_static_node packets_asn1_tab[] = {
   { "snippetId", 1073741827, NULL },
   { "replicationId", 1073741827, NULL },
   { "payload", 1073741831, NULL },
+  { "ip", 1073741831, NULL },
+  { "port", 1073741827, NULL },
   { "status", 4, NULL },
   { "Packet", 536870917, NULL },
   { "id", 1073741827, NULL },

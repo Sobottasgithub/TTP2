@@ -172,6 +172,8 @@ namespace ttp2::asn1::encode {
       if (buffer->size() > 0) {
         packet = ttp2::Asn1Helpers::asn1EncodePayload(buffer->data(), buffer->size(), packet, "payload.replication.payload");
       }
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(replication.ip, packet, "payload.replication.ip");
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(replication.port, packet, "payload.replication.port");
       packet = ttp2::Asn1Helpers::asn1EncodePayload(replication.status, packet, "payload.replication.status");
       return packet;
     }

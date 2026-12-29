@@ -63,5 +63,7 @@ Replication ::= SEQUENCE {
 	snippetId INTEGER,
 	replicationId INTEGER,
 	payload OCTET STRING,
+	ip OCTET STRING,
+	port INTEGER,
 	status BOOLEAN
 }
