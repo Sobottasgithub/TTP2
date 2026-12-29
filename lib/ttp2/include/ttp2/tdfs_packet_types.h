@@ -59,6 +59,7 @@ namespace ttp2::Packet {
     	std::string fromFilePath = "";
     	std::string toFilePath = "";
     	std::shared_ptr<arrow::Table> payload = arrow::Table::Make(arrow::schema({}), std::vector<std::shared_ptr<arrow::Array>>{}, 0);
+    	std::vector<int> snippetIds = {};
     };
   }
 }

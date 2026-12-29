@@ -198,7 +198,7 @@ namespace ttp2 {
     return result;
   }
 
-  static std::vector<int> asn1DecodePayloadIntVector(asn1_node packet, const char* asn1Key) {
+  std::vector<int> Asn1Helpers::asn1DecodePayloadIntVector(asn1_node packet, const char* asn1Key) {
     std::vector<int> result;
     int count = 0;
     int status = asn1_number_of_elements(packet, asn1Key, &count);

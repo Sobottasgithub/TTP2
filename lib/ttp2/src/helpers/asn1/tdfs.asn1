@@ -49,5 +49,6 @@ TdfsError ::= SEQUENCE {
 CopyToLocal ::= SEQUENCE {
 	fromFilePath OCTET STRING,
 	toFilePath OCTET STRING,
-	payload OCTET STRING
+	payload OCTET STRING,
+	snippetIds SEQUENCE OF INTEGER
 }

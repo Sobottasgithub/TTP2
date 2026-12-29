@@ -141,6 +141,7 @@ namespace ttp2::asn1::encode {
       if (buffer->size() > 0) {
         packet = ttp2::Asn1Helpers::asn1EncodePayload(buffer->data(), buffer->size(), packet, "payload.copyToLocal.payload");
       }
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.snippetIds, packet, "payload.copyToLocal.snippetIds");
       return packet;
     }
   }
