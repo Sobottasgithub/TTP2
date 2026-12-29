@@ -143,11 +143,14 @@ namespace test {
           std::cout << "FromFilePath: " << payload.fromFilePath << std::endl;
           std::cout << "ToFilePath: " << payload.toFilePath << std::endl;
           std::cout << "File: " << payload.payload->ToString() << std::endl;
+        } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Snippet>) {
+          std::cout << "FilePath: " << payload.filePath << std::endl;
           std::cout << "SnippetIds: " << std::flush;
           for (const int& item : payload.snippetIds) {
               std::cout << item << std::flush;
           }
           std::cout << std::endl;
+          std::cout << "Status: " << payload.status << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Replication>) {
           std::cout << "FilePath: " << payload.filePath << std::endl;
           std::cout << "SnippetId: " << payload.snippetId << std::endl;
@@ -277,7 +280,7 @@ namespace test {
   }
   
   void Cli::tdfsOptions() {
-    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) Mkdir\n(7) TDFS Error\n(8) CopyToLocal\n(9) Replication\noption:");
+    int tdfsOption = test::Helpers::requestInt("(0) back\n(1) ls\n(2) ls Solution\n(3) CopyFromLocal\n(4) Cd\n(5) Rm\n(6) Mkdir\n(7) TDFS Error\n(8) CopyToLocal\n(9) Replication\n(10) Snippet\noption:");
     ttp2::Packet::Packet packet;
     packet.requestId = 100;
     packet.processId = 100;
@@ -340,7 +343,6 @@ namespace test {
         copyToLocal.fromFilePath = "from/test/path";
         copyToLocal.toFilePath = "to/test/path";
         copyToLocal.payload = table;
-        copyToLocal.snippetIds = {1, 2, 3, 4, 5, 6};
         packet.payload = copyToLocal;
         break;
       } case 9: {
@@ -352,6 +354,13 @@ namespace test {
         replication.payload = table;
         replication.status = false;
         packet.payload = replication;
+        break;
+      } case 10: {
+        ttp2::Packet::tdfs::Snippet snippet;
+        snippet.filePath = "TEST/TEST";
+        snippet.status = false;
+        snippet.snippetIds = {1, 2, 3, 4, 5, 6};
+        packet.payload = snippet;
         break;
       } default: {
         std::cout << "Invalid!" << std::endl;
