@@ -124,11 +124,6 @@ namespace test {
           std::cout << "Status: " << payload.status << std::endl;
           std::cout << "CreateOnDir: " << payload.createOnNode << std::endl;
           std::cout << "NodeIps: " << std::flush;
-          for (const std::string& item : payload.nodeIps) {
-              std::cout << item << std::flush;
-          }
-          std::cout << std::endl;
-          std::cout << "NodePort: " << payload.nodePort << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Cd>) {
           std::cout << "DirPath: " << payload.dirPath << std::endl;
           std::cout << "CurrentDirPath: " << payload.currentDirPath << std::endl;
@@ -139,11 +134,6 @@ namespace test {
           std::cout << "Status: " << payload.status << std::endl;
           std::cout << "RemoveOnDir: " << payload.removeOnNode << std::endl;
           std::cout << "NodeIps: " << std::flush;
-          for (const std::string& item : payload.nodeIps) {
-              std::cout << item << std::flush;
-          }
-          std::cout << std::endl;
-          std::cout << "NodePort: " << payload.nodePort << std::endl;
         } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Error>) {
           std::cout << "Message: " << payload.message << std::endl;
           std::cout << "Code: " << payload.code << std::endl;
@@ -152,6 +142,11 @@ namespace test {
           std::cout << "FromFilePath: " << payload.fromFilePath << std::endl;
           std::cout << "ToFilePath: " << payload.toFilePath << std::endl;
           std::cout << "File: " << payload.payload->ToString() << std::endl;
+          std::cout << "SnippetIds: " << std::flush;
+          for (const int& item : payload.snippetIds) {
+              std::cout << item << std::flush;
+          }
+          std::cout << std::endl;
         }
         std::cout << "-------------------------------------" << std::endl;
       }, packet.payload);
@@ -315,8 +310,6 @@ namespace test {
         rm.path = "/home/test";
         rm.recursive = true;
         rm.removeOnNode = true;
-        rm.nodeIps = {"127.0.0.1", "127.0.0.2", "127.0.0.3"};
-        rm.nodePort = 10;
         packet.payload = rm;
         break;
       } case 6: {
@@ -325,8 +318,6 @@ namespace test {
         mkdir.dirPath = "/test";
         mkdir.currentDirPath = "/test2";
         mkdir.status = false;
-        mkdir.nodeIps = {"127.0.0.1", "127.0.0.2", "127.0.0.3"};
-        mkdir.nodePort = 10;
         packet.payload = mkdir;
         break;
       } case 7: {
@@ -342,6 +333,7 @@ namespace test {
         copyToLocal.fromFilePath = "from/test/path";
         copyToLocal.toFilePath = "to/test/path";
         copyToLocal.payload = table;
+        copyToLocal.snippetIds = {1, 2, 3, 4, 5, 6};
         packet.payload = copyToLocal;
         break;
       } default: {
