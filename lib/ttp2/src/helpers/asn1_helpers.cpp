@@ -82,6 +82,28 @@ namespace ttp2 {
     return packet;
   }
 
+  asn1_node Asn1Helpers::asn1EncodePayload(std::vector<int> payload, asn1_node packet, const char* asn1Key) {
+    for (int index = 0; index < payload.size(); ++index) {
+      int status = asn1_write_value(packet, asn1Key, "NEW", 1);
+      if (status != ASN1_SUCCESS) {
+        tablog::TablogRegistry::getInstance().get("TTP2")->log(tablog::ERROR, "ASN1 failed to append element to " + std::string(asn1Key));
+        return packet;
+      }
+
+      std::string elementKey = std::string(asn1Key) + ".?" + std::to_string(index + 1);
+
+      std::string value = std::to_string(payload[index]);
+      status = asn1_write_value(packet, elementKey.c_str(), value.c_str(), static_cast<int>(value.size()));
+
+      if (status != ASN1_SUCCESS) {
+        tablog::TablogRegistry::getInstance().get("TTP2")->log(tablog::ERROR, "ASN1 write failed for key: " + elementKey);
+        break;
+      }
+    }
+
+    return packet;
+  }
+
   asn1_node Asn1Helpers::asn1EncodePayload(bool payload, asn1_node packet, const char* asn1Key) {
     std::string payloadString = payload ? "TRUE" : "FALSE";
     int status = asn1_write_value(packet, asn1Key,
@@ -143,7 +165,7 @@ namespace ttp2 {
     return buffer;
   }
 
-  std::vector<std::string> Asn1Helpers::asn1DecodePayloadVector(asn1_node packet, const char* asn1Key) {
+  std::vector<std::string> Asn1Helpers::asn1DecodePayloadStringVector(asn1_node packet, const char* asn1Key) {
     std::vector<std::string> result;
     int count = 0;
     int status = asn1_number_of_elements(packet, asn1Key, &count);
@@ -171,6 +193,36 @@ namespace ttp2 {
         }
 
         result.push_back(std::move(item));
+    }
+
+    return result;
+  }
+
+  static std::vector<int> asn1DecodePayloadIntVector(asn1_node packet, const char* asn1Key) {
+    std::vector<int> result;
+    int count = 0;
+    int status = asn1_number_of_elements(packet, asn1Key, &count);
+
+    if (status != ASN1_SUCCESS) {
+      tablog::TablogRegistry::getInstance().get("TTP2")->log(tablog::ERROR, "ASN1 failed to get element count for: " + std::string(asn1Key));
+      return result;
+    }
+
+    result.reserve(count);
+    for (int index = 1; index <= count; ++index) {
+      std::string elementKey = std::string(asn1Key) + ".?" + std::to_string(index);
+
+      int value = 0;
+      int len = sizeof(value);
+
+      status = asn1_read_value(packet, elementKey.c_str(), &value, &len);
+
+      if (status != ASN1_SUCCESS) {
+        tablog::TablogRegistry::getInstance().get("TTP2")->log(tablog::ERROR, "ASN1 failed reading value for element: " + elementKey);
+        continue;
+      }
+
+      result.push_back(value);
     }
 
     return result;
