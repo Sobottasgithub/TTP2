@@ -144,5 +144,23 @@ namespace ttp2::asn1::encode {
       packet = ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.snippetIds, packet, "payload.copyToLocal.snippetIds");
       return packet;
     }
+
+    asn1_node encodeReplication(asn1_node packet, ttp2::Packet::tdfs::Replication replication) {
+      int status = asn1_write_value(packet, "payload", "replication", 0);
+
+      if (status != ASN1_SUCCESS) {
+        throw std::invalid_argument("ASN1 set payload as replication failed!");
+      }
+
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(replication.filePath, packet, "payload.replication.filePath");
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(replication.snippetId, packet, "payload.replication.snippetId");
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(replication.replicationId, packet, "payload.replication.replicationId");
+      std::shared_ptr<arrow::Table> table = replication.payload;
+      std::shared_ptr<arrow::Buffer> buffer = ttp2::Asn1Helpers::tableToBuffer(table);
+      if (buffer->size() > 0) {
+        packet = ttp2::Asn1Helpers::asn1EncodePayload(buffer->data(), buffer->size(), packet, "payload.replication.payload");
+      }
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(replication.status, packet, "payload.replication.status");
+    }
   }
 }

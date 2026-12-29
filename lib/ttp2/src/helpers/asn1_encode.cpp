@@ -5,6 +5,7 @@
 #include "../../include/ttp2/packet_types.h"
 
 #include <stdexcept>
+#include <type_traits>
 #include <variant>
 
 namespace ttp2::asn1::encode {
@@ -60,6 +61,8 @@ namespace ttp2::asn1::encode {
         asn1Packet = tdfs::encodeTdfsError(asn1Packet, payload);
       } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::CopyToLocal>) {
         asn1Packet = tdfs::encodeCopyToLocal(asn1Packet, payload);
+      } else if constexpr (std::is_same_v<PacketType, ttp2::Packet::tdfs::Replication>) {
+        asn1Packet = tdfs::encodeReplication(asn1Packet, payload);
       } else {
         throw std::invalid_argument("Error encoding payload: Unknown type!");
       }
