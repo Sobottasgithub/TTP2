@@ -352,6 +352,7 @@ namespace test {
         replication.payload = table;
         replication.status = false;
         packet.payload = replication;
+        break;
       } default: {
         std::cout << "Invalid!" << std::endl;
         return;
