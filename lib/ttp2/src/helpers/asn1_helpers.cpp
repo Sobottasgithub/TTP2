@@ -201,6 +201,7 @@ namespace ttp2 {
   std::vector<int> Asn1Helpers::asn1DecodePayloadIntVector(asn1_node packet, const char* asn1Key) {
     std::vector<int> result;
     int count = 0;
+
     int status = asn1_number_of_elements(packet, asn1Key, &count);
 
     if (status != ASN1_SUCCESS) {
@@ -209,20 +210,29 @@ namespace ttp2 {
     }
 
     result.reserve(count);
+
     for (int index = 1; index <= count; ++index) {
       std::string elementKey = std::string(asn1Key) + ".?" + std::to_string(index);
 
-      int value = 0;
-      int len = sizeof(value);
+      int len = 0;
+      status = asn1_read_value(packet, elementKey.c_str(), nullptr, &len);
 
-      status = asn1_read_value(packet, elementKey.c_str(), &value, &len);
-
-      if (status != ASN1_SUCCESS) {
-        tablog::TablogRegistry::getInstance().get("TTP2")->log(tablog::ERROR, "ASN1 failed reading value for element: " + elementKey);
+      if (status != ASN1_MEM_ERROR && status != ASN1_SUCCESS) {
         continue;
       }
 
-      result.push_back(value);
+      std::string item(len, '\0');
+      status = asn1_read_value(packet, elementKey.c_str(), item.data(), &len);
+      if (status != ASN1_SUCCESS) {
+        continue;
+      }
+
+      try {
+        result.push_back(std::stoi(item));
+      }
+      catch (const std::exception&) {
+        tablog::TablogRegistry::getInstance().get("TTP2")->log(tablog::ERROR, "ASN1 failed converting INTEGER for element: " + elementKey);
+      }
     }
 
     return result;
