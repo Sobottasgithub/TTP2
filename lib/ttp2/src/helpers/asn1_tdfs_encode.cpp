@@ -141,7 +141,19 @@ namespace ttp2::asn1::encode {
       if (buffer->size() > 0) {
         packet = ttp2::Asn1Helpers::asn1EncodePayload(buffer->data(), buffer->size(), packet, "payload.copyToLocal.payload");
       }
-      packet = ttp2::Asn1Helpers::asn1EncodePayload(copyToLocal.snippetIds, packet, "payload.copyToLocal.snippetIds");
+      return packet;
+    }
+
+    asn1_node encodeSnippet(asn1_node packet, ttp2::Packet::tdfs::Snippet snippet) {
+      int status = asn1_write_value(packet, "payload", "snippet", 0);
+
+      if (status != ASN1_SUCCESS) {
+        throw std::invalid_argument("ASN1 set payload as snippet failed!");
+      }
+
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(snippet.filePath, packet, "payload.snippet.filePath");
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(snippet.snippetIds, packet, "payload.snippet.snippetIds");
+      packet = ttp2::Asn1Helpers::asn1EncodePayload(snippet.status, packet, "payload.snippet.status");
       return packet;
     }
 
