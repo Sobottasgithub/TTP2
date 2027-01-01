@@ -164,6 +164,13 @@ namespace ttp2 {
         if (errno == EAGAIN || errno == EWOULDBLOCK) {
           continue; 
         }
+
+        if (errno == EPIPE || errno == ECONNRESET) {
+          logger->log(tablog::ERROR, "Connection closed by peer.");
+          disconnect();
+          return -1;
+        }
+
         logger->log(tablog::ERROR, "Send failed with errno: " + std::string(strerror(errno)));
         return -1;
       }
